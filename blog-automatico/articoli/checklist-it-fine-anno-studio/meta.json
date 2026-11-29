@@ -2,12 +2,23 @@
   "titolo": "Checklist IT di fine anno: 8 controlli da fare in studio prima delle feste",
   "slug": "checklist-it-fine-anno-studio",
   "estratto": "Checklist IT di fine anno per studi e PMI: backup, aggiornamenti, scadenze Microsoft, rinnovi e accessi da verificare prima della chiusura per le feste.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Backup", "Microsoft 365", "Aggiornamenti di sicurezza", "Windows Server"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Backup",
+    "Microsoft 365",
+    "Aggiornamenti di sicurezza",
+    "Windows Server"
+  ],
   "seo": {
     "titolo": "Checklist IT di fine anno: 8 controlli prima delle feste",
     "descrizione": "Checklist IT di fine anno: gli 8 controlli su backup, aggiornamenti, scadenze Microsoft e accessi per chiudere lo studio senza sorprese a gennaio.",
     "keyword": "checklist IT di fine anno"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Checklist IT di fine anno: 8 controlli da fare in studio prima delle feste",
+  "id": 441
 }

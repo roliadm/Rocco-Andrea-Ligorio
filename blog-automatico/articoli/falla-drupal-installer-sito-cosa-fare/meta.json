@@ -2,12 +2,22 @@
   "titolo": "Falla di Drupal nell'installer: siti presi di mira, cosa fare subito",
   "slug": "falla-drupal-installer-sito-cosa-fare",
   "estratto": "Falla di Drupal già sfruttata: con install.php si prende il controllo del sito. Come capire se il tuo sito è coinvolto e cosa chiedere al fornitore.",
-  "categorie": ["Informatica"],
-  "tag": ["Siti web", "Sicurezza informatica", "Aggiornamenti di sicurezza", "Backup"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Siti web",
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Backup"
+  ],
   "seo": {
     "titolo": "Falla di Drupal già sfruttata: cosa fare subito sul sito",
     "descrizione": "Falla di Drupal nell'installer sfruttata dal 19 novembre: come capire se il sito dello studio è coinvolto, quali versioni installare e cosa controllare.",
     "keyword": "falla di Drupal"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falla di Drupal nell'installer: siti presi di mira, cosa fare subito",
+  "id": 443
 }
