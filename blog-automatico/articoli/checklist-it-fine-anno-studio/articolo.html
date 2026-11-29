@@ -1,0 +1,74 @@
+<p>Dicembre in studio è sempre lo stesso film: scadenze dei clienti, chiusure di bilancio, ferie da incastrare. L'informatica finisce in fondo alla lista, finché il 7 gennaio qualcuno accende il PC e scopre che lo scanner non invia più le email o che il backup è fermo da tre settimane. Quest'anno, poi, tra fine dicembre e inizio febbraio cadono diverse scadenze tecniche che toccano proprio gli strumenti di tutti i giorni. Per questo ho preparato una <strong>checklist IT di fine anno</strong>: otto controlli concreti, da fare prima della chiusura per le feste, con le date da segnare e i rimandi alle guide in cui ne ho parlato più a fondo.</p>
+
+<h2>Perché serve una checklist IT di fine anno</h2>
+<p>Le feste sono un periodo delicato per tre motivi. L'ufficio resta vuoto per giorni, quindi un problema può passare inosservato a lungo. I fornitori lavorano a ritmo ridotto, quindi un intervento urgente costa di più e arriva più tardi. E i criminali informatici lo sanno: le truffe via email aumentano proprio quando le persone sono distratte o di fretta. Una mezza giornata di controlli a metà dicembre ti evita brutte sorprese a gennaio.</p>
+
+<h2>1. Il backup: verificalo, non darlo per scontato</h2>
+<p>Il primo controllo è il più importante. Non basta che il backup "sia configurato": devi sapere che sta funzionando e che i dati si possono recuperare.</p>
+<ul>
+<li>controlla la data dell'<strong>ultimo backup riuscito</strong> di server, NAS, PC e Microsoft 365;</li>
+<li>fai una <strong>prova di ripristino</strong> di qualche file e di una cartella intera, come spiego nella guida al <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>;</li>
+<li>prima di chiudere, assicurati che esista una copia <strong>scollegata dalla rete</strong> o non modificabile, secondo la <a href="https://www.roccoandrealigorio.it/?p=211">regola del backup 3-2-1</a>.</li>
+</ul>
+
+<h2>2. Gli aggiornamenti di dicembre prima di chiudere</h2>
+<p>Microsoft pubblica gli aggiornamenti di sicurezza il secondo martedì di ogni mese: a dicembre 2026 cade l'<strong>8 dicembre</strong>. Organizzati per installarli su tutti i PC e i server entro la settimana successiva, con un riavvio controllato, così l'ufficio chiude con i sistemi aggiornati e non con un riavvio in sospeso. Lo stesso vale per firewall, NAS, sito web e browser: se un apparecchio è raggiungibile da Internet, è il primo da aggiornare. Trovi il metodo completo nel mio <a href="https://www.roccoandrealigorio.it/?p=280">piano pratico per gli aggiornamenti software</a>.</p>
+
+<h2>3. Le scadenze Microsoft tra dicembre e febbraio</h2>
+<p>Se lo studio usa Microsoft 365 o ha un server Windows, segna queste tre date.</p>
+
+<h3>Fine dicembre 2026: SMTP AUTH con password</h3>
+<p>Secondo il <a href="https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" target="_blank" rel="noopener">calendario ufficiale del team di Exchange</a>, a fine dicembre Microsoft disattiva per impostazione predefinita l'invio di email con utente e password semplici. È il metodo che usano molte <strong>multifunzioni, gestionali e centralini</strong> per spedire scansioni, fatture e avvisi. Prima delle feste fai l'elenco degli apparecchi che inviano email e verifica come sono configurati: ho spiegato le alternative nell'articolo su <a href="https://www.roccoandrealigorio.it/?p=344">scanner e gestionali che inviano email</a>.</p>
+
+<h3>12 gennaio 2027: fine supporto di Windows Server 2016</h3>
+<p>Quel giorno arriva l'ultimo aggiornamento di sicurezza per Windows Server 2016. Se il server dello studio usa ancora questa versione e non hai già deciso cosa fare, a dicembre serve almeno una scelta: migrazione, aggiornamenti estesi a pagamento o passaggio al cloud. Le opzioni sono nella guida a <a href="https://www.roccoandrealigorio.it/?p=310">Windows Server 2016 fuori supporto</a>.</p>
+
+<h3>1° febbraio 2027: stop ai codici SMS di Microsoft 365</h3>
+<p>Come indica la <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq" target="_blank" rel="noopener">documentazione di Microsoft Entra</a>, da quella data Microsoft non invierà più codici SMS né chiamate vocali come secondo fattore di accesso. Chi ha solo il telefono come verifica dovrà registrare un metodo nuovo. Approfitta della calma di fine anno per far registrare a tutti una passkey o l'app Authenticator: i passaggi sono nell'articolo sui <a href="https://www.roccoandrealigorio.it/?p=383">codici SMS di Microsoft 365</a>.</p>
+
+<h2>4. Rinnovi: dominio, certificati, firma digitale e PEC</h2>
+<p>Molti servizi dello studio si rinnovano una volta l'anno e spesso la data è scritta solo nell'email di un fornitore. Prenditi venti minuti per mettere in un unico elenco, con la data di scadenza accanto:</p>
+<ul>
+<li>il <strong>dominio</strong> del sito e dell'email, verificando che sia intestato allo studio (ne parlo nella guida al <a href="https://www.roccoandrealigorio.it/?p=316">dominio aziendale</a>);</li>
+<li>i <strong>certificati SSL</strong> di sito, VPN e NAS: oggi durano al massimo 200 giorni e dal 15 marzo 2027 al massimo 100, come ho spiegato nell'articolo sui <a href="https://www.roccoandrealigorio.it/?p=439">certificati SSL</a>;</li>
+<li>i dispositivi di <strong>firma digitale</strong> e le caselle <strong>PEC</strong> di tutti i professionisti (vedi la guida alla <a href="https://www.roccoandrealigorio.it/?p=401">firma digitale in scadenza</a>);</li>
+<li>gli abbonamenti software, l'antivirus e la garanzia o l'assistenza di server, NAS e firewall.</li>
+</ul>
+
+<h2>5. Gli accessi: chi entra e chi non dovrebbe più</h2>
+<p>Fine anno è anche il momento in cui finiscono stage e collaborazioni. Fai un giro sugli account:</p>
+<ul>
+<li>disattiva gli utenti di chi <strong>non lavora più</strong> con lo studio, seguendo la <a href="https://www.roccoandrealigorio.it/?p=227">checklist per gli account degli ex dipendenti</a>;</li>
+<li>controlla che i <strong>fornitori</strong> con accesso remoto abbiano ancora motivo di averlo;</li>
+<li>cambia la password del <strong>Wi-Fi ospiti</strong>, se non lo fai da tempo (vedi la guida al <a href="https://www.roccoandrealigorio.it/?p=223">Wi-Fi dell'ufficio sicuro</a>);</li>
+<li>verifica che tutti abbiano l'<strong>autenticazione a due fattori</strong> attiva su email e servizi cloud.</li>
+</ul>
+
+<h2>6. Ufficio chiuso: cosa resta acceso e chi interviene</h2>
+<p>Prima di chiudere decidi in modo esplicito cosa resta acceso. Il mio consiglio:</p>
+<ul>
+<li>spegni i PC che non servono, ma lascia accesi server, NAS e firewall se i backup notturni o il lavoro da remoto dipendono da loro;</li>
+<li>controlla che il <strong>gruppo di continuità</strong> sia efficiente e configurato per spegnere il server in modo ordinato se va via la corrente (ne parlo nella guida all'<a href="https://www.roccoandrealigorio.it/?p=258">UPS per l'ufficio</a>);</li>
+<li>chi lavora da casa durante le feste deve usare un collegamento protetto, come spiego nell'articolo sul <a href="https://www.roccoandrealigorio.it/?p=342">lavoro da remoto sicuro</a>;</li>
+<li>scrivi su un foglio <strong>chi chiamare</strong> in caso di problemi e con quali orari: tecnico, fornitore della connessione, assistenza del gestionale.</li>
+</ul>
+
+<h2>7. Le truffe del periodo festivo</h2>
+<p>A dicembre girano più email con finti corrieri, auguri con allegati, fatture "urgenti" da pagare prima delle ferie e richieste di cambio coordinate bancarie. Ricorda ai colleghi una regola semplice: <strong>nessun pagamento e nessun cambio di IBAN senza una telefonata</strong> a un numero già noto, non a quello scritto nell'email. Ne ho parlato nella guida alla <a href="https://www.roccoandrealigorio.it/?p=294">truffa del cambio IBAN</a>.</p>
+
+<h2>8. L'elenco per l'anno nuovo</h2>
+<p>Chiudi la checklist con uno sguardo avanti. Aggiorna l'<a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a> e segna quali PC, stampanti o apparecchi di rete andranno sostituiti nel 2027, perché fuori supporto o semplicemente troppo lenti. Avere l'elenco a gennaio ti permette di programmare spese e interventi invece di subirli. Se vuoi che questi controlli li faccia qualcuno al posto tuo, nella pagina su <a href="https://www.roccoandrealigorio.it/come-lavoro/">come lavoro</a> trovi come organizzo l'assistenza per studi e PMI.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Quanto tempo richiede questa checklist?</h3>
+<p>In uno studio con 5–10 postazioni, mezza giornata se la fa chi conosce già i sistemi. La parte più lunga, di solito, è trovare le date di scadenza dei rinnovi.</p>
+
+<h3>Posso lasciare i PC accesi durante le feste per gli aggiornamenti?</h3>
+<p>Meglio di no: un PC acceso e incustodito per giorni consuma e resta esposto. Conviene installare gli aggiornamenti prima della chiusura e spegnere ciò che non serve.</p>
+
+<h3>Cosa faccio se scopro che il backup non funziona?</h3>
+<p>Sistemalo prima di chiudere, anche con una soluzione temporanea come una copia manuale su un disco esterno da scollegare subito dopo. Poi, a gennaio, trova la causa con calma.</p>
+
+<h3>Le scadenze Microsoft riguardano anche chi ha pochi utenti?</h3>
+<p>Sì. Valgono per tutti gli abbonamenti Microsoft 365 e per tutte le edizioni di Windows Server 2016, indipendentemente dal numero di persone in studio.</p>

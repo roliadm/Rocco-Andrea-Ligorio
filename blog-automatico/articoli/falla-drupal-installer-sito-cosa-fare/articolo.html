@@ -1,0 +1,67 @@
+<p>Il sito dello studio l'ha fatto un'agenzia qualche anno fa, funziona, e da allora nessuno ci ha più messo mano. Se quel sito è costruito con Drupal, questa settimana è il momento di chiamare chi lo gestisce. Il 18 novembre 2026 gli sviluppatori di Drupal hanno corretto una <strong>falla di Drupal</strong> nel programma di installazione che permette a uno sconosciuto di prendere il controllo del sito; dal giorno dopo è sfruttata dai criminali, e il 25 novembre è arrivata una seconda correzione perché la prima non bastava. In questo articolo ti spiego cosa è successo, come capire in due minuti se il tuo sito è coinvolto e cosa chiedere al tuo fornitore.</p>
+
+<h2>Cos'è Drupal e perché riguarda anche gli studi</h2>
+<p>Drupal è un <strong>CMS</strong> (Content Management System), cioè il "motore" che permette di gestire le pagine di un sito senza scrivere codice, come fa WordPress. È meno diffuso di WordPress tra i piccoli uffici, ma lo incontro spesso nei siti di associazioni di categoria, enti, consorzi, scuole di formazione e aziende che hanno affidato il sito a un'agenzia web strutturata. Molti titolari non sanno nemmeno con quale CMS è fatto il proprio sito: è normale, ed è proprio il motivo per cui conviene verificarlo adesso.</p>
+
+<h2>La falla di Drupal nell'installer: cosa è successo</h2>
+<p>Ogni sito Drupal contiene un file chiamato <strong>install.php</strong>: è la procedura guidata che si usa una sola volta, quando il sito viene creato. Dopo la messa online dovrebbe restare inutilizzabile, ma in certe condizioni non lo è. Ecco la sequenza degli eventi, ricostruita dai bollettini ufficiali del team di sicurezza di Drupal.</p>
+
+<h3>18 novembre: la prima correzione</h3>
+<p>Con il bollettino <a href="https://www.drupal.org/sa-core-2026-017" target="_blank" rel="noopener">SA-CORE-2026-017</a> (identificativo CVE-2026-132165) Drupal ha spiegato che, in presenza di configurazioni particolari, un attaccante può usare install.php per <strong>tentare di reinstallare il sito</strong>. Il risultato può essere il controllo completo del sito oppure l'esecuzione di comandi sul server che lo ospita. La falla è stata scoperta con uno strumento di analisi automatica basato sull'intelligenza artificiale. Le versioni corrette erano 10.6.22, 11.3.22 e 11.4.13.</p>
+
+<h3>19 novembre: i primi attacchi</h3>
+<p>Il bollettino è stato aggiornato per segnalare che la falla è sfruttata su siti reali <strong>almeno dal 19 novembre alle 19:00 (ora UTC)</strong>, cioè circa un giorno dopo la pubblicazione della correzione. Il livello di gravità è stato alzato a "altamente critico". Secondo <a href="https://securityaffairs.com/204085/security/drupal-warns-of-new-critical-flaw-exploited-in-the-wild.html" target="_blank" rel="noopener">Security Affairs</a>, anche l'agenzia statunitense CISA ha inserito la vulnerabilità nel suo catalogo delle falle sfruttate attivamente.</p>
+
+<h3>25 novembre: la seconda correzione</h3>
+<p>Con il bollettino <a href="https://www.drupal.org/sa-core-2026-019" target="_blank" rel="noopener">SA-CORE-2026-019</a> (CVE-2026-136716) Drupal ha ammesso che la prima correzione lasciava scoperti alcuni siti in uno stato di installazione "insolito o incompleto", <strong>compresi siti in produzione</strong>. Il punto delicato è che dall'interfaccia del sito non si vede se ci si trova in quello stato. Anche questa seconda falla è già sfruttata. Le versioni da installare ora sono:</p>
+<ul>
+<li><strong>Drupal 10.6.23</strong> per chi usa la versione 10;</li>
+<li><strong>Drupal 11.3.23</strong> o <strong>11.4.14</strong> per chi usa la versione 11.</li>
+</ul>
+<p>In pratica: chi ha aggiornato la settimana scorsa deve aggiornare di nuovo.</p>
+
+<h2>Come capire se il tuo sito usa Drupal</h2>
+<p>Non serve essere tecnici. Ci sono tre modi rapidi:</p>
+<ol>
+<li><strong>chiedi a chi ti ha fatto il sito</strong> o a chi te lo mantiene: è la strada più sicura, e ti serve comunque per i passi successivi;</li>
+<li>apri il sito, clicca con il tasto destro su una pagina e scegli "Visualizza sorgente pagina": se nelle prime righe compare la parola <strong>Drupal</strong> (spesso nella riga "generator"), hai la risposta;</li>
+<li>guarda l'indirizzo delle immagini del sito: un percorso che contiene <strong>/sites/default/files/</strong> è tipico di Drupal.</li>
+</ol>
+<p>Se il sito è fatto con WordPress, questa falla non ti riguarda, ma vale lo stesso principio: un sito non aggiornato è una porta aperta, come ti ho raccontato a proposito delle <a href="https://www.roccoandrealigorio.it/?p=298">falle critiche di PHP</a>.</p>
+
+<h2>Cosa fare subito se il sito è fatto con Drupal</h2>
+<p>Ecco cosa chiedere al tuo fornitore, in ordine di urgenza. Puoi girargli direttamente questo elenco.</p>
+<ol>
+<li><strong>Bloccare l'accesso a install.php</strong> dal web, sia /core/install.php sia /install.php. Drupal descrive come farlo nella guida ufficiale <a href="https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp" target="_blank" rel="noopener">"Securing the installer"</a>. È la difesa più rapida e funziona anche prima dell'aggiornamento. L'<a href="https://security.utoronto.ca/advisories/security-advisory-critical-remote-code-execution-in-the-drupal-core-installer/" target="_blank" rel="noopener">Università di Toronto</a> fa notare che la configurazione predefinita di Drupal non lo blocca da sola.</li>
+<li><strong>Aggiornare</strong> a 10.6.23, 11.3.23 o 11.4.14 e poi eseguire la procedura di aggiornamento del database (update.php): secondo Drupal è proprio questo passaggio a sistemare i siti rimasti nello stato vulnerabile.</li>
+<li><strong>Controllare l'utente amministratore principale</strong> (in Drupal è l'"utente 1"): l'email associata deve essere una casella dello studio, e conviene cambiarne la password.</li>
+<li><strong>Verificare i segni di intrusione</strong>: richieste a install.php nei log del server dopo la messa online, nuovi account amministratore, moduli o file .php che nessuno ha installato, modifiche recenti al file di configurazione settings.php.</li>
+<li><strong>Rendere il file settings.php non modificabile</strong> dal server web: secondo Drupal questo blocca alcune delle strade di attacco.</li>
+</ol>
+<p>Un avvertimento importante: <strong>l'aggiornamento non ripulisce un sito già violato</strong>. Se l'attaccante ha creato un suo account o lasciato un programma nascosto, quelli restano. Se i controlli del punto 4 trovano qualcosa, Drupal consiglia di seguire la sua guida "Your Drupal site got hacked. Now what?", e l'Università di Toronto suggerisce di isolare il server e conservare i log prima di ricostruire. Se sul sito ci sono moduli di contatto o aree riservate con dati dei clienti, valuta anche gli obblighi del GDPR: ne ho parlato nella guida al <a href="https://www.roccoandrealigorio.it/?p=276">data breach nelle prime 72 ore</a>.</p>
+
+<h3>E se il sito usa una versione vecchia di Drupal?</h3>
+<p>Le versioni non più supportate (Drupal 8, 9, la 10 fino alla 10.5 e la 11 fino alla 11.2) <strong>non riceveranno la correzione</strong>. Per questi siti l'unica difesa immediata è bloccare install.php, e subito dopo va pianificato l'aggiornamento a una versione supportata. Se il preventivo per farlo è alto, è il momento di chiedersi se ha ancora senso tenere quel sito o se conviene rifarlo su basi più semplici da mantenere.</p>
+
+<h2>La lezione: il sito non è "finito" quando va online</h2>
+<p>Questa vicenda conferma una tendenza di cui ti ho già parlato a proposito degli <a href="https://www.roccoandrealigorio.it/?p=437">attacchi con agenti AI</a>: tra la pubblicazione di una correzione e i primi attacchi passano ormai poche ore, non settimane. Per questo il sito, come il firewall o il NAS, ha bisogno di qualcuno che lo segua. Il mio consiglio è avere per iscritto tre cose:</p>
+<ul>
+<li><strong>chi aggiorna il sito</strong> e con quale frequenza, compresi gli interventi urgenti come questo;</li>
+<li><strong>dove sono i backup</strong> del sito e del database, e quando è stato provato un ripristino;</li>
+<li><strong>chi ha le credenziali</strong> di amministrazione, dell'hosting e del dominio, intestate allo studio e non solo all'agenzia.</li>
+</ul>
+<p>Se non sai rispondere a una di queste domande, o vuoi un parere su come è gestito il tuo sito, nella pagina dei miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a> trovi come posso aiutarti.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Il mio sito è fatto con WordPress: devo preoccuparmi?</h3>
+<p>Questa specifica falla riguarda solo Drupal. Però anche WordPress, i suoi plugin e il PHP del server vanno aggiornati con regolarità: il rischio di fondo è lo stesso.</p>
+
+<h3>Ho aggiornato Drupal il 19 novembre: sono a posto?</h3>
+<p>No. Le versioni del 18 novembre non correggono la seconda falla. Serve passare a 10.6.23, 11.3.23 o 11.4.14 ed eseguire update.php.</p>
+
+<h3>Come faccio a sapere se il sito è già stato violato?</h3>
+<p>Non sempre si vede dall'esterno. Chi gestisce il sito deve controllare i log, gli account amministratore e i file presenti sul server. Nel dubbio, meglio un controllo in più.</p>
+
+<h3>Basta bloccare install.php?</h3>
+<p>È la misura più urgente e protegge anche le versioni non più supportate, ma va affiancata dall'aggiornamento e dalla verifica di eventuali intrusioni già avvenute.</p>
