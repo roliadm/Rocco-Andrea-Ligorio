@@ -1,0 +1,13 @@
+{
+  "titolo": "Phishing InfoCamere: il falso login che ruba le credenziali di imprese e studi",
+  "slug": "phishing-infocamere-falso-login-credenziali",
+  "estratto": "Phishing InfoCamere: una pagina di login falsa ruba codice utente e password. Come riconoscerla e cosa fare subito se hai inserito i tuoi dati.",
+  "categorie": ["Informatica"],
+  "tag": ["Phishing", "Truffe online", "Sicurezza informatica", "Password", "Autenticazione a due fattori"],
+  "seo": {
+    "titolo": "Phishing InfoCamere: come riconoscere il falso login",
+    "descrizione": "Phishing InfoCamere segnalato dal CERT-AGID: come riconoscere la pagina di login falsa, cosa rischia lo studio e cosa fare se hai inserito i dati.",
+    "keyword": "phishing InfoCamere"
+  },
+  "stato": "draft"
+}
