@@ -1,0 +1,83 @@
+<p>Negli studi di commercialisti, consulenti del lavoro e CAF la Carta d'Identità Elettronica è ormai una chiave di tutti i giorni: con la CIE si entra nell'area riservata dell'Agenzia delle Entrate, nel cassetto fiscale, in INPS e in molti altri servizi pubblici. Proprio per questo il <strong>phishing CIE</strong> scoperto a fine novembre 2026 merita qualche minuto di attenzione: una finta pagina di accesso "a tema Agenzia delle Entrate" non si limita a rubare la password, ma prova a farsi consegnare in diretta anche il codice ricevuto via SMS o l'approvazione sull'app CieID. In questo articolo ti spiego cosa è successo, come riconoscere la trappola e cosa fare subito se tu o un collega avete inserito i dati.</p>
+
+<h2>Cosa è successo: il phishing CIE in breve</h2>
+<p>Il 25 novembre 2026 il CERT-AGID, la struttura dell'Agenzia per l'Italia Digitale che segue gli attacchi rivolti a cittadini e pubblica amministrazione, ha individuato una campagna che imita la pagina di accesso con CIE di livello 2. L'allerta è stata pubblicata il 26 novembre, con il titolo <a href="https://cert-agid.gov.it/news/lidentita-digitale-cie-nel-mirino-dei-criminali-con-phishing-interattivo/" target="_blank" rel="noopener">"L'identità digitale CIE nel mirino dei criminali con phishing interattivo"</a>. Il giorno dopo anche l'<a href="https://www.agenziaentrate.gov.it/portale/avviso-del-27-novembre" target="_blank" rel="noopener">Agenzia delle Entrate ha pubblicato un avviso</a> per mettere in guardia contribuenti e intermediari: l'Agenzia non ha nulla a che fare con questi messaggi, il suo nome viene usato solo come esca.</p>
+<p>Dalle schermate diffuse dal CERT-AGID e riprese da <a href="https://pasqualepillitteri.it/news/36880/phishing-cie-agenzia-entrate-telegram" target="_blank" rel="noopener">Pasquale Pillitteri</a> e da <a href="https://zon.it/phishing-agenzia-entrate-credenziali-cie/" target="_blank" rel="noopener">Zon.it</a> emergono questi elementi:</p>
+<ul>
+<li>la pagina falsa si presenta come <strong>"Richiesta d'accesso CIE livello 2"</strong> con la dicitura Agenzia delle Entrate, i loghi del Ministero dell'Interno e della CIE;</li>
+<li>è ospitata su un <strong>sito di terzi compromesso</strong>, cioè un dominio legittimo di qualcun altro, violato e usato come appoggio;</li>
+<li>riproduce i pulsanti tipici dell'accesso vero: modulo per le credenziali, riquadro "Entra con App CieID" con conto alla rovescia, accesso con lettura della carta, link per una nuova password;</li>
+<li>non si sa ancora con quale messaggio (email, SMS o altro) le vittime vengano portate sulla pagina, né quante persone siano state raggiunte.</li>
+</ul>
+
+<h2>Perché questo phishing è diverso: la truffa "in diretta"</h2>
+<p>Il phishing classico funziona come una rete da pesca: la pagina raccoglie username e password e i criminali li usano più tardi. Qui invece il CERT-AGID parla di <strong>phishing interattivo</strong>: dietro la pagina c'è una persona che segue la vittima passo per passo.</p>
+
+<h3>Il pannello dei truffatori</h3>
+<p>Quando qualcuno apre la pagina, i criminali ricevono una notifica su <strong>Telegram</strong> e si collegano a un pannello di controllo, interamente in italiano. Da lì decidono quale schermata mostrare alla vittima:</p>
+<ul>
+<li>la richiesta di <strong>dati personali</strong>;</li>
+<li>la richiesta del <strong>codice ricevuto via SMS o via email</strong>;</li>
+<li>la richiesta di <strong>approvare una notifica sull'app CieID</strong>;</li>
+<li>una schermata finale di "accesso riuscito".</li>
+</ul>
+
+<h3>Errori finti e domande su misura</h3>
+<p>Per ogni passaggio il pannello ha anche un pulsante "errore": simula un inserimento sbagliato e spinge la vittima a ridigitare la password o a chiedere un nuovo codice. In più l'operatore può scrivere una <strong>domanda personalizzata</strong>, per esempio sul codice fiscale, adattandola alle risposte ricevute. È un meccanismo pensato per superare il secondo fattore di autenticazione: mentre tu inserisci il codice sulla pagina falsa, il criminale lo usa in contemporanea sul sito vero.</p>
+<p>Il CERT-AGID presenta l'aggiramento del secondo fattore come obiettivo della campagna; al momento non sono stati resi noti accessi riusciti. Ma il messaggio per noi è chiaro: <strong>l'SMS con il codice da solo non ci protegge</strong> se siamo noi a consegnarlo al truffatore.</p>
+
+<h2>Perché uno studio dovrebbe preoccuparsene</h2>
+<p>Con la CIE di livello 2 non si entra solo nella propria area personale. Vedo spesso titolari che usano la propria identità digitale per operare come incaricati o gestori per lo studio e per i clienti. Un accesso rubato può quindi significare:</p>
+<ul>
+<li>consultazione di <strong>dichiarazioni, redditi e dati fiscali</strong>, propri e talvolta dei clienti;</li>
+<li>accesso ad altri servizi pubblici che accettano la CIE (INPS, fascicolo sanitario, piattaforme regionali);</li>
+<li>informazioni utili per <strong>truffe successive</strong>, come richieste di pagamento credibili o cambi di IBAN;</li>
+<li>un possibile problema di <strong>data breach</strong> ai sensi del GDPR, se sono coinvolti dati dei clienti.</li>
+</ul>
+<p>È lo stesso schema già visto con il <a href="https://www.roccoandrealigorio.it/?p=407">phishing SPID sul falso portale Tessera Sanitaria</a> e con il <a href="https://www.roccoandrealigorio.it/?p=447">falso login di InfoCamere</a>: i criminali puntano ai servizi che usiamo per lavoro, perché valgono di più.</p>
+
+<h2>Come riconoscere la finta pagina della CIE</h2>
+
+<h3>1. Da dove sei arrivato?</h3>
+<p>Se la pagina di accesso si è aperta da un link in un'email, in un SMS o in una chat, fermati. Per l'Agenzia delle Entrate e per gli altri servizi pubblici la regola è una sola: <strong>entra sempre digitando l'indirizzo o da un preferito salvato</strong>, mai dai link nei messaggi.</p>
+
+<h3>2. Controlla il dominio</h3>
+<p>Il dominio è la parte dell'indirizzo prima della prima barra "/". L'accesso con CIE avviene su indirizzi del Ministero dell'Interno, che terminano con <strong>interno.gov.it</strong>. Se leggi un nome che non c'entra nulla (come succede con i siti compromessi usati in questa campagna) non inserire niente. Il lucchetto non basta: anche i siti truffa hanno il certificato HTTPS.</p>
+
+<h3>3. Approva solo ciò che hai avviato tu</h3>
+<p>Una notifica sull'app CieID o un codice via SMS vanno usati <strong>solo se hai appena iniziato tu l'accesso</strong> sul sito ufficiale. Se arrivano all'improvviso, o se una pagina ti chiede di "ripetere" più volte il codice, è un segnale d'allarme.</p>
+
+<h3>4. Errori strani e domande insolite</h3>
+<p>Il portale vero non ti fa domande aggiuntive a metà accesso e non ti chiede di confermare dati personali in un modulo libero. Un errore che si ripete senza motivo o una domanda "su misura" sono proprio i trucchi del pannello descritto sopra.</p>
+
+<h2>Cosa fare subito se hai inserito i dati</h2>
+<ol>
+<li><strong>Cambia la password della CIE</strong> dal portale ufficiale <a href="https://www.cartaidentita.interno.gov.it/pgic" target="_blank" rel="noopener">cartaidentita.interno.gov.it</a>, raggiunto digitando l'indirizzo.</li>
+<li>Se hai consegnato un codice o approvato una notifica, valuta con l'<a href="https://www.cartaidentita.interno.gov.it/assistenza/" target="_blank" rel="noopener">assistenza CIE</a> la <strong>revoca delle credenziali</strong> di livello 1 e 2 e controlla i dispositivi associati all'app CieID.</li>
+<li>Controlla gli <strong>ultimi accessi</strong> all'area riservata dell'Agenzia delle Entrate e degli altri servizi usati con la CIE.</li>
+<li>Conserva il messaggio e l'indirizzo della pagina e <strong>segnala alla Polizia Postale</strong>, anche tramite il Commissariato di PS Online.</li>
+<li>Se l'account era usato per conto di clienti, valuta con il responsabile privacy se si tratta di una <strong>violazione da notificare</strong>.</li>
+</ol>
+
+<h2>Le abitudini che proteggono lo studio</h2>
+<ul>
+<li><strong>Preferiti condivisi</strong>: crea in ogni browser dello studio una cartella con gli indirizzi ufficiali dei servizi pubblici più usati.</li>
+<li><strong>Una regola scritta</strong>: "codici e notifiche si usano solo per accessi avviati da noi". Semplice da ricordare, efficace.</li>
+<li><strong>Cinque minuti di formazione</strong> quando esce una campagna come questa: mostrare la schermata falsa ai colleghi vale più di un lungo corso. Ne ho parlato nella guida sulla <a href="https://www.roccoandrealigorio.it/?p=356">formazione sulla sicurezza informatica</a>.</li>
+<li><strong>Filtri su posta e navigazione</strong>: un buon filtro antispam e un filtro DNS bloccano molti di questi siti prima che arrivino sullo schermo.</li>
+</ul>
+<p>Se vuoi una mano a mettere in ordine accessi, browser e filtri dello studio, trovi come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>L'Agenzia delle Entrate può chiedermi di accedere con la CIE tramite un link?</h3>
+<p>Diffida sempre di un link che ti porta a un accesso. L'Agenzia ha chiarito di non avere legami con questi messaggi: entra nell'area riservata partendo dal sito ufficiale, digitando l'indirizzo.</p>
+
+<h3>Ho l'autenticazione a due fattori: sono al sicuro?</h3>
+<p>Non del tutto. Questo phishing è costruito proprio per farti consegnare il codice SMS o l'approvazione su CieID in tempo reale. Il secondo fattore protegge solo se lo usi per accessi che hai avviato tu.</p>
+
+<h3>Come capisco se la pagina di accesso CIE è quella vera?</h3>
+<p>Guarda il dominio nella barra degli indirizzi: l'accesso con CIE avviene su indirizzi del Ministero dell'Interno che terminano con interno.gov.it. Se il nome è diverso, chiudi la pagina.</p>
+
+<h3>Cosa faccio se un collega ha già approvato una notifica sospetta?</h3>
+<p>Agisci subito: cambio password dal portale ufficiale, contatto con l'assistenza CIE per valutare la revoca delle credenziali, controllo degli accessi recenti e segnalazione alla Polizia Postale.</p>

@@ -1,0 +1,13 @@
+{
+  "titolo": "Phishing CIE: il falso accesso all'Agenzia delle Entrate che chiede anche i codici",
+  "slug": "phishing-cie-falso-accesso-agenzia-entrate",
+  "estratto": "Phishing CIE: una finta pagina dell'Agenzia delle Entrate ruba password e codici di accesso. Come riconoscerla e cosa fare se hai inserito i dati.",
+  "categorie": ["Informatica"],
+  "tag": ["Phishing", "Truffe online", "Autenticazione a due fattori", "Password", "Sicurezza informatica"],
+  "seo": {
+    "titolo": "Phishing CIE: la finta pagina delle Entrate e cosa fare",
+    "descrizione": "Phishing CIE segnalato dal CERT-AGID: la finta pagina delle Entrate chiede password e codici in tempo reale. Come riconoscerla e cosa fare subito.",
+    "keyword": "phishing CIE"
+  },
+  "stato": "draft"
+}
