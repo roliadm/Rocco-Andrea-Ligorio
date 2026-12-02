@@ -2,12 +2,22 @@
   "titolo": "Falla di WP Rocket: il plugin di velocità WordPress sotto attacco, cosa fare",
   "slug": "falla-wp-rocket-sito-wordpress",
   "estratto": "Falla di WP Rocket sotto attacco: chi usa il plugin di velocità su WordPress deve aggiornarlo e controllare che nel sito non siano rimasti file sospetti.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Aggiornamenti di sicurezza", "WordPress", "Siti web"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "WordPress",
+    "Siti web"
+  ],
   "seo": {
     "titolo": "Falla di WP Rocket: aggiorna il plugin e controlla il sito",
     "descrizione": "Falla di WP Rocket già sfruttata dagli hacker: quali versioni sono a rischio, come aggiornare e come capire se il sito WordPress è stato compromesso.",
     "keyword": "falla di WP Rocket"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falla di WP Rocket: il plugin di velocità WordPress sotto attacco, cosa fare",
+  "id": 453
 }
