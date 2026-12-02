@@ -1,0 +1,63 @@
+<p>Se il sito dello studio o dell'azienda è fatto con WordPress ed è veloce, c'è una buona probabilità che dietro ci sia WP Rocket, uno dei plugin di velocizzazione più diffusi al mondo. A fine novembre 2026 è stata resa pubblica una <strong>falla di WP Rocket</strong> classificata come critica, e nel giro di pochi giorni sono partiti attacchi automatici su larga scala. In questo articolo ti spiego in parole semplici cosa è successo, come capire se il tuo sito è esposto, cosa fare subito e come verificare che nessuno sia già entrato.</p>
+
+<h2>Cos'è la falla di WP Rocket e perché è grave</h2>
+<p>La vulnerabilità è registrata come <strong>CVE-2026-125812</strong> (il CVE è il codice internazionale con cui si identifica una falla) e ha un punteggio di gravità di <strong>9,8 su 10</strong>. Secondo l'<a href="https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/" target="_blank" rel="noopener">analisi di Patchstack</a>, società specializzata nella sicurezza di WordPress, permette a un attaccante <strong>senza alcuna password</strong> di scrivere ed eseguire codice sul server del sito. In gergo si chiama "esecuzione remota di codice": in pratica chi la sfrutta può fare sul sito quasi tutto quello che vuole.</p>
+<p>Il meccanismo, semplificando, è questo: WP Rocket usa un piccolo script che gira nel browser dei visitatori, misura le pagine e invia i risultati al sito. Il plugin non controllava abbastanza bene i dati ricevuti, così una richiesta costruita ad arte poteva convincere il sito a scaricare un file da un indirizzo esterno e a salvarlo come file PHP, cioè come codice pronto da eseguire.</p>
+
+<h3>Quali siti sono a rischio</h3>
+<p>Sono vulnerabili le versioni di WP Rocket <strong>precedenti alla 3.24.2</strong>, ma solo se nel plugin è attiva almeno una di queste due opzioni:</p>
+<ul>
+<li><strong>LazyLoad for CSS background images</strong> (caricamento ritardato delle immagini di sfondo);</li>
+<li><strong>Host Fonts Locally</strong> (caricamento dei caratteri dal proprio server invece che da Google Fonts).</li>
+</ul>
+<p>Entrambe sono disattivate di serie, ma le vedo attivate spesso, perché sono proprio le opzioni che si accendono quando si vuole migliorare il punteggio di velocità del sito. La seconda, tra l'altro, è molto usata in Italia per evitare di caricare i font da Google, scelta consigliata anche per ragioni di privacy. Quindi non darei per scontato di essere al sicuro.</p>
+
+<h2>Gli attacchi sono già in corso</h2>
+<p>Non si tratta di un rischio teorico. Patchstack riporta il <strong>primo tentativo di sfruttamento il 25 novembre 2026</strong>, condotto inizialmente a mano. Nel giro di un giorno sono arrivate le campagne automatiche: <strong>decine di migliaia di tentativi bloccati solo il 26 novembre</strong>. Anche <a href="https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/wp-rocket/wp-rocket-3242-unauthenticated-remote-code-execution" target="_blank" rel="noopener">Wordfence</a>, l'altro grande nome della sicurezza WordPress, ha censito la falla e registra attacchi bloccati.</p>
+<p>Questi attacchi funzionano come una pesca a strascico: programmi automatici provano la falla su migliaia di siti, senza guardare chi ci sia dietro. Il sito di un piccolo studio professionale viene colpito esattamente come quello di una grande azienda. E un sito compromesso può essere usato per diffondere malware, ospitare pagine di phishing o rubare i dati inseriti nei moduli di contatto, con tutte le conseguenze anche sul piano del GDPR.</p>
+
+<h2>Cosa fare subito: aggiornare WP Rocket</h2>
+<p>La correzione è già disponibile. Ecco i passi, in ordine:</p>
+<ol>
+<li><strong>Controlla la versione</strong>: in WordPress vai su <em>Plugin → Plugin installati</em> e cerca WP Rocket. Se la versione è inferiore alla 3.24.2, il sito va aggiornato.</li>
+<li><strong>Fai un backup</strong> prima di aggiornare, come per ogni intervento sul sito. Se il backup c'è ma non l'hai mai provato, ti consiglio di leggere la mia guida sul <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>.</li>
+<li><strong>Aggiorna il plugin</strong> alla 3.24.2 o successiva. WP Rocket è un plugin a pagamento: l'aggiornamento automatico funziona solo se la licenza è attiva. Se la licenza è scaduta, rinnovala o fai disattivare il plugin finché non è aggiornato.</li>
+<li><strong>Se non puoi aggiornare subito</strong>, Patchstack indica come misura temporanea di disattivare entrambe le opzioni citate sopra, che si trovano nelle impostazioni di WP Rocket.</li>
+<li><strong>Svuota la cache</strong> del plugin e, se l'hosting ne ha una sua, anche quella.</li>
+</ol>
+
+<h2>Il sito è stato attaccato? I controlli da fare</h2>
+<p>C'è un punto che molti sottovalutano: <strong>l'aggiornamento blocca i nuovi attacchi, ma non rimuove i file già inseriti</strong> da chi è entrato prima. Patchstack lo sottolinea chiaramente. Se il sito ha girato con una versione vulnerabile e le opzioni attive, soprattutto dopo il 25 novembre, vale la pena fare qualche verifica.</p>
+
+<h3>File PHP sospetti</h3>
+<p>Gli attacchi osservati lasciano file con nomi come <strong>wp-media-qualcosa.php</strong> in queste cartelle del sito:</p>
+<ul>
+<li><code>wp-content/wp-rocket-config/</code></li>
+<li><code>wp-content/uploads/</code></li>
+<li><code>wp-content/</code> (direttamente nella cartella principale)</li>
+</ul>
+<p>Nella cartella <em>uploads</em>, in particolare, in condizioni normali non dovrebbero esserci file PHP: lì vanno immagini e documenti. Un file PHP comparso di recente è un forte campanello d'allarme.</p>
+
+<h3>Log del server e traffico in uscita</h3>
+<p>Chi gestisce il sito, o l'assistenza dell'hosting, può controllare nei log le richieste verso <code>admin-ajax.php</code> con il parametro <strong>rocket_beacon</strong> provenienti da indirizzi che non hanno mai aperto la pagina, e le connessioni in uscita dal server verso indirizzi insoliti, ad esempio domini <em>nip.io</em> o tunnel <em>trycloudflare.com</em>. Sono le tracce indicate da Patchstack.</p>
+
+<h3>Se trovi qualcosa</h3>
+<p>Non limitarti a cancellare il file: chi è entrato potrebbe aver lasciato altre "porte sul retro". In questi casi la strada più sicura è ripristinare un backup precedente all'attacco, poi aggiornare tutto, cambiare le password di amministratori, database e FTP e controllare gli utenti WordPress. Se nel sito ci sono moduli con dati personali, valuta con il consulente privacy se si tratta di un <a href="https://www.roccoandrealigorio.it/?p=276">data breach da notificare entro 72 ore</a>.</p>
+
+<h2>La lezione: chi aggiorna i plugin del tuo sito?</h2>
+<p>Quello di WP Rocket è solo l'ultimo caso di una serie: nelle ultime settimane ho scritto anche della <a href="https://www.roccoandrealigorio.it/?p=350">falla negli aggiornamenti di WordPress 7.1.4</a> e del caso <a href="https://www.roccoandrealigorio.it/?p=320">UpdraftPlus</a>. Il problema di fondo, che vedo spesso negli studi e nelle PMI, è sempre lo stesso: il sito viene realizzato, consegnato e poi nessuno ha più il compito di aggiornarlo.</p>
+<p>Ti suggerisco di chiarire tre cose:</p>
+<ul>
+<li><strong>chi è responsabile</strong> degli aggiornamenti di WordPress e dei plugin, con un nome e un cognome;</li>
+<li><strong>quali licenze</strong> a pagamento usa il sito (come WP Rocket) e quando scadono, perché una licenza scaduta spesso significa niente aggiornamenti;</li>
+<li><strong>quanti plugin</strong> sono davvero necessari: ognuno in più è un possibile punto d'ingresso.</li>
+</ul>
+<p>Se vuoi un controllo del sito o una gestione continuativa degli aggiornamenti, puoi trovare come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso un altro plugin di cache, sono coinvolto?</h3>
+<p>No, questa falla riguarda solo WP Rocket. Vale comunque la regola generale: tutti i plugin vanno tenuti aggiornati, perché falle simili escono regolarmente anche per altri prodotti.</p>
+<h3>Ho WP Rocket ma le due opzioni sono spente: devo aggiornare lo stesso?</h3>
+<p>Sì. Il sito non è sfruttabile con questo attacco, ma basta che qualcuno attivi un'opzione in futuro per diventarlo. Aggiornare costa pochi minuti e chiude la questione.</p>
+<h3>Come faccio a sapere se il mio sito usa WP Rocket?</h3>
+<p>Se hai accesso all'amministrazione di WordPress, lo trovi nell'elenco dei plugin installati. Altrimenti chiedilo a chi ha realizzato o gestisce il sito: è una domanda a cui dovrebbe saper rispondere subito.</p>
