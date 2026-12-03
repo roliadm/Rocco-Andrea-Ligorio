@@ -15,5 +15,8 @@
     "descrizione": "Conservazione dei dati per studi e PMI: tempi per documenti, email e backup, cosa chiede il GDPR e una tabella pratica per decidere cosa tenere.",
     "keyword": "conservazione dei dati"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Conservazione dei dati: quanto tenere documenti, email e backup in studio",
+  "id": 455
 }
