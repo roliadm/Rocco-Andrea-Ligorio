@@ -1,0 +1,74 @@
+<p>In molti uffici che seguo c'è almeno un PC con qualche piccolo programma gratuito installato "perché è comodo": un gestore di file più pratico di Esplora risorse, un'utility per rimettere a posto le icone del desktop, un visualizzatore di PDF. Di solito nessuno ci pensa più. A fine novembre però due di questi programmi, <strong>Q-Dir e DesktopOK</strong>, sono finiti al centro di un'indagine di Microsoft: le versioni scaricate dal sito ufficiale dello sviluppatore installavano, insieme al programma vero, un software di controllo remoto nascosto. È un esempio concreto di <strong>programmi gratuiti infetti</strong> senza che l'utente abbia fatto nulla di sbagliato. In questo articolo ti spiego cosa è successo, come controllare se i PC del tuo studio sono coinvolti e quali regole adottare per installare software gratuito senza rischi inutili.</p>
+
+<h2>Cosa è successo a Q-Dir e DesktopOK</h2>
+<p>Q-Dir è un gestore di file che mostra più cartelle affiancate; DesktopOK salva e ripristina la disposizione delle icone sul desktop. Sono entrambi prodotti dallo sviluppatore SoftwareOK e sono molto diffusi proprio perché leggeri e gratuiti.</p>
+<p>Il 26 novembre 2026 i ricercatori di AhnLab hanno segnalato che alcuni file di installazione non corrispondevano alle impronte digitali (gli hash, una specie di "codice fiscale" del file) pubblicate sul sito di download. Il 2 dicembre <a href="https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/" target="_blank" rel="noopener">Microsoft Threat Intelligence ha pubblicato un'analisi dettagliata</a>: secondo Microsoft gli attaccanti hanno manomesso gli installatori e gli aggiornamenti <strong>sul canale ufficiale di download e aggiornamento</strong> di SoftwareOK. Come siano riusciti a farlo non è ancora stato chiarito.</p>
+
+<h3>Le versioni coinvolte</h3>
+<p>Le versioni manomesse confermate dai ricercatori, riportate anche da <a href="https://cybersecuritynews.com/hackers-turn-trusted-windows-software/" target="_blank" rel="noopener">Cyber Security News</a>, sono:</p>
+<ul>
+<li><strong>Q-Dir</strong> 12.83, 12.84 e 12.85;</li>
+<li><strong>DesktopOK</strong> 12.82 e 12.85.</li>
+</ul>
+<p>Gli stessi ricercatori avvertono che l'elenco potrebbe non comprendere tutti i file distribuiti nel periodo dell'attacco. Inoltre Microsoft ha osservato che anche <strong>installazioni più vecchie</strong> di Q-Dir hanno scaricato la versione infetta tramite il proprio aggiornamento automatico. Quindi, se avete uno di questi programmi, non basta guardare il numero di versione: va controllato il PC.</p>
+
+<h3>Cosa faceva il software nascosto</h3>
+<p>L'installatore manomesso avviava il programma vero, così l'utente non notava nulla, e intanto installava in silenzio un <strong>RAT</strong> (Remote Access Trojan, cioè un programma che permette a un estraneo di comandare il PC a distanza) scritto in Python, chiamato DeviceSync. Secondo Microsoft questo strumento permette di eseguire comandi, leggere e spostare file e catturare schermate. Su alcuni computer è stata trovata anche una <strong>seconda backdoor</strong>, indipendente dalla prima, con collegamenti propri verso i server degli attaccanti.</p>
+<p>Due dettagli sono importanti per chi gestisce i PC di un ufficio:</p>
+<ul>
+<li>il programma vero contenuto nell'installatore era regolarmente <strong>firmato digitalmente</strong> dallo sviluppatore, ma quella firma non garantiva nulla sul "pacchetto" esterno che lo conteneva;</li>
+<li>il software malevolo si avviava da solo con Windows tramite voci di avvio e attività pianificate: <strong>disinstallare Q-Dir o DesktopOK non lo rimuove</strong>.</li>
+</ul>
+
+<h2>Perché i programmi gratuiti infetti riguardano anche il tuo studio</h2>
+<p>Il consiglio classico è "scarica solo dal sito ufficiale". Resta valido, ma questo caso mostra il suo limite: qui il sito ufficiale era proprio il problema. È quello che in gergo si chiama <strong>attacco alla catena di fornitura</strong> (supply chain): invece di colpire te, l'attaccante colpisce un fornitore di cui ti fidi e arriva a te attraverso di lui.</p>
+<p>Per uno studio professionale le conseguenze possono essere serie. Un PC con un accesso remoto nascosto può esporre documenti dei clienti, password salvate nel browser, la posta e le cartelle condivise in rete. Se ci sono dati personali coinvolti, scattano anche gli obblighi del GDPR sulla gestione delle violazioni, di cui ho parlato nell'articolo su <a href="https://www.roccoandrealigorio.it/?p=276">cosa fare in caso di data breach</a>.</p>
+<p>C'è poi un aspetto che vedo spesso: utility come queste vengono installate dal singolo dipendente, magari anni fa, e non compaiono in nessun elenco. Nessuno le aggiorna consapevolmente, nessuno sa che ci sono. È esattamente il tipo di software che sfugge ai controlli.</p>
+
+<h2>Come controllare i PC dell'ufficio</h2>
+<p>Ecco i passi pratici, in ordine.</p>
+<ol>
+<li><strong>Cerca Q-Dir e DesktopOK su tutti i PC.</strong> Guarda in Impostazioni &gt; App &gt; App installate, ma anche nelle cartelle Download, sul desktop e nelle cartelle sincronizzate (OneDrive, NAS, cartelle condivise): esistono anche versioni "portable", che funzionano senza installazione.</li>
+<li><strong>Aggiorna e avvia una scansione completa con Microsoft Defender</strong> o con l'antivirus aziendale. Microsoft ha già inserito questi file tra le minacce riconosciute; verifica che le definizioni siano aggiornate e che la protezione basata sul cloud sia attiva.</li>
+<li><strong>Cerca i segni lasciati dal malware.</strong> Microsoft indica, tra gli altri, una cartella <strong>DeviceSync</strong> dentro C:\ProgramData e un'attività pianificata chiamata MicrosoftEdge_dcntel nella cartella UPnp dell'Utilità di pianificazione. Se trovi uno di questi elementi, considera il PC compromesso.</li>
+<li><strong>Se il PC è compromesso, isolalo dalla rete</strong> (scollega il cavo, spegni il Wi-Fi) e non limitarti a cancellare i file: la scelta più sicura è reinstallare Windows da zero e ripristinare i dati da un backup pulito.</li>
+<li><strong>Cambia le password</strong> usate su quel PC, partendo da posta, home banking, gestionali e accessi ai portali pubblici, e facendolo <strong>da un altro dispositivo</strong> sicuro.</li>
+<li><strong>Elimina le copie degli installatori</strong> rimaste su cartelle condivise o chiavette, così nessuno le reinstalla per errore.</li>
+</ol>
+<p>Se non trovi i programmi, il problema non ti riguarda direttamente. Ma è il momento giusto per mettere ordine nel software installato in ufficio.</p>
+
+<h2>Regole per usare programmi gratuiti in ufficio</h2>
+<p>Non serve vietare tutto. Serve qualche regola semplice, valida per tutti.</p>
+
+<h3>Chi installa e cosa</h3>
+<p>Il passo più efficace è far lavorare i dipendenti con un <strong>account utente standard</strong>, non da amministratore: così non possono installare programmi da soli e ogni nuovo software passa da chi gestisce l'informatica. Ne ho parlato nella guida su <a href="https://www.roccoandrealigorio.it/?p=334">account amministratore e utente standard</a>.</p>
+
+<h3>Un elenco del software autorizzato</h3>
+<p>Tieni un elenco dei programmi ammessi e di dove sono installati, dentro l'<a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a> dello studio. Quando esce una notizia come questa, in cinque minuti sai se sei coinvolto.</p>
+
+<h3>Meno programmi, meno rischi</h3>
+<ul>
+<li>Prima di installare un'utility chiediti se Windows o Microsoft 365 fanno già la stessa cosa.</li>
+<li>Preferisci programmi con uno sviluppatore riconoscibile, aggiornamenti regolari e, se esiste, una versione con licenza commerciale: molti programmi "gratis" lo sono solo per uso personale.</li>
+<li>Disinstalla ciò che non si usa più: un programma dimenticato è un programma non controllato.</li>
+<li>Quando il sito pubblica l'hash del file, confrontalo prima di installare: in questo caso è proprio così che sono stati scoperti i file manomessi.</li>
+</ul>
+
+<h3>Una protezione che guarda i comportamenti</h3>
+<p>Un antivirus tradizionale riconosce i file già noti; un sistema <strong>EDR</strong> osserva anche i comportamenti sospetti, come un programma che si collega di nascosto a server esterni. Per capire cosa serve davvero al tuo ufficio puoi leggere il confronto tra <a href="https://www.roccoandrealigorio.it/?p=370">antivirus ed EDR</a>.</p>
+
+<p>Se vuoi una mano a fare l'inventario del software dei PC o a impostare le regole di installazione, trovi come posso aiutarti nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Ho Q-Dir sul PC ma una versione vecchia: sono al sicuro?</h3>
+<p>Non è detto. Microsoft ha osservato installazioni più vecchie che hanno scaricato la versione infetta tramite l'aggiornamento automatico. Fai comunque una scansione completa e cerca la cartella DeviceSync in C:\ProgramData.</p>
+
+<h3>Basta disinstallare il programma?</h3>
+<p>No. Il software malevolo si avvia da solo con Windows indipendentemente da Q-Dir o DesktopOK. Se il PC risulta infetto, la strada più sicura è reinstallare il sistema e cambiare le password da un altro dispositivo.</p>
+
+<h3>Allora non devo più usare programmi gratuiti?</h3>
+<p>Puoi usarli, ma con criterio: pochi, scelti, registrati nell'inventario e installati solo da chi gestisce l'informatica dello studio. Molti programmi gratuiti sono affidabili; il punto è sapere sempre cosa c'è sui PC.</p>
+
+<h3>La firma digitale del programma non bastava a garantirlo?</h3>
+<p>In questo caso no: era firmato il programma vero, non l'installatore che lo conteneva e che scaricava il malware. La firma è un buon segnale, ma va guardata sul file che esegui davvero.</p>
