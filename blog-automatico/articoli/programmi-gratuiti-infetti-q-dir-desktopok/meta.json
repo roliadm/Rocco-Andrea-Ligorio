@@ -2,12 +2,22 @@
   "titolo": "Programmi gratuiti infetti: il caso Q-Dir e DesktopOK e cosa fare in studio",
   "slug": "programmi-gratuiti-infetti-q-dir-desktopok",
   "estratto": "Q-Dir e DesktopOK scaricati dal sito ufficiale installavano una backdoor. Come capire se sei coinvolto e come scegliere i programmi gratuiti in ufficio.",
-  "categorie": ["Informatica"],
-  "tag": ["Malware", "Sicurezza informatica", "Windows 11", "Aggiornamenti di sicurezza"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Malware",
+    "Sicurezza informatica",
+    "Windows 11",
+    "Aggiornamenti di sicurezza"
+  ],
   "seo": {
     "titolo": "Programmi gratuiti infetti: il caso Q-Dir e DesktopOK",
     "descrizione": "Programmi gratuiti infetti dal sito ufficiale: cosa è successo a Q-Dir e DesktopOK, come verificare i PC dello studio e le regole per installare software.",
     "keyword": "programmi gratuiti infetti"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Programmi gratuiti infetti: il caso Q-Dir e DesktopOK e cosa fare in studio",
+  "id": 459
 }
