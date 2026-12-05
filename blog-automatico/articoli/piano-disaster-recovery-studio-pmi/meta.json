@@ -2,12 +2,22 @@
   "titolo": "Piano di disaster recovery: come ripartire dopo un guasto o un attacco",
   "slug": "piano-disaster-recovery-studio-pmi",
   "estratto": "Il backup non basta se non sai in quanto tempo ripartire. RPO, RTO e i 6 passi per scrivere e provare il piano di disaster recovery dello studio.",
-  "categorie": ["Informatica"],
-  "tag": ["Backup", "Ransomware", "GDPR", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Backup",
+    "Ransomware",
+    "GDPR",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "Piano di disaster recovery: la guida per studi e PMI",
     "descrizione": "Piano di disaster recovery spiegato semplice: cosa sono RPO e RTO, come scriverlo in 6 passi e come provarlo per far ripartire lo studio dopo un guasto.",
     "keyword": "piano di disaster recovery"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Piano di disaster recovery: come ripartire dopo un guasto o un attacco",
+  "id": 463
 }
