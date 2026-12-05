@@ -1,0 +1,13 @@
+{
+  "titolo": "Falla Acronis Backup: hosting cPanel e Plesk sotto attacco, cosa chiedere al provider",
+  "slug": "falla-acronis-backup-cpanel-plesk",
+  "estratto": "Una falla nel backup Acronis per cPanel e Plesk è già sfruttata. Chi è coinvolto, cosa chiedere al provider e come proteggere il sito dello studio.",
+  "categorie": ["Informatica"],
+  "tag": ["Backup", "Siti web", "Aggiornamenti di sicurezza", "Sicurezza informatica"],
+  "seo": {
+    "titolo": "Falla Acronis Backup: cPanel e Plesk sotto attacco",
+    "descrizione": "Falla Acronis Backup già sfruttata sui server cPanel e Plesk: chi è coinvolto, le domande da fare al provider e come tenere al sicuro il sito dello studio.",
+    "keyword": "falla Acronis Backup"
+  },
+  "stato": "draft"
+}

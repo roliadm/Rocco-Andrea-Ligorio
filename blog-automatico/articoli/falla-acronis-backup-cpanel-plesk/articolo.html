@@ -1,0 +1,59 @@
+<p>Quasi tutti gli studi e le piccole aziende che seguo hanno il sito e spesso anche la posta su un hosting gestito da altri: il provider, l'agenzia che ha fatto il sito, a volte un consulente che "ci pensa lui". Dietro le quinte quei server vengono amministrati con pannelli come <strong>cPanel</strong> o <strong>Plesk</strong>, e il backup è spesso affidato a un componente aggiuntivo. Il 3 dicembre Acronis ha comunicato che una <strong>falla Acronis Backup</strong> proprio nei plugin per questi pannelli è già usata in attacchi reali. Non è un problema che devi risolvere tu con le tue mani, ma è un ottimo motivo per fare due domande al tuo fornitore. In questo articolo ti spiego cosa è successo, chi è coinvolto, cosa chiedere a chi gestisce il tuo hosting e come tenere comunque al sicuro il sito dello studio.</p>
+
+<h2>Cosa è successo con la falla Acronis Backup</h2>
+<p>Acronis produce software di backup molto diffusi. Tra questi ci sono due estensioni che si installano sui server Linux di hosting: il <strong>plugin Acronis Backup per cPanel &amp; WHM</strong> e l'<strong>estensione Acronis Backup per Plesk</strong>. Servono all'amministratore del server per salvare e ripristinare siti, database e caselle email.</p>
+<p>Il 3 dicembre 2026 Acronis ha pubblicato il <a href="https://security-advisory.acronis.com/advisories/SEC-12645" target="_blank" rel="noopener">bollettino di sicurezza SEC-12645</a>, che riguarda la vulnerabilità <strong>CVE-2026-87887</strong>. Si tratta di un errore nei controlli di autorizzazione: in pratica il plugin non verifica bene chi ha il diritto di fare cosa, e questo può portare alla <strong>divulgazione di informazioni riservate</strong>. La gravità è stata valutata 7,5 su 10 (punteggio CVSS, la scala usata a livello internazionale per misurare la pericolosità delle falle).</p>
+<p>Il punto che rende la notizia urgente è che, secondo Acronis, la falla è stata <strong>sfruttata in attacchi limitati e mirati</strong>. Lo stesso giorno l'agenzia statunitense per la cybersicurezza ha inserito la vulnerabilità nel suo <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">catalogo delle falle sfruttate attivamente (KEV)</a>, dando alle agenzie federali americane tempo fino al 17 dicembre per correggerla. Acronis non ha diffuso altri dettagli sugli attacchi né su quali dati siano stati presi di mira.</p>
+<p>Non è la prima volta: a settembre era già stata segnalata come sfruttata un'altra vulnerabilità dello stesso plugin, la CVE-2026-87886, che permetteva di ottenere privilegi più alti sul server. Due falle sfruttate in pochi mesi nello stesso componente sono un segnale da non ignorare, come racconta anche <a href="https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/" target="_blank" rel="noopener">Help Net Security</a>.</p>
+
+<h2>Chi è coinvolto e chi no</h2>
+<p>È importante non fare confusione, perché "Acronis" è un nome che molti studi conoscono per il backup dei PC.</p>
+<ul>
+<li><strong>Coinvolti</strong>: i server di hosting Linux che usano il plugin Acronis Backup per cPanel &amp; WHM nelle versioni precedenti alla build 1.9.3.1031, oppure l'estensione per Plesk precedente alla build 1.8.12.659. Chi ha installato la versione 1.9.4 del plugin per cPanel, al momento della pubblicazione del bollettino, non aveva ancora una versione corretta.</li>
+<li><strong>Non coinvolti direttamente</strong>: il software Acronis installato sui PC o sui server Windows dell'ufficio. Il bollettino riguarda solo le estensioni per i pannelli di hosting.</li>
+</ul>
+<p>Quindi la domanda giusta non è "uso Acronis?", ma "<strong>il mio sito sta su un server cPanel o Plesk che usa il backup Acronis?</strong>". Se non lo sai, è normale: è un'informazione che conosce il tuo provider o chi gestisce il sito per te.</p>
+
+<h2>Cosa deve fare chi gestisce il server</h2>
+<p>Se sei tu ad amministrare un server (o hai un tecnico interno che lo fa), queste sono le indicazioni di Acronis:</p>
+<ol>
+<li><strong>Aggiornare subito</strong> il plugin per cPanel alla build 1.9.3.1031 e l'estensione per Plesk alla build 1.8.12.659. Se l'aggiornamento non compare ancora nel catalogo di Plesk, si può installare da riga di comando seguendo il bollettino.</li>
+<li>Chi usa la <strong>versione 1.9.4 per cPanel</strong> deve tornare temporaneamente alla 1.9.3 corretta, con il comando indicato nel bollettino, finché non esce una 1.9.4 sistemata.</li>
+<li><strong>Controllare i piani di protezione</strong>: cercare modifiche inattese ai piani di backup.</li>
+<li><strong>Controllare le opzioni di backup</strong> alla ricerca di comandi "pre" o "post" sconosciuti, cioè istruzioni che il sistema esegue prima o dopo ogni backup. Un comando che nessuno ricorda di aver messo è un campanello d'allarme.</li>
+</ol>
+<p>Se trovi qualcosa di strano, non limitarti ad aggiornare: considera il server potenzialmente compromesso, cambia le credenziali che conteneva e coinvolgi chi si occupa della sicurezza.</p>
+
+<h2>Cosa chiedere al tuo provider o alla tua agenzia</h2>
+<p>Nella maggior parte dei casi lo studio non tocca il server. Il tuo compito è fare le domande giuste, per iscritto, e conservare la risposta. Ti suggerisco queste:</p>
+<ul>
+<li>Il server su cui gira il nostro sito (e la nostra posta, se è lì) usa il <strong>plugin Acronis Backup per cPanel o Plesk</strong>?</li>
+<li>Se sì, <strong>è già stato aggiornato</strong> alla versione corretta indicata nel bollettino del 3 dicembre?</li>
+<li>Avete <strong>verificato i piani di backup</strong> e l'assenza di comandi pre/post sconosciuti, come raccomanda Acronis?</li>
+<li>Avete riscontrato <strong>attività sospette</strong> che riguardano i nostri dati? Se sì, quando pensate di avvisarci?</li>
+</ul>
+<p>Un fornitore serio risponde in poche ore e senza fastidio. Se la risposta è vaga o non arriva, hai imparato qualcosa di utile sul tuo fornitore, e vale la pena rifletterci prima del prossimo rinnovo. Ne avevo parlato anche a proposito di un <a href="https://www.roccoandrealigorio.it/?p=358">hosting violato e delle lezioni per sito ed email</a>.</p>
+
+<h3>E se ci fossero dati personali di mezzo?</h3>
+<p>Se il sito raccoglie dati dei clienti (moduli di contatto, aree riservate, prenotazioni) e il provider ti conferma un accesso non autorizzato, potresti trovarti davanti a una violazione di dati personali. In quel caso i tempi contano: il GDPR prevede la notifica al Garante entro 72 ore da quando ne vieni a conoscenza, se c'è un rischio per le persone. Ti ho spiegato i passi da seguire nella guida su <a href="https://www.roccoandrealigorio.it/?p=276">cosa fare in caso di data breach</a>.</p>
+
+<h2>La lezione: il backup del sito non deve stare solo dal provider</h2>
+<p>Questa vicenda mostra un punto debole che vedo spesso: lo studio pensa "il backup del sito lo fa l'hosting", e in effetti è vero. Ma se il backup sta <strong>sullo stesso server, o è gestito dallo stesso strumento</strong> che viene attaccato, nel giorno peggiore potresti non poterci contare.</p>
+<p>Per questo ti consiglio di applicare anche al sito la regola che uso per i dati dell'ufficio, la <a href="https://www.roccoandrealigorio.it/?p=211">regola del backup 3-2-1</a>: tre copie, su due supporti diversi, una delle quali fuori dal server principale.</p>
+<ul>
+<li><strong>Una copia indipendente</strong>: chiedi al provider o all'agenzia di esportare periodicamente sito e database in uno spazio separato (un altro servizio cloud o un archivio dello studio), non accessibile con le stesse credenziali dell'hosting.</li>
+<li><strong>Una frequenza sensata</strong>: per un sito vetrina che cambia poco basta una copia al mese e dopo ogni modifica importante; per un sito con prenotazioni o vendite serve molto più spesso.</li>
+<li><strong>Una prova di ripristino</strong>: almeno una volta l'anno verifica che la copia si possa davvero rimettere online. Un backup mai provato è una speranza, non una garanzia. Ti spiego come fare nella guida al <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>.</li>
+<li><strong>Credenziali separate e con doppia autenticazione</strong> per il pannello dell'hosting, il dominio e il servizio dove tieni la copia esterna.</li>
+</ul>
+<p>Se vuoi, posso aiutarti a fare il punto su dove stanno sito, posta e backup del tuo studio e a scrivere le domande per il fornitore: trovi come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso Acronis per fare il backup dei PC dell'ufficio: devo preoccuparmi?</h3>
+<p>Non per questa falla. Il bollettino del 3 dicembre riguarda solo il plugin per cPanel &amp; WHM e l'estensione per Plesk installati sui server di hosting Linux. Resta comunque buona regola tenere aggiornato qualsiasi software di backup.</p>
+<h3>Come faccio a sapere se il mio sito usa cPanel o Plesk?</h3>
+<p>Il modo più semplice è chiederlo al provider o all'agenzia. Se accedi tu al pannello dell'hosting, il nome cPanel o Plesk compare di solito nella schermata di accesso o nel logo in alto.</p>
+<h3>Il provider dice di aver aggiornato: basta così?</h3>
+<p>È il passo principale, ma chiedi anche se ha controllato i piani di backup e i comandi pre/post, come indicato da Acronis. E approfitta dell'occasione per avere una copia del sito conservata fuori da quel server.</p>
+<h3>Devo cambiare le password del sito?</h3>
+<p>Se il provider non ha trovato segni di accesso non autorizzato, non è obbligatorio. Se invece emergono anomalie, sì: cambia le password del pannello, del sito e della posta, e attiva la doppia autenticazione dove possibile.</p>

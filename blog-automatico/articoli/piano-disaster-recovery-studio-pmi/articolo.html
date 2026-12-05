@@ -1,0 +1,66 @@
+<p>Quando chiedo a un titolare "se domattina il server non si accende, quanto ci mettete a ripartire?", la risposta più frequente è un silenzio, seguito da "beh, abbiamo il backup". Il backup è indispensabile, ma non risponde a quella domanda: dice <em>che cosa</em> puoi recuperare, non <em>in quanto tempo</em> né <em>chi fa cosa</em>. Questo è il compito di un <strong>piano di disaster recovery</strong>, cioè il documento che descrive come rimettere in piedi l'informatica dello studio dopo un guasto grave, un ransomware, un furto o un allagamento. In questo articolo ti spiego in parole semplici cosa sono RPO e RTO, come scrivere un piano proporzionato a uno studio o a una PMI e come verificarlo senza fermare il lavoro.</p>
+
+<h2>Che cos'è un piano di disaster recovery (e perché il backup non basta)</h2>
+<p>"Disaster recovery" significa letteralmente "ripresa dopo il disastro". Il piano è un insieme di istruzioni scritte prima, con calma, da usare nel momento in cui la calma non c'è. Contiene almeno tre cose:</p>
+<ul>
+<li><strong>cosa</strong> va ripristinato e in che ordine (posta, gestionale, cartelle condivise, sito…);</li>
+<li><strong>come</strong> si ripristina: dove sono i backup, quali credenziali servono, su quale macchina si riparte;</li>
+<li><strong>chi</strong> fa cosa e chi va avvisato: titolare, tecnico, fornitori, clienti, eventualmente il Garante.</li>
+</ul>
+<p>Il backup è il materiale; il piano è il metodo per usarlo. Vedo spesso studi con ottimi backup che, nel giorno del guasto, perdono comunque tre giorni perché nessuno sa la password del NAS, il tecnico è in ferie e il PC di ricambio non esiste.</p>
+<p>Non è solo buon senso: il <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">GDPR, all'articolo 32</a>, chiede a chi tratta dati personali di garantire tra l'altro la capacità di ripristinare tempestivamente la disponibilità e l'accesso ai dati in caso di incidente fisico o tecnico, e di verificare regolarmente l'efficacia delle misure adottate. Un piano scritto e provato è il modo più semplice per dimostrarlo.</p>
+
+<h2>RPO e RTO spiegati senza gergo</h2>
+<p>Sono due sigle che trovi in ogni documento sul tema, anche nella guida del <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener">NIST sulla pianificazione della continuità (SP 800-34)</a>. Il concetto è semplice.</p>
+<h3>RPO: quanti dati puoi permetterti di perdere</h3>
+<p>L'<strong>RPO</strong> (Recovery Point Objective) è la quantità massima di lavoro che accetti di perdere, misurata in tempo. Se fai il backup ogni notte, nel caso peggiore perdi una giornata di lavoro: il tuo RPO è di 24 ore. Se per te perdere una giornata di fatture o di pratiche è inaccettabile, serve un backup più frequente.</p>
+<h3>RTO: quanto puoi restare fermo</h3>
+<p>L'<strong>RTO</strong> (Recovery Time Objective) è il tempo massimo entro cui il servizio deve tornare a funzionare. Uno studio può magari sopravvivere due giorni senza il sito, ma non mezza giornata senza posta e gestionale in periodo di scadenze.</p>
+<p>Il punto chiave: RPO e RTO <strong>non li decide il tecnico, li decide il titolare</strong>, in base a quanto costa al lavoro ogni ora di fermo. Il tecnico poi ti dice quanto costa raggiungerli. Valori più stretti costano di più: è una scelta economica, non solo tecnica.</p>
+
+<h2>Come scrivere il piano in 6 passi</h2>
+<p>Per uno studio o una piccola azienda bastano poche pagine. L'importante è che siano chiare e aggiornate.</p>
+<ol>
+<li><strong>Fai l'elenco di cosa usi.</strong> PC, server, NAS, servizi cloud, gestionali, PEC, sito, firma digitale. Se hai già un <a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a>, parti da lì.</li>
+<li><strong>Metti le priorità.</strong> Per ogni voce decidi RPO e RTO. Ti accorgerai che sono poche le cose davvero critiche: di solito posta, gestionale e archivio documenti.</li>
+<li><strong>Descrivi gli scenari.</strong> Non serve immaginare tutto: guasto del server o del NAS, ransomware, furto o perdita di un portatile, ufficio inagibile, caduta della connessione o della corrente.</li>
+<li><strong>Scrivi le procedure di ripristino.</strong> Per ogni servizio critico: dove sta il backup, come si recupera, quanto tempo richiede, su quale hardware si riparte. Passi numerati, comprensibili anche a chi non li ha scritti.</li>
+<li><strong>Prepara i contatti.</strong> Tecnico, provider internet, assistenza del gestionale, hosting, assicurazione, e chi decide in assenza del titolare. Con telefono, non solo email: se la posta è giù, l'email non serve.</li>
+<li><strong>Conserva il piano fuori dai sistemi che protegge.</strong> Una copia stampata in un luogo sicuro e una in un posto raggiungibile anche se la rete dello studio è ferma. Le credenziali di emergenza vanno in un <strong>password manager</strong> o in busta chiusa, non nel file del piano.</li>
+</ol>
+
+<h2>Le soluzioni che vedo funzionare negli studi</h2>
+<p>Non esiste un piano unico per tutti, ma alcune scelte ricorrono e fanno davvero la differenza:</p>
+<ul>
+<li><strong>Backup secondo la regola 3-2-1</strong>, con almeno una copia fuori dall'ufficio e non modificabile da un ransomware. Ne ho parlato nella guida sul <a href="https://www.roccoandrealigorio.it/?p=211">backup 3-2-1</a>.</li>
+<li><strong>Backup dei servizi cloud</strong>: Microsoft 365 e simili non sono un backup di per sé. Te lo spiego nell'articolo sul <a href="https://www.roccoandrealigorio.it/?p=274">backup di Microsoft 365</a>.</li>
+<li><strong>Un PC di ricambio</strong> già configurato, o almeno la possibilità di averne uno in giornata dal fornitore.</li>
+<li><strong>Una connessione di riserva</strong> (anche una SIM dati con router 4G/5G) e un <strong>gruppo di continuità</strong> per server e NAS, per non trasformare un temporale in un disastro: trovi i dettagli nella guida sulla <a href="https://www.roccoandrealigorio.it/?p=405">connessione internet di backup</a>.</li>
+<li><strong>Documenti di lavoro accessibili da remoto</strong> in modo sicuro, così che, se l'ufficio è inagibile, si possa lavorare da casa.</li>
+</ul>
+
+<h2>Provare il piano senza fermare lo studio</h2>
+<p>Un piano mai provato contiene quasi sempre un errore: una password cambiata, un backup che non include la cartella giusta, un passaggio dato per scontato. Per scoprirlo non serve spegnere tutto.</p>
+<ul>
+<li><strong>Prova "a tavolino"</strong> (una volta l'anno): ci si siede un'ora con il tecnico e si simula uno scenario. "È lunedì mattina, il NAS è cifrato da un ransomware: cosa facciamo, minuto per minuto?" È sorprendente quante lacune emergano solo parlandone.</li>
+<li><strong>Prova di ripristino reale</strong> (almeno due volte l'anno): si recuperano alcuni file e, se possibile, un intero servizio su una macchina di prova, misurando il tempo impiegato. Così sai se il tuo RTO è realistico. Ti spiego come farlo nella guida al <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>.</li>
+<li><strong>Aggiornamento dopo ogni cambiamento</strong>: nuovo gestionale, nuovo fornitore, trasloco, nuovo dipendente con ruolo chiave. Il piano va riletto e corretto.</li>
+</ul>
+<p>Annota data, esito e cosa hai corretto: è anche la prova che le misure vengono verificate, come chiede il GDPR.</p>
+
+<h2>Gli errori più comuni</h2>
+<ul>
+<li><strong>Il piano è nella testa del tecnico.</strong> Se lui non c'è, il piano non c'è.</li>
+<li><strong>Il piano è sul server</strong> che dovrebbe aiutare a ripristinare.</li>
+<li><strong>Si ripristinano i dati ma non i programmi</strong>: licenze, chiavi di attivazione e installatori del gestionale vanno conservati anche loro.</li>
+<li><strong>Nessuno ha pensato alla comunicazione</strong>: cosa dire ai clienti se per due giorni non rispondete alle email.</li>
+</ul>
+<p>Se vuoi impostare il piano del tuo studio partendo da quello che già hai, posso affiancarti nell'analisi e nelle prove: trovi come lavoro nella pagina <a href="https://www.roccoandrealigorio.it/come-lavoro/">Come lavoro</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uno studio di tre persone ha davvero bisogno di un piano di disaster recovery?</h3>
+<p>Sì, ma proporzionato: anche due o tre pagine con priorità, procedure e contatti fanno la differenza. Più l'organizzazione è piccola, più dipende da poche persone e da pochi dispositivi.</p>
+<h3>Che differenza c'è tra disaster recovery e continuità operativa?</h3>
+<p>Il disaster recovery riguarda il ripristino dei sistemi informatici. La continuità operativa è più ampia e riguarda tutto il lavoro: persone, sede, fornitori. Il piano di disaster recovery ne è una parte.</p>
+<h3>Ogni quanto va aggiornato?</h3>
+<p>Almeno una volta l'anno e ogni volta che cambia qualcosa di importante: nuovi programmi, nuovi fornitori, nuova sede o nuovi ruoli in studio.</p>
