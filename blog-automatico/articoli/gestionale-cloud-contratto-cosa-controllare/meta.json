@@ -2,12 +2,23 @@
   "titolo": "Gestionale in cloud: cosa controllare nel contratto prima di firmare",
   "slug": "gestionale-cloud-contratto-cosa-controllare",
   "estratto": "Gestionale in cloud: le 8 domande da fare al fornitore su dati, backup, prezzi e uscita, e cosa cambia con il Data Act dal 12 gennaio 2027.",
-  "categorie": ["Software su misura"],
-  "tag": ["Gestionale", "Software su misura", "GDPR", "Backup", "Normative digitali"],
+  "categorie": [
+    "Software su misura"
+  ],
+  "tag": [
+    "Gestionale",
+    "Software su misura",
+    "GDPR",
+    "Backup",
+    "Normative digitali"
+  ],
   "seo": {
     "titolo": "Gestionale in cloud: cosa controllare nel contratto",
     "descrizione": "Gestionale in cloud: 8 domande da fare al fornitore su dati, backup, prezzi e uscita, e cosa cambia con il Data Act dal 12 gennaio 2027.",
     "keyword": "gestionale in cloud"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Gestionale in cloud: cosa controllare nel contratto prima di firmare",
+  "id": 467
 }

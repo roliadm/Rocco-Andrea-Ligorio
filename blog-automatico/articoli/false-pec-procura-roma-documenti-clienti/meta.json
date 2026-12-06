@@ -2,12 +2,23 @@
   "titolo": "False PEC della Procura di Roma: come riconoscerle e cosa fare",
   "slug": "false-pec-procura-roma-documenti-clienti",
   "estratto": "False PEC della Procura di Roma chiedono documenti dei clienti entro 12 ore: come riconoscerle, cosa fare e come agire se i dati sono già partiti.",
-  "categorie": ["Informatica"],
-  "tag": ["Phishing", "Email", "Truffe online", "GDPR", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Phishing",
+    "Email",
+    "Truffe online",
+    "GDPR",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "False PEC della Procura di Roma: come riconoscerle",
     "descrizione": "False PEC della Procura chiedono documenti dei clienti entro 12 ore: i segnali per riconoscerle e cosa fare se lo studio ha già inviato i dati.",
     "keyword": "false PEC della Procura"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "False PEC della Procura di Roma: come riconoscerle e cosa fare",
+  "id": 465
 }
