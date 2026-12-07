@@ -1,0 +1,58 @@
+<p>Se il tuo studio o la tua azienda ha ancora la posta su un server Exchange "in casa", questa settimana va controllato subito. Domenica 6 dicembre 2026 Microsoft ha confermato una <strong>zero-day di Exchange Server</strong>, cioè una falla già sfruttata dagli attaccanti prima che esista un aggiornamento che la chiuda. Per colpire basta inviare un'email preparata ad arte: se il destinatario la apre con Outlook sul web (OWA), l'attaccante può agire nella sua sessione di posta. Ti spiego cosa sappiamo, chi è davvero a rischio, come verificare in pochi minuti che la protezione temporanea sia attiva e cosa fare se hai ancora Exchange 2016 o 2019.</p>
+
+<h2>Cosa sappiamo della zero-day di Exchange Server</h2>
+<p>La vulnerabilità è registrata come <strong>CVE-2026-145693</strong> (il codice con cui si identificano le falle di sicurezza) ed è stata annunciata dal team di Exchange il 6 dicembre. Secondo le prime analisi riportate da <a href="https://securityaffairs.com/204856/security/microsoft-warns-of-actively-exploited-exchange-server-zero-day-vulnerability.html" target="_blank" rel="noopener">Security Affairs</a> e <a href="https://www.cyberkendra.com/2026/12/cve-2026-145693-exchange-owa-zero-day.html" target="_blank" rel="noopener">Cyber Kendra</a>, la gravità è critica: 9,3 su 10. Microsoft ha confermato di aver rilevato attacchi reali, ma non ha dato dettagli su chi li stia conducendo né sulle vittime. La scheda ufficiale è sul <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" target="_blank" rel="noopener">Security Update Guide di Microsoft</a>.</p>
+
+<h3>Come funziona l'attacco</h3>
+<p>Si tratta di un <strong>cross-site scripting</strong> (XSS): in parole semplici, l'attaccante riesce a far eseguire un proprio pezzo di codice dentro la pagina web della posta, come se fosse parte di OWA. Il percorso è questo:</p>
+<ol>
+<li>l'attaccante invia un'email costruita apposta a una casella ospitata sul server;</li>
+<li>il destinatario la apre con <strong>Outlook sul web</strong>, cioè dal browser;</li>
+<li>se si verificano alcune condizioni di interazione (Microsoft non ha detto quali), il codice dell'attaccante gira nella sessione dell'utente e può leggere o inviare posta a suo nome.</li>
+</ol>
+<p>Il punto più preoccupante è che <strong>non serve alcun accesso al server</strong>: basta conoscere un indirizzo email valido. Per uno studio, una casella violata significa corrispondenza riservata con i clienti esposta e, spesso, email fraudolente inviate dal tuo indirizzo ai tuoi contatti.</p>
+
+<h2>Chi è a rischio e chi no</h2>
+<ul>
+<li><strong>Exchange Server Subscription Edition (SE)</strong>, installato nei propri locali o su un server virtuale: vulnerabile in tutte le versioni di aggiornamento uscite finora.</li>
+<li><strong>Exchange Server 2016 e 2019</strong>: Microsoft li considera "permanentemente vulnerabili". Sono fuori supporto e il programma di aggiornamenti estesi a pagamento si è chiuso nel 2026, quindi per loro non arriverà nessuna correzione.</li>
+<li><strong>Exchange Online</strong>, cioè la posta di Microsoft 365: <strong>non è coinvolto</strong>. Se usi Microsoft 365 senza un server Exchange locale, per questa falla non devi fare nulla.</li>
+</ul>
+<p>Nella mia esperienza, il caso più insidioso è l'ambiente "ibrido": caselle già spostate su Microsoft 365 ma un vecchio server Exchange lasciato acceso "perché serviva per la configurazione". Se c'è un Exchange raggiungibile da internet, anche dimenticato, va considerato a rischio.</p>
+
+<h2>Non c'è ancora la patch: come funziona la mitigazione</h2>
+<p>Al momento Microsoft non ha rilasciato l'aggiornamento definitivo: ha annunciato che arriverà per Exchange SE, senza indicare una data. Nel frattempo ha riattivato una <strong>mitigazione</strong>, cioè una protezione temporanea, la stessa già usata a maggio per la falla simile CVE-2026-42897. I server che avevano già applicato quella protezione risultano coperti anche contro la nuova falla.</p>
+<p>La mitigazione viene distribuita dal <a href="https://learn.microsoft.com/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service" target="_blank" rel="noopener">servizio Exchange Emergency Mitigation</a>, attivo per impostazione predefinita, che controlla periodicamente se Microsoft ha pubblicato nuove protezioni e le applica da solo. Ci sono però tre condizioni che vedo spesso non rispettate:</p>
+<ul>
+<li>il server deve avere almeno l'<strong>aggiornamento di sicurezza di giugno 2026</strong>: le installazioni più vecchie non ricevono le nuove mitigazioni;</li>
+<li>il server deve poter uscire su internet verso i servizi Microsoft (porta 443), senza che il firewall ne ispezioni il traffico cifrato;</li>
+<li>la mitigazione non deve essere stata <strong>bloccata</strong> a mano: alcuni amministratori l'hanno disattivata nei mesi scorsi per i fastidi che causava, e il servizio non la riattiva da solo.</li>
+</ul>
+
+<h3>Gli effetti collaterali da mettere in conto</h3>
+<p>La protezione ha qualche effetto visibile per gli utenti di OWA: la stampa del calendario non funziona, le immagini inserite nel corpo del messaggio possono non comparire e i calendari pubblicati possono restituire errore. Inoltre non protegge chi apre OWA con Internet Explorer o con Edge in modalità Internet Explorer. Sono disagi sopportabili: chi deve stampare il calendario può usare Outlook installato sul PC, e le immagini si possono mandare come allegato. Non è un buon motivo per togliere la protezione.</p>
+
+<h2>Cosa fare oggi, passo per passo</h2>
+<ol>
+<li><strong>Scopri se hai un server Exchange.</strong> Se non lo sai, chiedilo al tuo fornitore IT o controlla dove punta la tua posta. Se la risposta è "solo Microsoft 365", sei a posto.</li>
+<li><strong>Verifica lo stato della mitigazione.</strong> Chi gestisce il server può controllarlo da Exchange Management Shell con il comando <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code>: la protezione deve comparire tra quelle applicate e non tra quelle bloccate, su ogni server.</li>
+<li><strong>Se il server è troppo vecchio o isolato</strong>, va applicata la mitigazione a mano con lo strumento EOMT di Microsoft oppure, meglio, va aggiornato.</li>
+<li><strong>Riduci l'esposizione di OWA.</strong> Se nello studio nessuno usa la posta dal browser, valuta con il tuo tecnico di non pubblicare OWA su internet o di renderlo raggiungibile solo tramite VPN.</li>
+<li><strong>Sensibilizza i colleghi.</strong> Finché non arriva la patch, meglio leggere la posta con Outlook installato sul PC e segnalare email strane invece di aprirle dal browser.</li>
+<li><strong>Controlla le caselle.</strong> Cerca accessi anomali e regole di inoltro mai create: ne ho parlato in <a href="https://www.roccoandrealigorio.it/?p=381">regole di inoltro email, il segnale nascosto di una casella violata</a>.</li>
+<li><strong>Installa la patch appena esce</strong> e solo dopo valuta se rimuovere la mitigazione.</li>
+</ol>
+
+<h2>Exchange 2016 e 2019: è il momento di decidere</h2>
+<p>Se hai ancora uno di questi due server, la situazione è chiara: non riceverà più correzioni, e falle come questa resteranno aperte per sempre. Le strade sono due: passare a <strong>Exchange Server SE</strong>, che richiede un abbonamento e un minimo di manutenzione, oppure spostare la posta su <strong>Exchange Online</strong> con Microsoft 365, che per la maggior parte degli studi e delle PMI è la scelta più semplice e meno costosa da mantenere. Ho messo a confronto le due opzioni in <a href="https://www.roccoandrealigorio.it/?p=411">server in ufficio o cloud: come scegliere</a>. Se decidi di migrare, ricordati anche del backup delle caselle: <a href="https://www.roccoandrealigorio.it/?p=274">OneDrive da solo non basta</a>.</p>
+<p>Se vuoi una verifica del tuo server o una mano a pianificare la migrazione senza fermare lo studio, trovi qui i miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso Microsoft 365: devo fare qualcosa?</h3>
+<p>No, Exchange Online non è coinvolto. Controlla solo di non avere ancora un vecchio server Exchange acceso in ufficio, magari rimasto da una migrazione passata.</p>
+<h3>Se uso Outlook installato sul PC sono al sicuro?</h3>
+<p>L'attacco descritto passa da Outlook sul web, quindi chi legge la posta con Outlook sul PC è meno esposto. Ma basta un collega che apre OWA dal browser di casa: la protezione va comunque verificata sul server.</p>
+<h3>Quando arriverà l'aggiornamento definitivo?</h3>
+<p>Microsoft non ha ancora indicato una data, e solo per Exchange SE. Nel frattempo la mitigazione automatica è l'unica difesa: verifica che sia attiva e non bloccata.</p>
+<h3>Ho Exchange 2019: la mitigazione funziona anche per me?</h3>
+<p>Microsoft considera le versioni 2016 e 2019 permanentemente vulnerabili e non ha chiarito se la protezione temporanea le copra. La soluzione vera è migrare a Exchange SE o a Microsoft 365.</p>

@@ -1,0 +1,44 @@
+<p>"Le email vecchie? Sono tutte nell'archivio di Outlook." È una frase che sento spesso negli studi professionali, e quasi sempre quell'archivio è un <strong>file PST di Outlook</strong> salvato sul disco di un singolo PC, magari da dieci anni e senza backup. Funziona finché il PC non si guasta, finché il file non si corrompe o finché qualcuno non passa al nuovo Outlook e scopre che l'archivio "non si vede più". In questo articolo ti spiego cosa sono i file PST, perché sono fragili, cosa cambia con il nuovo Outlook per Windows e come mettere al sicuro la storia delle email dello studio.</p>
+
+<h2>Cosa sono i file PST di Outlook</h2>
+<p>Un file PST (Outlook Data File) è un unico file che contiene messaggi, cartelle e, a volte, calendari e contatti. Si crea quando usi la funzione "Archivia" del vecchio Outlook, quando esporti una casella o quando configuri un account di posta in modalità POP, in cui i messaggi vengono scaricati sul PC e cancellati dal server.</p>
+<p>Non va confuso con il file <strong>OST</strong>, che è solo una copia locale di una casella che vive sul server (Microsoft 365 o Exchange): se l'OST si rovina, Outlook lo ricrea scaricando tutto di nuovo. Il PST invece è spesso <strong>l'unica copia</strong> di quei messaggi. È questa la differenza che conta.</p>
+
+<h2>Perché il file PST di Outlook è un rischio per lo studio</h2>
+<h3>Una sola copia, su un solo PC</h3>
+<p>Il PST vive di solito nella cartella Documenti dell'utente. Se il disco si rompe, se il portatile viene rubato o se un ransomware cifra i file, l'archivio sparisce. Molti backup, poi, saltano i file aperti: se Outlook resta acceso tutto il giorno, il PST potrebbe non essere mai stato copiato davvero. Te ne accorgi solo quando provi a ripristinarlo, ed è per questo che consiglio sempre un <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>.</p>
+<h3>File grandi che si corrompono</h3>
+<p>Un PST che cresce per anni arriva facilmente a decine di gigabyte. Più è grande, più Outlook rallenta e più è facile che uno spegnimento brusco o un errore del disco lo danneggi. Vedo spesso anche PST aperti direttamente da una cartella di rete o dal NAS: è una configurazione che porta a corruzioni frequenti, perché il file è pensato per stare su un disco locale.</p>
+<h3>Dati personali sparsi e difficili da gestire</h3>
+<p>Le email contengono dati dei clienti. Con il GDPR devi sapere dove sono, proteggerli e cancellarli quando non servono più. Un PST copiato su una chiavetta "per sicurezza" o rimasto sul PC di un ex collaboratore è un archivio fuori controllo. Sui tempi di conservazione trovi qualche indicazione pratica in <a href="https://www.roccoandrealigorio.it/?p=455">quanto tenere documenti, email e backup</a>.</p>
+
+<h2>Il nuovo Outlook e i file PST: cosa cambia</h2>
+<p>Microsoft sta spostando gli utenti dal "classico" Outlook al nuovo Outlook per Windows, e per molti la prima domanda è: "che fine fa il mio archivio?". Secondo la <a href="https://support.microsoft.com/en-us/outlook/open-and-find-items-in-an-outlook-data-file-pst" target="_blank" rel="noopener">guida ufficiale di Microsoft</a>, oggi il nuovo Outlook permette di:</p>
+<ul>
+<li><strong>aprire i file PST</strong>, leggere i messaggi e fare ricerche al loro interno (da Impostazioni, File, File di dati di Outlook);</li>
+<li><strong>spostare e trascinare le email</strong> tra la casella e il PST;</li>
+<li><strong>esportare</strong> email, calendari, contatti e attività dalla casella a un file PST;</li>
+<li><strong>importare le email</strong> di un PST nella casella, funzione arrivata a marzo 2026.</li>
+</ul>
+<p>Ci sono però dei limiti da conoscere. Per aprire i PST il nuovo Outlook richiede che sul PC sia installato anche l'Outlook classico, con la stessa architettura (32 o 64 bit), e la versione per processori ARM non li supporta. Nella <a href="https://support.microsoft.com/office/feature-comparison-between-new-outlook-and-classic-outlook-de453583-1e76-48bf-975a-2e9cd2ee16dd" target="_blank" rel="noopener">tabella di confronto tra i due Outlook</a> il supporto ai PST è indicato come "parzialmente disponibile". Soprattutto, Microsoft ha scritto che dopo le prossime novità annunciate non ha altri investimenti previsti sui PST: il messaggio è chiaro, il futuro delle email è sul server, non in un file sul PC.</p>
+
+<h2>Come mettere al sicuro l'archivio email, passo per passo</h2>
+<ol>
+<li><strong>Fai l'inventario.</strong> Cerca i file con estensione .pst su tutti i PC e sul NAS e annota di chi sono, quanto pesano e se sono ancora usati.</li>
+<li><strong>Fai subito una copia</strong> di ogni PST, a Outlook chiuso, su un supporto separato. È la rete di sicurezza prima di qualsiasi altra operazione.</li>
+<li><strong>Controlla lo spazio della casella.</strong> Con Microsoft 365 molti piani hanno spazio sufficiente per riportare la posta storica sul server, e alcuni includono anche una cassetta postale di archivio online.</li>
+<li><strong>Importa i PST nella casella</strong>, uno alla volta, in una cartella dedicata come "Archivio fino al 2020". Così le email diventano ricercabili da qualsiasi dispositivo e rientrano nel backup della casella.</li>
+<li><strong>Elimina i doppioni</strong> e cancella ciò che non devi più conservare, secondo le regole dello studio.</li>
+<li><strong>Proteggi i PST che restano.</strong> Se per motivi di spazio o di policy un archivio deve restare su file, tienilo su un disco cifrato, fuori dalle cartelle di rete aperte a tutti e incluso nel <a href="https://www.roccoandrealigorio.it/?p=274">backup di Microsoft 365</a> o in quello dei server.</li>
+<li><strong>Spegni l'archiviazione automatica</strong> del vecchio Outlook, così non nascono nuovi PST a tua insaputa.</li>
+</ol>
+<p>Un'eccezione importante: la <strong>PEC</strong>. Se scarichi la posta certificata in Outlook, ricorda che il valore legale sta nelle ricevute e nei messaggi originali; per l'archiviazione corretta ti rimando a <a href="https://www.roccoandrealigorio.it/?p=393">casella PEC piena: come archiviare i messaggi</a>.</p>
+<p>Se nello studio ci sono molti PST, account POP o archivi sparsi tra PC e NAS, posso aiutarti a fare ordine e a portare tutto sul server senza perdere nulla: trovi come lavoro nella pagina <a href="https://www.roccoandrealigorio.it/come-lavoro/">come lavoro</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Posso cancellare il PST dopo averlo importato nella casella?</h3>
+<p>Solo dopo aver controllato che cartelle e numero di messaggi coincidano, e dopo averne tenuto una copia di sicurezza per qualche settimana. Poi sì: tenere due archivi uguali non serve.</p>
+<h3>Il nuovo Outlook legge i miei vecchi archivi?</h3>
+<p>Sì, può aprirli e cercare al loro interno, ma oggi richiede che sul PC sia installato anche l'Outlook classico e non funziona sui PC con processore ARM.</p>
+<h3>Un file PST si può aprire dal NAS?</h3>
+<p>Si può, ma è una pratica che sconsiglio: le interruzioni di rete corrompono il file. Meglio importare le email nella casella o tenere il PST su un disco locale incluso nel backup.</p>

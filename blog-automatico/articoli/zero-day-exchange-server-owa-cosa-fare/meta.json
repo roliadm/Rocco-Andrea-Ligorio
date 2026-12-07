@@ -1,0 +1,13 @@
+{
+  "titolo": "Zero-day di Exchange Server: email trappola in OWA, cosa fare subito",
+  "slug": "zero-day-exchange-server-owa-cosa-fare",
+  "estratto": "Zero-day di Exchange Server: basta aprire un'email in OWA. Nessuna patch per ora: come verificare la mitigazione e proteggere la posta dello studio.",
+  "categorie": ["Informatica"],
+  "tag": ["Email", "Aggiornamenti di sicurezza", "Sicurezza informatica", "Windows Server", "Microsoft 365"],
+  "seo": {
+    "titolo": "Zero-day di Exchange Server: cosa fare subito in studio",
+    "descrizione": "Zero-day di Exchange Server sfruttata con email in OWA e ancora senza patch: come verificare la mitigazione e proteggere la posta dello studio.",
+    "keyword": "zero-day di Exchange Server"
+  },
+  "stato": "draft"
+}
