@@ -2,12 +2,23 @@
   "titolo": "Falso rinnovo del dominio: le email truffa che imitano Aruba e gli altri provider",
   "slug": "falso-rinnovo-dominio-hosting-phishing",
   "estratto": "Falso rinnovo del dominio: è la truffa più diffusa in Italia secondo il CERT-AGID. Come riconoscere le email e rinnovare senza rischi.",
-  "categorie": ["Informatica"],
-  "tag": ["Phishing", "Truffe online", "Siti web", "Email", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Phishing",
+    "Truffe online",
+    "Siti web",
+    "Email",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "Falso rinnovo del dominio: come riconoscere l'email truffa",
     "descrizione": "Falso rinnovo del dominio o dell'hosting: come riconoscere le email che imitano Aruba e gli altri provider e cosa fare se hai già cliccato.",
     "keyword": "falso rinnovo del dominio"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falso rinnovo del dominio: le email truffa che imitano Aruba e gli altri provider",
+  "id": 475
 }
