@@ -16,5 +16,8 @@
     "descrizione": "Casella condivisa Microsoft 365: come gestire info@ senza password condivise, quando serve la licenza, i permessi giusti e la regola di sicurezza.",
     "keyword": "casella condivisa Microsoft 365"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Casella condivisa Microsoft 365: come gestire info@ senza password condivise",
+  "id": 477
 }

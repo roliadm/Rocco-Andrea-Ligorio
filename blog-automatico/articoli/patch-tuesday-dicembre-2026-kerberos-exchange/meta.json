@@ -17,5 +17,8 @@
     "descrizione": "Patch Tuesday di dicembre 2026: oltre 1.300 falle, due già sfruttate e una critica in Kerberos. Cosa aggiornare subito in studio prima delle feste.",
     "keyword": "patch tuesday di dicembre"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Patch Tuesday di dicembre 2026: falle critiche in Kerberos ed Exchange, cosa fare",
+  "id": 479
 }
