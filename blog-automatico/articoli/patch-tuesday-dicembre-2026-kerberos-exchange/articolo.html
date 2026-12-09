@@ -1,0 +1,50 @@
+<p>Martedì 8 dicembre Microsoft ha pubblicato gli ultimi aggiornamenti di sicurezza dell'anno, e il <strong>Patch Tuesday di dicembre</strong> è di nuovo enorme: oltre 1.300 vulnerabilità corrette in un colpo solo. Per uno studio o una PMI il rischio non è tanto il numero, quanto lasciare i PC e il server "per dopo le feste" proprio mentre l'ufficio si svuota. Ti spiego quali falle contano davvero per chi lavora con Windows, Office ed Exchange, cosa è già sfruttato dagli attaccanti e in che ordine conviene aggiornare prima della chiusura natalizia.</p>
+
+<h2>Patch Tuesday di dicembre: i numeri e perché non tornano</h2>
+<p>Il Patch Tuesday è l'appuntamento fisso del secondo martedì del mese in cui Microsoft rilascia le correzioni di sicurezza per tutti i suoi prodotti. Questa volta i conteggi delle società di sicurezza non coincidono: <a href="https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693" target="_blank" rel="noopener">Tenable</a> parla di 1.323 vulnerabilità, <a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/08/microsoft-patch-tuesday-december-2026-security-update-review" target="_blank" rel="noopener">Qualys</a> di 1.329, e alcune testate arrivano a oltre 1.500 perché includono anche le correzioni per la versione Linux usata nel cloud Azure e altre uscite nei giorni precedenti. La differenza dipende solo da cosa si conta.</p>
+<p>Per te il dato utile è un altro: circa un centinaio di queste falle sono classificate <strong>critiche</strong>, cioè permettono a un attaccante di prendere il controllo di un computer o di un server, spesso senza bisogno di una password. E due risultano <strong>già sfruttate</strong> in attacchi reali.</p>
+
+<h2>Le due falle già usate dagli attaccanti</h2>
+<h3>Exchange Server: la zero-day di Outlook sul web</h3>
+<p>La prima è la falla di Exchange Server (<strong>CVE-2026-145693</strong>, gravità 9,3 su 10) di cui ho parlato pochi giorni fa in <a href="https://www.roccoandrealigorio.it/?p=471">zero-day di Exchange Server: cosa fare subito</a>. Riguarda chi ha la posta su un server Exchange nei propri locali e la legge con Outlook sul web: un'email preparata ad arte può far agire l'attaccante nella casella della vittima. Secondo l'analisi di <a href="https://www.ivanti.com/blog/december-2026-patch-tuesday" target="_blank" rel="noopener">Ivanti</a>, al momento del rilascio Microsoft non aveva ancora indicato una data per la correzione definitiva: la difesa resta la <strong>mitigazione automatica</strong>, da verificare sul server. Exchange Online, cioè la posta di Microsoft 365, non è coinvolto.</p>
+<p>Attenzione però: chi ha Exchange Server SE deve installare comunque l'aggiornamento di dicembre, perché corregge altre falle critiche dello stesso prodotto che permettono di eseguire codice sul server.</p>
+
+<h3>Azure API Management: un servizio cloud</h3>
+<p>La seconda falla sfruttata (<strong>CVE-2026-139934</strong>, gravità 9,8) riguarda Azure API Management, un servizio cloud usato dagli sviluppatori per pubblicare interfacce di programmazione. Microsoft l'ha già corretta sui propri sistemi, ma gli attaccanti l'hanno usata per rubare credenziali: chi usa questo servizio deve <strong>cambiare le chiavi e i segreti</strong> collegati. La maggior parte degli studi non lo usa; se hai un gestionale o un'app su misura ospitata su Azure, chiedi conferma a chi l'ha sviluppata.</p>
+
+<h2>Le falle critiche che contano in ufficio</h2>
+<h3>Kerberos: il server che gestisce gli accessi</h3>
+<p>Kerberos è il sistema con cui i PC di una rete aziendale dimostrano chi sono al server che gestisce utenti e password (il cosiddetto <strong>domain controller</strong>, presente in molti uffici con Windows Server). La falla <strong>CVE-2026-132566</strong> è classificata critica: secondo Qualys permette a un attaccante <strong>senza credenziali</strong> di eseguire codice attraverso la rete. L'analisi di <a href="https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/" target="_blank" rel="noopener">JetPatch</a> le assegna gravità 9,8 e indica come coinvolte tutte le versioni supportate di Windows Server, a partire proprio dai domain controller. Al momento non risultano attacchi, ma un server che gestisce gli accessi di tutto l'ufficio è il primo bersaglio di chi vuole diffondere un ransomware: va aggiornato <strong>per primo</strong>.</p>
+
+<h3>Excel, Outlook e gli altri programmi di Office</h3>
+<p>Excel è il prodotto con più correzioni del mese, ben 115 secondo Tenable, e diverse sono critiche: permettono di eseguire codice sul PC aprendo un file costruito apposta. C'è anche una falla critica di <strong>Outlook</strong> (CVE-2026-130273) e altre in PowerPoint e Visio. Il rischio pratico è il solito: un foglio di calcolo allegato a una finta fattura o a un finto sollecito. Per questo Office va aggiornato su tutti i PC, non solo Windows.</p>
+
+<h3>SharePoint e la componente OLE di Windows</h3>
+<p>Tenable segnala due falle con gravità 9,8: una in <strong>SharePoint Server</strong> (CVE-2026-130196), che Microsoft giudica a probabile sfruttamento, e una nella componente OLE di Windows (CVE-2026-135353), che gestisce gli oggetti incorporati nei documenti. Chi ha un SharePoint installato in ufficio deve aggiornarlo; chi usa SharePoint Online con Microsoft 365 no, perché lo aggiorna Microsoft.</p>
+
+<h2>Due falle rese pubbliche prima della correzione</h2>
+<ul>
+<li><strong>Microsoft Entra Connect</strong> (CVE-2026-20961): è lo strumento che sincronizza gli utenti del server di ufficio con Microsoft 365. Secondo Qualys, chi controlla un account locale sincronizzato potrebbe ottenere privilegi di amministratore nel cloud. Si corregge aggiornando Entra Connect, <strong>non con Windows Update</strong>: chiedi al tuo tecnico di controllare la versione installata.</li>
+<li><strong>Assistente vocale di Windows</strong> (CVE-2026-135312): chi ha il PC fisicamente in mano può usare l'Assistente vocale dalla schermata di blocco per aggirare l'accesso. Riguarda Windows 11 e Windows Server 2025 e si chiude con il normale aggiornamento mensile. È un motivo in più per tenere <a href="https://www.roccoandrealigorio.it/?p=284">cifrato il disco dei portatili</a>, che possono essere persi o rubati.</li>
+</ul>
+
+<h2>Cosa fare prima delle feste, in ordine</h2>
+<ol>
+<li><strong>Server per primi.</strong> Domain controller e altri Windows Server, poi Exchange SE e SharePoint se li hai. Fai prima un backup e scegli un orario in cui nessuno lavora.</li>
+<li><strong>Exchange:</strong> verifica che la mitigazione della zero-day sia attiva e non bloccata, come spiegato nell'articolo dedicato.</li>
+<li><strong>PC dello studio:</strong> Windows Update fino a "Sei aggiornato", poi riavvio. Molti aggiornamenti si completano solo dopo il riavvio, e vedo spesso PC che non vengono spenti da settimane.</li>
+<li><strong>Office:</strong> apri Word o Excel, vai su File &gt; Account &gt; Opzioni di aggiornamento &gt; Aggiorna ora. Windows Update da solo non sempre basta.</li>
+<li><strong>Entra Connect:</strong> se sincronizzi gli utenti con Microsoft 365, fai controllare la versione.</li>
+<li><strong>PC con Windows 10:</strong> ricevono le correzioni solo se iscritti agli aggiornamenti estesi. Se non lo sono, restano esposti: ne ho parlato in <a href="https://www.roccoandrealigorio.it/?p=215">Windows 10 e gli aggiornamenti estesi</a>.</li>
+</ol>
+<p>Se vuoi un metodo per non rincorrere ogni mese queste scadenze, trovi qui il mio <a href="https://www.roccoandrealigorio.it/?p=280">piano pratico per gli aggiornamenti in ufficio</a>. E se preferisci che sia qualcuno a occuparsene per te, nei miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a> trovi l'assistenza per studi e PMI.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso solo Microsoft 365 senza server in ufficio: devo fare qualcosa?</h3>
+<p>Sì, ma meno: aggiorna Windows e Office su tutti i PC. Exchange Online e SharePoint Online li aggiorna Microsoft, quindi le falle dei server non ti riguardano.</p>
+<h3>Posso aspettare gennaio per aggiornare?</h3>
+<p>Lo sconsiglio. Le falle critiche vengono studiate dagli attaccanti nei giorni successivi al rilascio, e un ufficio chiuso per le feste è il momento in cui un attacco passa inosservato più a lungo.</p>
+<h3>Come capisco se un PC ha installato gli aggiornamenti di dicembre?</h3>
+<p>In Impostazioni &gt; Windows Update &gt; Cronologia aggiornamenti trovi l'elenco con le date: deve comparire un aggiornamento cumulativo installato dopo l'8 dicembre 2026.</p>
+<h3>Ho Exchange 2016 o 2019: l'aggiornamento di dicembre mi protegge?</h3>
+<p>No. Queste versioni sono fuori supporto e non ricevono correzioni: la strada è passare a Exchange Server SE o spostare la posta su Microsoft 365.</p>

@@ -1,0 +1,61 @@
+<p>Quasi ogni studio ha un indirizzo come info@ o segreteria@ che leggono in tre o quattro persone. Spesso lo si gestisce nel modo più semplice: una casella normale, con una password che tutti conoscono, scritta su un post-it vicino al monitor. Funziona, finché qualcuno lascia lo studio, la password finisce in un'email di phishing o Microsoft chiede un secondo fattore di accesso che arriva sul telefono di una sola persona. La soluzione giusta si chiama <strong>casella condivisa Microsoft 365</strong>. Ti spiego cos'è, quanto costa (spesso nulla), come configurarla in modo sicuro e quando invece conviene un'altra strada.</p>
+
+<h2>Cos'è una casella condivisa Microsoft 365</h2>
+<p>Una <strong>casella condivisa Microsoft 365</strong> è una casella di posta pensata per essere usata da più persone, ciascuna con il proprio account. Non ha un "proprietario" che ci entra con nome utente e password: i colleghi autorizzati la vedono comparire in Outlook accanto alla propria posta e possono leggere, rispondere e inviare dall'indirizzo comune. Come spiega la <a href="https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes" target="_blank" rel="noopener">documentazione di Microsoft</a>, è pensata proprio per indirizzi informativi, di assistenza o di reception, e comprende anche un calendario condiviso, utile per esempio per le prenotazioni di una sala riunioni o gli appuntamenti della segreteria.</p>
+<p>La differenza con la password condivisa è sostanziale:</p>
+<ul>
+<li>ognuno entra con le <strong>proprie credenziali</strong> e la propria autenticazione a due fattori;</li>
+<li>quando una persona lascia lo studio, le togli l'accesso senza cambiare nulla agli altri;</li>
+<li>resta traccia di chi ha accesso, invece di una password che gira di mano in mano.</li>
+</ul>
+
+<h2>Quanto costa: la licenza serve solo in alcuni casi</h2>
+<p>La buona notizia è che una casella condivisa <strong>non richiede una licenza propria</strong> fino a 50 GB di spazio. Servono solo due condizioni: il piano Microsoft 365 dello studio deve includere la posta (Business Basic, Standard o Premium la includono, Microsoft 365 Apps for business no) e ogni persona che la usa deve avere a sua volta una casella con licenza.</p>
+<p>Una licenza dedicata diventa necessaria in tre casi:</p>
+<ul>
+<li>la casella supera i <strong>50 GB</strong>: con una licenza Exchange Online Plan 2 il limite sale a 100 GB;</li>
+<li>vuoi attivare l'<strong>archivio online</strong>, cioè lo spazio aggiuntivo per la posta vecchia;</li>
+<li>devi applicare un <strong>blocco per contenzioso</strong> (litigation hold), che impedisce di cancellare definitivamente i messaggi.</li>
+</ul>
+<p>Per archivio e blocco basta anche un Exchange Online Plan 1 con il componente aggiuntivo Exchange Online Archiving. Tieni d'occhio lo spazio: quando una casella condivisa arriva al limite, per un po' riceve ancora, ma non può più inviare, e poi chi scrive riceve un messaggio di mancata consegna.</p>
+
+<h2>Come crearla e configurarla</h2>
+<p>La casella si crea dall'interfaccia di amministrazione di Microsoft 365, nella sezione dedicata ai gruppi e alle caselle condivise, indicando nome e indirizzo. Poi si aggiungono le persone che devono usarla. La guida passo passo è nella pagina di Microsoft su <a href="https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox" target="_blank" rel="noopener">come creare una casella condivisa</a>; qui ti segnalo le scelte che contano.</p>
+
+<h3>I permessi: leggere non basta per inviare</h3>
+<p>Microsoft prevede tre tipi di autorizzazione:</p>
+<ul>
+<li><strong>Accesso completo</strong>: permette di aprire la casella, leggere, spostare e cancellare messaggi e gestire il calendario. Da solo, però, non consente di inviare.</li>
+<li><strong>Invia come</strong>: il messaggio parte come se lo avesse scritto la casella stessa, per esempio da "Segreteria Studio Rossi". È la scelta più comune.</li>
+<li><strong>Invia per conto di</strong>: il destinatario vede "Mario per conto di Segreteria". Utile se vuoi che si capisca chi ha risposto, ma si imposta solo tramite PowerShell.</li>
+</ul>
+<p>Nella pratica, chi deve gestire la casella ha bisogno di <strong>Accesso completo più Invia come</strong>. Vedo spesso segnalazioni del tipo "la vedo ma non riesco a rispondere": quasi sempre manca il secondo permesso.</p>
+
+<h3>Dove compare: Outlook, browser e telefono</h3>
+<p>Se assegni i permessi alle singole persone, la casella compare da sola in Outlook dopo aver chiuso e riaperto il programma: è la cosiddetta mappatura automatica. Non funziona se dai l'accesso tramite un gruppo di sicurezza, quindi in uno studio piccolo conviene assegnare i permessi persona per persona. La casella si può usare anche da Outlook sul web e dalle app Outlook per iPhone e Android.</p>
+
+<h2>La regola di sicurezza che quasi nessuno applica</h2>
+<p>Dietro ogni casella condivisa esiste comunque un account utente, con una password generata dal sistema che nessuno conosce. Microsoft raccomanda di <strong>bloccare sempre l'accesso diretto</strong> a quell'account e di lasciarlo bloccato. Il motivo è semplice: se qualcuno reimposta quella password, un amministratore distratto o un attaccante che ha ottenuto le credenziali, può entrare nella casella e inviare email a nome dello studio, magari senza autenticazione a due fattori. Il blocco si attiva dall'elenco degli utenti attivi, aprendo l'account della casella e scegliendo "Blocca accesso".</p>
+<p>È lo stesso principio di cui parlo nella guida all'<a href="https://www.roccoandrealigorio.it/?p=217">autenticazione a due fattori</a>: ogni accesso deve essere legato a una persona, non a una password condivisa.</p>
+
+<h2>Il caso del dipendente che lascia lo studio</h2>
+<p>La casella condivisa è utile anche quando qualcuno se ne va: invece di pagare la licenza per mesi solo per conservare la sua posta, puoi <strong>convertire la sua casella in condivisa</strong>, darne l'accesso a chi subentra e poi togliere la licenza, a patto che resti sotto i 50 GB. Ricorda che togliere la licenza dall'utente non riduce la spesa: va ridotto anche il numero di licenze nell'abbonamento. Ne ho parlato nella <a href="https://www.roccoandrealigorio.it/?p=227">checklist IT per l'uscita di un dipendente</a>.</p>
+
+<h2>I limiti e quando scegliere altro</h2>
+<ul>
+<li><strong>Massimo 25 persone</strong>: oltre, Microsoft segnala possibili errori di connessione e messaggi duplicati e suggerisce un gruppo di Microsoft 365.</li>
+<li><strong>Niente accesso a esterni</strong>: un collaboratore con un indirizzo Gmail non può usarla. Anche qui l'alternativa è un gruppo.</li>
+<li><strong>Non puoi impedire le cancellazioni</strong>: chi ha accesso completo può eliminare i messaggi. Per questo è importante avere un <a href="https://www.roccoandrealigorio.it/?p=274">backup di Microsoft 365</a>.</li>
+<li><strong>Niente email cifrate</strong> in uscita dalla casella condivisa, perché non ha un'identità di sicurezza propria.</li>
+</ul>
+<p>Se ti serve solo che i messaggi a info@ arrivino a più persone, senza rispondere da quell'indirizzo, può bastare un gruppo o una lista di distribuzione. Se invece la segreteria lavora davvero da quella casella, la condivisa è la scelta migliore. Se vuoi una mano a sistemare la posta dello studio, trovi qui i miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Una casella condivisa costa qualcosa?</h3>
+<p>No, fino a 50 GB non serve una licenza dedicata, purché lo studio abbia un piano con la posta e chi la usa abbia una licenza propria.</p>
+<h3>Posso entrare nella casella condivisa con nome utente e password?</h3>
+<p>Non dovresti: Microsoft raccomanda di bloccare l'accesso diretto. Ognuno la apre dal proprio account, con i permessi assegnati.</p>
+<h3>Perché vedo la casella ma non riesco a inviare?</h3>
+<p>Probabilmente hai solo l'accesso completo. Per inviare serve anche il permesso "Invia come" o "Invia per conto di".</p>
+<h3>Posso trasformare la casella di un ex collega in condivisa?</h3>
+<p>Sì, se è sotto i 50 GB. Dopo la conversione puoi togliere la licenza e ridurre l'abbonamento, mantenendo la posta consultabile.</p>
