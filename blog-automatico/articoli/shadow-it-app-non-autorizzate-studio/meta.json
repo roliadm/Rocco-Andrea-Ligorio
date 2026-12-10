@@ -2,12 +2,22 @@
   "titolo": "Shadow IT: come gestire le app non autorizzate usate in studio",
   "slug": "shadow-it-app-non-autorizzate-studio",
   "estratto": "Trasferimenti file, convertitori PDF, chat e cloud personali: lo shadow IT entra in ogni studio. Come scoprirlo e gestirlo senza bloccare il lavoro.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "GDPR", "Microsoft 365", "Privacy"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "GDPR",
+    "Microsoft 365",
+    "Privacy"
+  ],
   "seo": {
     "titolo": "Shadow IT: come gestire le app non autorizzate in studio",
     "descrizione": "Shadow IT in studio: perché le app usate senza permesso mettono a rischio i dati dei clienti e come gestirle in 6 passi, senza bloccare il lavoro.",
     "keyword": "shadow IT"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Shadow IT: come gestire le app non autorizzate usate in studio",
+  "id": 483
 }

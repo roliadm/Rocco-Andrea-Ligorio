@@ -2,12 +2,22 @@
   "titolo": "NemesIIS: la falla di IIS già sfruttata, cosa fare sui server Windows",
   "slug": "nemesiis-falla-iis-server-windows",
   "estratto": "NemesIIS colpisce i server Windows con IIS e ASP.NET: basta una richiesta web per prenderne il controllo. Chi è esposto in studio e cosa fare subito.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Aggiornamenti di sicurezza", "Windows Server", "Firewall"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Windows Server",
+    "Firewall"
+  ],
   "seo": {
     "titolo": "NemesIIS: falla di IIS già sfruttata, cosa fare subito",
     "descrizione": "NemesIIS: la falla di .NET Framework e IIS già sfruttata sui server Windows. Come capire se lo studio è esposto, cosa aggiornare e cosa controllare.",
     "keyword": "NemesIIS"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "NemesIIS: la falla di IIS già sfruttata, cosa fare sui server Windows",
+  "id": 481
 }
