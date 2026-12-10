@@ -1,0 +1,58 @@
+<p>Se nel tuo studio c'è un server Windows che pubblica qualcosa su internet, ad esempio la posta via web di Exchange, l'accesso remoto ai desktop dal browser o un gestionale che si apre da browser, questa settimana va controllato con priorità. Si chiama <strong>NemesIIS</strong> la falla che permette a chiunque, senza password e senza che nessuno clicchi nulla, di eseguire comandi sul server con una sola richiesta web. La correzione è uscita l'8 dicembre e i primi attacchi sono partiti poche ore dopo. Ti spiego in parole semplici chi è esposto, come verificarlo e cosa fare oggi stesso.</p>
+
+<h2>Cos'è NemesIIS e perché è così grave</h2>
+<p>IIS (Internet Information Services) è il componente di Windows Server che fa da "server web": è quello che risponde quando qualcuno apre dal browser una pagina ospitata sul tuo server. Molte applicazioni costruite con la tecnologia Microsoft ASP.NET girano proprio su IIS, appoggiandosi al <strong>.NET Framework</strong>, la base software installata su quasi tutti i PC e server Windows.</p>
+<p>La falla, catalogata come CVE-2026-142748, sta nel modo in cui ASP.NET trasforma le pagine web in programmi eseguibili mentre il server lavora. Un aggressore può costruire un indirizzo web particolare che "infila" il suo codice in questo processo: il server lo compila e lo esegue con i permessi dell'applicazione. Secondo l'<a href="https://www.cert.europa.eu/publications/security-advisories/2026-024/" target="_blank" rel="noopener">avviso del CERT-EU</a>, i ricercatori l'hanno sfruttata anche su un'installazione standard di IIS con ASP.NET attivo, senza configurazioni particolari. La gravità è 9,8 su 10.</p>
+<p>L'ha scoperta la società di ricerca Searchlight Cyber, che l'ha segnalata a Microsoft il 2 dicembre. Il CSIRT Italia dell'Agenzia per la Cybersicurezza Nazionale ha pubblicato un <a href="https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini" target="_blank" rel="noopener">alert</a> la sera stessa dell'8 dicembre, chiedendo di aggiornare e di verificare che i sistemi siano stati davvero riavviati.</p>
+
+<h3>Già sfruttata su larga scala</h3>
+<p>Il punto che rende urgente NemesIIS è la velocità. La società di sicurezza <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener">Huntress</a> ha visto i primi tentativi il 9 dicembre e, entro la sera, contava oltre 1.500 server colpiti in più di 1.400 organizzazioni. Nella maggior parte dei casi gli aggressori si sono limitati a "tastare" il server con comandi di ricognizione, ma in una minoranza hanno lasciato <strong>web shell</strong> (piccole pagine nascoste che fanno da porta di servizio), rubato password e chiavi dai file di configurazione o installato programmi per minare criptovalute. Lo stesso giorno l'agenzia statunitense CISA ha inserito la falla nel suo <a href="https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">catalogo delle vulnerabilità sfruttate</a>.</p>
+
+<h2>NemesIIS: chi è esposto in uno studio o in una PMI</h2>
+<p>Non tutti i computer con Windows sono a rischio allo stesso modo. Il pericolo concreto riguarda i <strong>server con IIS e ASP.NET raggiungibili da internet</strong>. Nelle realtà che seguo i casi tipici sono questi:</p>
+<ul>
+<li><strong>Exchange Server in sede</strong>: la posta via web (Outlook Web App) gira su IIS. Su Exchange, secondo i ricercatori, il codice dell'aggressore può girare con i massimi privilegi del sistema.</li>
+<li><strong>Accesso Web Desktop remoto</strong> (Remote Desktop Web Access), la pagina da cui i collaboratori aprono il desktop dello studio dal browser.</li>
+<li><strong>Gestionali e portali web</strong> sviluppati in ASP.NET su .NET Framework e installati sul server dell'ufficio: area clienti, rilevazione presenze, intranet.</li>
+<li><strong>SharePoint Server</strong> e <strong>WSUS</strong>, il servizio che distribuisce gli aggiornamenti Windows ai PC, se pubblicati verso l'esterno.</li>
+</ul>
+<p>Le versioni coinvolte, secondo Microsoft, sono il .NET Framework 3.5 e dalla 4.6.2 alla 4.8.1 su Windows 10, Windows 11 e Windows Server dal 2016 al 2025. Le applicazioni moderne scritte con ASP.NET Core (.NET 5 e successivi) non sono interessate.</p>
+
+<h3>Il caso dei server Windows Server 2012</h3>
+<p>Qui c'è la notizia peggiore. I ricercatori indicano vulnerabili anche Windows Server 2012 e 2012 R2, ma per questi sistemi Microsoft non pubblica alcuna correzione: gli aggiornamenti estesi sono finiti a ottobre 2026. Se hai ancora un server 2012 con IIS esposto su internet, va <strong>scollegato dall'esterno subito</strong> e messo in cima alla lista delle sostituzioni. È lo stesso discorso che avevo fatto per il <a href="https://www.roccoandrealigorio.it/?p=310">fine supporto di Windows Server 2016</a>: un server senza aggiornamenti è una porta che non si può più chiudere.</p>
+
+<h2>Cosa fare subito, in ordine</h2>
+<ol>
+<li><strong>Fai l'elenco dei server esposti.</strong> Chiedi a chi gestisce il firewall quali servizi del server sono raggiungibili da internet sulle porte web (80 e 443). Se hai un <a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a> aggiornato, la risposta è lì.</li>
+<li><strong>Installa l'aggiornamento di dicembre del .NET Framework</strong> su quei server per primi. Attenzione: il pacchetto cambia in base alla versione di Windows e alla versione del .NET installata, quindi va scelto quello giusto. Esce insieme agli aggiornamenti mensili di cui ho parlato nell'articolo sul <a href="https://www.roccoandrealigorio.it/?p=479">Patch Tuesday di dicembre</a>.</li>
+<li><strong>Riavvia e verifica il riavvio.</strong> Finché il server non si riavvia, la correzione non è attiva. Un aggiornamento "installato, in attesa di riavvio" non protegge.</li>
+<li><strong>Installa anche l'aggiornamento di Windows.</strong> Il CERT-EU segnala una seconda falla nello stesso componente web di Windows (CVE-2026-145705, soprannominata "iis2bleed") che può far trapelare i file di configurazione: serve sia la patch del .NET sia quella di Windows.</li>
+<li><strong>Chiedi ai fornitori dei gestionali web</strong> se la loro applicazione gira su ASP.NET con .NET Framework e se hanno indicazioni specifiche.</li>
+</ol>
+
+<h3>Se non puoi aggiornare oggi</h3>
+<p>Le soluzioni provvisorie esistono ma non sostituiscono la patch. La più efficace in un piccolo ufficio è togliere la pubblicazione su internet: le pagine di accesso remoto e di amministrazione dovrebbero comunque stare dietro una <strong>VPN</strong>, cioè un collegamento cifrato riservato a chi ha le credenziali dello studio (ne ho parlato nella guida al <a href="https://www.roccoandrealigorio.it/?p=342">lavoro da remoto sicuro</a>). Chi usa servizi di protezione web come Cloudflare o Akamai può verificare che le regole contro NemesIIS siano attive, sapendo che varianti dell'attacco potrebbero sfuggire.</p>
+
+<h2>Come capire se il server è già stato attaccato</h2>
+<p>Se un server è rimasto esposto e non aggiornato tra l'8 e il 10 dicembre, il consiglio di Huntress e del CERT-EU è di <strong>controllare prima di considerarlo pulito</strong>. Senza entrare in dettagli tecnici, questi sono i segnali che un tecnico deve cercare:</p>
+<ul>
+<li>nei registri di IIS, richieste con indirizzi insolitamente lunghi, pieni di caratteri strani e di riferimenti alla cartella di sistema WinSxS;</li>
+<li>il processo del server web (w3wp.exe) che avvia prompt dei comandi o comandi come whoami, ipconfig, tasklist;</li>
+<li>file di testo dal nome tipo o_xxxxxx.txt nella cartella C:\Windows\Temp;</li>
+<li>pagine .aspx comparse di recente che nessuno ha pubblicato, nuovi utenti, nuove attività pianificate.</li>
+</ul>
+<p>Se emerge uno di questi segnali, non basta aggiornare: vanno conservati i registri, isolato il server, cambiate le password dei servizi e le chiavi salvate nei file di configurazione delle applicazioni e, nei casi più seri, reinstallato il sistema. Se hai un antivirus evoluto (EDR) sul server, chiedi al fornitore di lanciare una ricerca mirata.</p>
+
+<h2>La lezione per lo studio</h2>
+<p>NemesIIS conferma una tendenza che vedo da mesi: tra la pubblicazione di una correzione e i primi attacchi passano ormai ore, non settimane. Per uno studio questo significa due cose molto concrete. Primo, <strong>meno servizi esposti su internet</strong>, meno corse a fine giornata: tutto ciò che può stare dietro VPN o passare a un servizio cloud gestito dal produttore va spostato lì. Secondo, serve qualcuno che sappia in anticipo quali server ci sono, cosa pubblicano e chi li aggiorna, prima che arrivi l'allarme.</p>
+<p>Se non sai rispondere con certezza a queste domande, posso aiutarti a fare il punto e a mettere in sicurezza i server: trovi come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Ho solo PC con Windows 11 e nessun server: devo preoccuparmi?</h3>
+<p>Il rischio concreto riguarda i computer che fanno da server web con IIS attivo, cosa rara su un PC d'ufficio. Installa comunque gli aggiornamenti di dicembre, che arrivano anche ai PC, e riavvia.</p>
+<h3>Uso Microsoft 365 e la posta è nel cloud: sono esposto?</h3>
+<p>Exchange Online e Outlook sul web sono gestiti da Microsoft. Il problema riguarda Exchange Server installato nel tuo ufficio o presso un tuo fornitore.</p>
+<h3>Il mio gestionale si apre dal browser: è vulnerabile?</h3>
+<p>Dipende da come è costruito e da dove gira. Se è un servizio cloud del produttore, la patch spetta a lui; se è installato sul tuo server con IIS, chiedi al fornitore se usa ASP.NET su .NET Framework e aggiorna il server.</p>
+<h3>Ho ancora Windows Server 2012: basta un antivirus?</h3>
+<p>No. Senza correzione la falla resta aperta: togli subito il server dall'esposizione su internet e pianifica la sostituzione.</p>
