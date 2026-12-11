@@ -1,0 +1,63 @@
+<p>Lunedì mattina arriva la mail dell'operatore telefonico: nel fine settimana il centralino dello studio ha fatto centinaia di chiamate verso numeri esteri o a tariffa maggiorata. Nessuno in ufficio le ha fatte, ma la bolletta è intestata a te. È la cosiddetta <strong>frode telefonica sul centralino VoIP</strong>, una truffa poco conosciuta da studi e PMI proprio perché il telefono lo consideriamo "solo un telefono". Oggi però il <strong>centralino VoIP</strong>, cioè il sistema che gestisce linee e interni passando da internet, è a tutti gli effetti un computer collegato alla rete, con password, porte aperte e aggiornamenti da fare. In questo articolo ti spiego come funziona la frode, quali sono i punti deboli più comuni e le contromisure pratiche da chiedere al tuo fornitore.</p>
+
+<h2>Cos'è la frode telefonica sul centralino VoIP</h2>
+<p>In inglese si chiama <em>toll fraud</em> o <em>dial-through fraud</em>. Il meccanismo è semplice: un criminale riesce a entrare nel centralino e lo usa per chiamare numeri internazionali costosi o numeri a tariffa speciale, spesso controllati da lui stesso o da complici che incassano una parte del traffico. Le chiamate sono lunghe e ripetute centinaia o migliaia di volte, come descrive la guida sul <a href="https://www.ncsc.gov.uk/sites/default/files/2026-08/Private-Branch-Exchange-PBX-best-practice.pdf" target="_blank" rel="noopener">centralino aziendale (PBX) del National Cyber Security Centre britannico</a>.</p>
+<p>Il punto che fa più male è chi paga: la stessa guida del NCSC ricorda che, in quanto titolare del servizio, <strong>sarai tu a dover saldare la bolletta</strong>. Anche il CIRCL, il centro di risposta agli incidenti del Lussemburgo, nelle sue <a href="https://circl.lu/pub/tr-18/" target="_blank" rel="noopener">raccomandazioni sulla sicurezza di PBX e VoIP</a> indica la frode tariffaria come l'attacco più comune a questi sistemi, con danni che colpiscono direttamente la bolletta della vittima.</p>
+
+<h3>Perché riguarda anche i piccoli uffici</h3>
+<p>Chi cerca centralini da sfruttare non sceglie le vittime una per una: usa programmi che scandagliano internet alla ricerca di sistemi esposti e password deboli. Uno studio con cinque interni è un bersaglio comodo quanto una grande azienda, e spesso è meno controllato. Inoltre molti uffici hanno ancora un centralino installato anni fa, mai aggiornato, con la configurazione di fabbrica.</p>
+
+<h2>I punti deboli più comuni del centralino</h2>
+<p>Le guide del NCSC e del CIRCL concordano sulle porte d'ingresso principali. Ecco quelle che vedo più spesso in pratica.</p>
+
+<h3>Password di fabbrica e password degli interni deboli</h3>
+<p>Centralini e telefoni IP escono dalla fabbrica con password predefinite, note a chiunque legga il manuale. Lo stesso vale per le password degli interni, cioè le credenziali con cui ogni telefono si registra al centralino: se sono "1234" o uguali al numero dell'interno, un attaccante può registrare un suo telefono e chiamare come se fosse in ufficio.</p>
+
+<h3>Centralino esposto su internet</h3>
+<p>Il pannello di amministrazione raggiungibile da internet, o le porte del protocollo SIP (quello usato per le chiamate VoIP) aperte verso chiunque, permettono agli attaccanti di provare password all'infinito. Il NCSC cita proprio porte SIP aperte e firewall mal configurati o assenti tra le cause principali.</p>
+
+<h3>Funzioni comode ma pericolose</h3>
+<p>Inoltro di chiamata verso numeri esterni, sale conferenza senza PIN, caselle vocali con codici banali: tutte funzioni utili che, se non protette, possono essere sfruttate per far uscire chiamate a spese dello studio.</p>
+
+<h3>Mancati aggiornamenti</h3>
+<p>Il software del centralino e dei telefoni riceve aggiornamenti di sicurezza come quello di un PC. Un centralino lasciato com'era il giorno dell'installazione accumula falle note. Ne parlo in generale nel <a href="https://www.roccoandrealigorio.it/?p=280">piano pratico per gli aggiornamenti software in ufficio</a>.</p>
+
+<h2>Come proteggere il centralino VoIP: le contromisure</h2>
+<p>La buona notizia è che le difese più efficaci sono quasi tutte impostazioni, non acquisti. Ecco la lista che consiglio di verificare con il fornitore del centralino o con l'operatore.</p>
+<ol>
+<li><strong>Cambia tutte le password predefinite</strong> di centralino, pannello di amministrazione e telefoni, e usa per ogni interno una password lunga e diversa. Un <a href="https://www.roccoandrealigorio.it/?p=241">password manager</a> aiuta a conservarle.</li>
+<li><strong>Proteggi l'accesso amministrativo</strong> con l'autenticazione a due fattori, se il sistema la prevede, come raccomanda il NCSC, e non lasciare il pannello raggiungibile da tutto internet.</li>
+<li><strong>Limita da dove ci si può collegare</strong>: il NCSC consiglia di consentire il traffico del centralino solo da indirizzi IP fidati, ad esempio quelli dell'operatore e dell'ufficio. Chi lavora da casa può collegarsi tramite una VPN.</li>
+<li><strong>Blocca le destinazioni che non usi</strong>: se lo studio non chiama all'estero, disattiva le chiamate internazionali; se le usi, abilita solo i Paesi necessari. Blocca sempre i numeri a tariffa speciale.</li>
+<li><strong>Limita le chiamate fuori orario</strong>: sere, fine settimana e festivi sono il momento in cui nessuno guarda. Molti centralini permettono di bloccare le chiamate in uscita in queste fasce.</li>
+<li><strong>Controlla inoltri e conferenze</strong>: inoltro verso numeri esterni solo per chi ne ha bisogno, e PIN robusti per sale conferenza e caselle vocali.</li>
+<li><strong>Chiedi all'operatore una soglia di spesa</strong>: il CIRCL suggerisce di concordare un avviso quando la bolletta supera un certo importo. Se l'operatore lo prevede, chiedi anche un blocco automatico del traffico anomalo.</li>
+<li><strong>Aggiorna e controlla i registri</strong>: installa gli aggiornamenti del centralino e dei telefoni e dai un'occhiata periodica al registro delle chiamate. Destinazioni strane o picchi notturni sono il primo segnale.</li>
+</ol>
+
+<h3>Centralino in cloud o in ufficio?</h3>
+<p>Con un centralino in cloud gran parte della manutenzione tecnica la fa il fornitore, ma password degli interni, destinazioni abilitate e soglie di spesa restano spesso a carico tuo. Con un centralino in ufficio tutto dipende da chi lo gestisce. In entrambi i casi conviene leggere il contratto: il NCSC suggerisce, dove possibile, di prevedere che sia il fornitore a farsi carico delle perdite dovute a falle del suo servizio. E conviene che il centralino compaia nell'<a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a> dello studio, con chi lo gestisce e come contattarlo.</p>
+
+<h2>Cosa fare se sospetti una frode in corso</h2>
+<ol>
+<li><strong>Chiama subito l'operatore</strong> e chiedi il blocco delle chiamate in uscita verso l'estero e i numeri speciali.</li>
+<li><strong>Cambia le password</strong> di amministrazione e di tutti gli interni, e disattiva gli interni non usati.</li>
+<li><strong>Conserva i registri</strong> delle chiamate e del centralino: servono per capire da dove sono entrati e per contestare gli addebiti.</li>
+<li><strong>Fai verificare la configurazione</strong> prima di riattivare il traffico, altrimenti la frode riparte la notte successiva.</li>
+<li><strong>Valuta la denuncia</strong> alla Polizia Postale, utile anche nel confronto con l'operatore.</li>
+</ol>
+<p>Se non sai come è configurato il centralino del tuo ufficio, o chi lo gestisce, è il momento giusto per scoprirlo. Posso aiutarti a fare il punto insieme al fornitore: trovi come lavoro nella pagina <a href="https://www.roccoandrealigorio.it/come-lavoro/">come lavoro</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Chi paga le chiamate fatte dagli hacker con il mio centralino?</h3>
+<p>Di norma il titolare della linea, cioè lo studio o l'azienda. Per questo contano le soglie di spesa concordate con l'operatore e le clausole del contratto con il fornitore del centralino.</p>
+
+<h3>Il centralino in cloud è al sicuro dalla frode telefonica?</h3>
+<p>È più semplice da mantenere aggiornato, ma non è immune: password deboli degli interni e chiamate internazionali abilitate senza necessità restano un rischio. Le impostazioni vanno controllate anche lì.</p>
+
+<h3>Come mi accorgo che il centralino VoIP è stato violato?</h3>
+<p>I segnali tipici sono chiamate verso Paesi esteri o numeri speciali che nessuno ha fatto, traffico di notte o nel fine settimana, linee occupate senza motivo e bollette improvvisamente alte.</p>
+
+<h3>Devo bloccare tutte le chiamate internazionali?</h3>
+<p>Se lo studio non chiama all'estero, sì: è la misura più semplice ed efficace. Se servono, abilita solo i Paesi con cui lavori davvero.</p>

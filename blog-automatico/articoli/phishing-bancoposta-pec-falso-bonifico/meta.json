@@ -1,0 +1,13 @@
+{
+  "titolo": "Phishing BancoPosta via PEC: il falso bonifico da annullare",
+  "slug": "phishing-bancoposta-pec-falso-bonifico",
+  "estratto": "Phishing BancoPosta via PEC: un falso bonifico da annullare ruba le credenziali. Come riconoscerlo e cosa fare in studio se qualcuno ha già cliccato.",
+  "categorie": ["Informatica"],
+  "tag": ["Phishing", "Email", "Truffe online", "Autenticazione a due fattori", "Sicurezza informatica"],
+  "seo": {
+    "titolo": "Phishing BancoPosta via PEC: riconoscere il falso bonifico",
+    "descrizione": "Phishing BancoPosta via PEC da caselle di PA violate: come riconoscere il falso bonifico in attesa e cosa fare se le credenziali sono già state inserite.",
+    "keyword": "phishing BancoPosta"
+  },
+  "stato": "draft"
+}

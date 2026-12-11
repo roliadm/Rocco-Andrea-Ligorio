@@ -1,0 +1,69 @@
+<p>Arriva una PEC, quindi un canale che in studio consideriamo "ufficiale". L'oggetto dice che un bonifico dal tuo conto BancoPosta è in attesa di conferma e che, se non l'hai fatto tu, puoi annullarlo entrando nell'area riservata. Il riflesso è cliccare subito. È esattamente su questo riflesso che punta il <strong>phishing BancoPosta</strong> via PEC segnalato il 9 dicembre 2026 dal CERT-AgID: messaggi spediti da una casella PEC vera, appartenente a una pubblica amministrazione e finita nelle mani dei truffatori. In questo articolo ti spiego come funziona la truffa, perché la PEC non basta a garantire che un messaggio sia autentico e cosa fare in studio per non cascarci, o per rimediare se qualcuno ha già inserito le credenziali.</p>
+
+<h2>Cosa sappiamo del phishing BancoPosta via PEC</h2>
+<p>Il CERT-AgID, la struttura dell'Agenzia per l'Italia Digitale che monitora le campagne malevole rivolte all'Italia, ha pubblicato il 9 dicembre un <a href="https://cert-agid.gov.it/news/campagna-di-phishing-via-pec-a-tema-bancoposta-mirata-a-truffare-clienti-di-poste-italiane/" target="_blank" rel="noopener">avviso sulla campagna di phishing via PEC a tema BancoPosta</a>. I punti principali:</p>
+<ul>
+<li>la campagna è attiva <strong>almeno dal 30 novembre 2026</strong> e una nuova ondata è partita la mattina del 9 dicembre;</li>
+<li>i messaggi partono da una <strong>casella PEC compromessa di una pubblica amministrazione</strong>, cioè un indirizzo autentico, non un falso;</li>
+<li>l'oggetto è "[ BancoPosta ] Operazione ricevuta: bonifico in attesa di conferma" e il testo riporta data e ora di un presunto bonifico disposto dall'app;</li>
+<li>un pulsante con un link accorciato porta a una pagina che imita l'accesso di Poste Italiane e chiede <strong>nome utente e password</strong>, con la scusa di verificare l'operazione.</li>
+</ul>
+<p>Il CERT-AgID ha avvisato le amministrazioni coinvolte, sta lavorando con i gestori PEC per mettere in sicurezza le caselle violate, ha condiviso gli indicatori della campagna con le PA accreditate e ha chiesto la chiusura del dominio che ospita la pagina truffa. Nel frattempo, però, nuove ondate possono partire da altre caselle o con altri link.</p>
+
+<h3>Non è un caso isolato</h3>
+<p>Le PEC usate per il phishing bancario non sono una novità: già nel novembre 2024 il CERT-AgID segnalava che <a href="https://cert-agid.gov.it/news/caselle-pec-sempre-piu-usate-nel-phishing-per-le-frodi-bancarie/" target="_blank" rel="noopener">le caselle PEC sono sempre più usate nel phishing per le frodi bancarie</a>, allora contro i clienti di un'altra grande banca. E nelle stesse settimane di dicembre sono circolate anche le <a href="https://www.roccoandrealigorio.it/?p=465">false PEC della Procura di Roma</a>, che chiedevano documenti dei clienti. Il filo comune è sempre lo stesso: sfruttare la fiducia che abbiamo nella posta certificata.</p>
+
+<h2>Perché una PEC non garantisce che il messaggio sia vero</h2>
+<p>Qui c'è l'equivoco che vedo più spesso negli studi. La PEC certifica <strong>che un messaggio è partito da una certa casella ed è stato consegnato</strong>, con data e ora opponibili. Non certifica che chi ha scritto quel messaggio sia onesto, né che il contenuto sia vero. Lo dice chiaramente anche il CERT-AgID: la PEC "non costituisce, infatti, una garanzia di legittimità del contenuto del messaggio".</p>
+<p>Se un criminale ruba la password della casella PEC di un ente, di un'azienda o di un professionista, può spedire messaggi perfettamente "certificati". Per il destinatario la ricevuta è in regola, il mittente esiste davvero, e proprio per questo abbassa la guardia. È lo stesso motivo per cui ti ho già parlato del <a href="https://www.roccoandrealigorio.it/?p=306">malware via PEC con i falsi solleciti di pagamento</a>.</p>
+
+<h2>Come riconoscere il falso bonifico</h2>
+<p>Anche senza strumenti tecnici, ci sono segnali che dovrebbero far scattare l'allarme.</p>
+
+<h3>Il mittente non c'entra con Poste</h3>
+<p>Una comunicazione di BancoPosta che arriva dalla PEC di un Comune, di una scuola o di un'azienda qualsiasi non ha senso. Guarda sempre <strong>l'indirizzo completo del mittente</strong>, non solo il nome visualizzato: se il dominio non appartiene all'ente citato nel testo, il messaggio è sospetto anche se è una PEC.</p>
+
+<h3>Urgenza e paura</h3>
+<p>"Bonifico in attesa di conferma", "annulla entro poco tempo": la fretta serve a non farti ragionare. Le banche non ti chiedono di annullare un'operazione cliccando un link ricevuto per email.</p>
+
+<h3>Link accorciati e pagine di accesso</h3>
+<p>Un pulsante che porta a un indirizzo accorciato, e poi a una pagina che chiede le credenziali, è il segnale più chiaro. Prima di cliccare, passa il mouse sul link e leggi dove porta davvero. Nel dubbio, non cliccare.</p>
+
+<h3>Non sei nemmeno cliente</h3>
+<p>Queste campagne vengono spedite a pioggia: molti destinatari non hanno un conto BancoPosta. Se ricevi un avviso su un conto che lo studio non ha, la risposta è semplice: è una truffa.</p>
+
+<h2>Cosa fare in studio per difendersi</h2>
+<p>Ecco le regole pratiche che consiglio di condividere con tutto il personale, soprattutto con chi gestisce la PEC e i pagamenti.</p>
+<ol>
+<li><strong>Verifica sempre fuori dal messaggio.</strong> Per controllare un'operazione bancaria apri l'app ufficiale o digita tu l'indirizzo del sito nel browser. Mai dal link dell'email, PEC compresa.</li>
+<li><strong>Attiva l'autenticazione a due fattori</strong> su home banking, PEC e posta. Se qualcuno ruba la password, senza il secondo fattore fa molta più fatica a entrare. Ne parlo nella guida all'<a href="https://www.roccoandrealigorio.it/?p=217">autenticazione a due fattori</a>.</li>
+<li><strong>Proteggi la tua casella PEC.</strong> Password lunga e unica, salvata in un password manager, e accesso con secondo fattore se il gestore lo offre. Una PEC rubata può essere usata per truffare i tuoi clienti a tuo nome.</li>
+<li><strong>Imposta gli avvisi del conto.</strong> Le notifiche su app o SMS per ogni movimento ti permettono di accorgerti subito di operazioni reali che non hai fatto.</li>
+<li><strong>Segnala i messaggi sospetti.</strong> Il CERT-AgID raccoglie le segnalazioni all'indirizzo malware@cert-agid.gov.it; puoi anche avvisare il gestore della tua PEC.</li>
+<li><strong>Forma le persone con esempi veri.</strong> Mostrare in riunione questa PEC, con oggetto e mittente, vale più di molte slide.</li>
+</ol>
+
+<h2>Se qualcuno ha già inserito le credenziali</h2>
+<p>Succede, e la velocità conta più della vergogna. Ecco l'ordine che seguirei:</p>
+<ol>
+<li><strong>Contatta subito il servizio clienti</strong> della banca dai canali ufficiali (numero sul sito o sulla carta, non quello del messaggio) per bloccare l'accesso e controllare le operazioni.</li>
+<li><strong>Cambia la password</strong> dall'app o dal sito ufficiale, e cambia anche quella di ogni altro servizio dove era stata riutilizzata.</li>
+<li><strong>Controlla i movimenti</strong> degli ultimi giorni e le eventuali nuove autorizzazioni o dispositivi associati al conto.</li>
+<li><strong>Diffida delle telefonate successive.</strong> Dopo il furto delle credenziali, spesso arriva la chiamata di un finto operatore che chiede codici o di "spostare i soldi su un conto sicuro": riattacca e richiama tu il numero ufficiale.</li>
+<li><strong>Valuta la denuncia</strong> alla Polizia Postale, conservando la PEC ricevuta: è utile anche per eventuali contestazioni con la banca.</li>
+</ol>
+<p>Se in studio non c'è nessuno che segua questi aspetti in modo stabile, posso aiutarti a mettere in ordine caselle, accessi e procedure: trovi i dettagli nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Una PEC può essere una truffa?</h3>
+<p>Sì. La PEC certifica invio e consegna da una certa casella, non l'onestà di chi scrive. Se la casella è stata violata, il messaggio è "certificato" ma truffaldino, come nel phishing BancoPosta segnalato dal CERT-AgID.</p>
+
+<h3>Ho aperto la PEC ma non ho cliccato: rischio qualcosa?</h3>
+<p>In questa campagna il pericolo è nella pagina che chiede le credenziali, quindi aprire il messaggio senza cliccare e senza inserire dati non basta a far danni. Cancella il messaggio e, se vuoi, segnalalo.</p>
+
+<h3>Come verifico se il bonifico è vero?</h3>
+<p>Apri l'app ufficiale della banca o digita tu l'indirizzo del sito nel browser e controlla i movimenti. Se hai dubbi, chiama il numero ufficiale del servizio clienti, mai quello indicato nel messaggio.</p>
+
+<h3>Cosa succede se la casella PEC dello studio viene violata?</h3>
+<p>Può essere usata per mandare truffe a clienti e fornitori a tuo nome. Cambia subito la password, avvisa il gestore PEC, controlla i messaggi inviati e informa i contatti che potrebbero aver ricevuto messaggi falsi.</p>
