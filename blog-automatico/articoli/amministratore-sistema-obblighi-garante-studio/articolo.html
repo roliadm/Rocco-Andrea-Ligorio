@@ -1,0 +1,62 @@
+<p>Chi ha le password di amministratore del server, del NAS o della posta del tuo studio? Spesso la risposta è "il tecnico", senza un nome preciso, senza un documento e senza alcuna traccia di quello che fa sui sistemi. Eppure in Italia la figura dell'<strong>amministratore di sistema</strong> ha regole precise, fissate dal Garante privacy. In questo articolo ti spiego chi è, quali obblighi riguardano lo studio o la PMI e come metterli in pratica senza burocrazia inutile.</p>
+
+<h2>Chi è l'amministratore di sistema</h2>
+<p>Il Garante, nel <a href="https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/1577499" target="_blank" rel="noopener">provvedimento del 27 novembre 2008</a>, lo descrive come la figura professionale che si occupa della <strong>gestione e manutenzione di un impianto informatico</strong> o di sue componenti. Nella stessa categoria rientrano anche chi amministra i database, le reti e gli apparati di sicurezza, come il firewall.</p>
+<p>Detto in modo semplice: è chiunque abbia i "superpoteri" sui tuoi sistemi. Può creare e cancellare utenti, vedere le cartelle di tutti, modificare le configurazioni. Anche se non apre mai i documenti dei clienti, potrebbe farlo, ed è proprio questo il punto che preoccupa il Garante.</p>
+<h3>Può essere una persona interna o un fornitore</h3>
+<p>L'amministratore di sistema può essere un dipendente con competenze informatiche, il titolare stesso o, molto più spesso nelle piccole realtà, un <strong>tecnico esterno</strong> o un'azienda di assistenza. Le regole valgono in tutti i casi, con qualche differenza per i servizi in outsourcing che vediamo più avanti.</p>
+<h3>Quando le regole non si applicano</h3>
+<p>Con i chiarimenti del <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1676654" target="_blank" rel="noopener">10 dicembre 2009</a> il Garante ha precisato che le prescrizioni riguardano chi ricorre davvero alla figura dell'amministratore di sistema o a una figura equivalente. Non si applicano a chi ha sistemi informatici di <strong>modesta e limitata entità</strong> e può fare a meno di una persona dedicata alla loro amministrazione. Un professionista da solo con un portatile, per capirci, è fuori. Uno studio con server, NAS, cartelle condivise e un tecnico che li gestisce, quasi certamente no.</p>
+
+<h2>Gli obblighi dell'amministratore di sistema per studi e PMI</h2>
+<p>Il provvedimento è precedente al GDPR, il regolamento europeo sulla privacy. Oggi lo leggo insieme all'articolo 32 del GDPR, che chiede misure di sicurezza adeguate al rischio: nella pratica resta il riferimento italiano più concreto su come controllare chi ha accesso privilegiato ai sistemi. Ecco cosa chiede.</p>
+<h3>1. Scegliere la persona giusta</h3>
+<p>L'incarico va dato dopo aver valutato <strong>esperienza, capacità e affidabilità</strong> della persona. Non serve un esame formale, ma serve poter dire perché hai affidato le chiavi di casa proprio a lei.</p>
+<h3>2. Una nomina individuale e scritta</h3>
+<p>La designazione deve essere <strong>individuale</strong>, cioè con nome e cognome, e deve elencare gli <strong>ambiti in cui la persona può operare</strong>: ad esempio server e backup sì, gestionale paghe no. Una frase generica come "la ditta X si occupa dell'informatica" non basta.</p>
+<h3>3. Un elenco aggiornato</h3>
+<p>Gli estremi delle persone nominate e le funzioni assegnate vanno riportati in un <strong>documento interno da tenere aggiornato</strong>. Basta un foglio, purché sia vero: quando un tecnico cambia o un dipendente se ne va, l'elenco va corretto, come i suoi account (ne ho parlato nella <a href="https://www.roccoandrealigorio.it/?p=227">checklist per l'ex dipendente</a>).</p>
+<h3>4. Far sapere ai dipendenti chi è</h3>
+<p>Se l'amministratore può accedere, anche indirettamente, a dati dei lavoratori (email, cartelle personali, buste paga), il datore di lavoro deve <strong>rendere nota o conoscibile la sua identità</strong> al personale: ad esempio nell'informativa privacy ai dipendenti, sulla intranet o con una comunicazione interna.</p>
+<h3>5. Fornitori esterni: conservare i nomi</h3>
+<p>Se l'assistenza è affidata a un'azienda esterna, il titolare o il responsabile esterno devono <strong>conservare gli estremi delle persone fisiche</strong> che fanno da amministratori. Non basta il nome della ditta: devi sapere chi, concretamente, entra nei tuoi sistemi. Il caso del <a href="https://www.roccoandrealigorio.it/?p=397">software di gestione remota dei fornitori</a> mostra bene perché conta.</p>
+<h3>6. Una verifica almeno annuale</h3>
+<p>Almeno una volta l'anno il titolare (o il responsabile del trattamento) deve <strong>verificare l'operato</strong> degli amministratori, controllando che rispetti le misure organizzative, tecniche e di sicurezza previste. Può essere un incontro con il tecnico, con un breve verbale su cosa è stato controllato.</p>
+
+<h2>I log degli accessi: la parte più tecnica</h2>
+<p>Il punto più concreto, e più spesso trascurato, è la <strong>registrazione degli accessi</strong>. Bisogna adottare sistemi che registrino gli accessi logici, cioè le autenticazioni, degli amministratori ai computer e agli archivi elettronici. Secondo il provvedimento questi registri, chiamati log, devono:</p>
+<ul>
+<li>essere <strong>completi e inalterabili</strong>, con la possibilità di verificarne l'integrità;</li>
+<li>contenere <strong>data, ora e descrizione dell'evento</strong> (per esempio "accesso dell'utente admin al server");</li>
+<li>essere conservati per <strong>almeno sei mesi</strong>.</li>
+</ul>
+<p>"Inalterabili" vuol dire che l'amministratore stesso non deve poterli cancellare o modificare: altrimenti chi controlla il controllore? Per questo i log vanno inviati a un sistema separato, ad esempio un piccolo server di raccolta, un servizio cloud dedicato o un NAS con accesso ristretto. Lo stesso Garante, nei chiarimenti del 2009, ha ricordato che si può fare anche con soluzioni a basso costo, come software gratuito o open source.</p>
+<h3>Cosa registrare in pratica</h3>
+<ul>
+<li>accessi con account amministrativi al server e al dominio Windows;</li>
+<li>accessi al pannello del NAS, del firewall e del router;</li>
+<li>accessi come amministratore alla console di Microsoft 365 o Google Workspace, che conservano già un registro di controllo da attivare e verificare.</li>
+</ul>
+<p>Un aiuto in più arriva dal separare gli account: chi amministra dovrebbe usare un utente personale con privilegi solo quando serve, e un <a href="https://www.roccoandrealigorio.it/?p=334">utente standard</a> per il lavoro di tutti i giorni. Così nei log si capisce davvero chi ha fatto cosa.</p>
+
+<h2>Da dove partire: una checklist in 30 minuti</h2>
+<ol>
+<li>Elenca tutti gli account con privilegi di amministratore: server, NAS, firewall, posta, gestionale. Un <a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a> aiuta molto.</li>
+<li>Associa a ciascun account una persona fisica. Gli account condivisi tipo "admin" usati da tre persone vanno eliminati o messi sotto chiave.</li>
+<li>Prepara la nomina scritta con gli ambiti di ciascun amministratore, interno o esterno.</li>
+<li>Chiedi al fornitore i nomi dei tecnici che accedono ai tuoi sistemi.</li>
+<li>Verifica con il tecnico dove finiscono i log degli accessi e per quanto tempo restano.</li>
+<li>Fissa in agenda la verifica annuale.</li>
+<li>Proteggi tutti gli account amministrativi con l'<a href="https://www.roccoandrealigorio.it/?p=217">autenticazione a due fattori</a>.</li>
+</ol>
+<p>Se vuoi impostare nomine, elenco e registrazione dei log nel tuo studio, guarda <a href="https://www.roccoandrealigorio.it/come-lavoro/">come lavoro</a> o scrivimi dalla pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>. Per gli aspetti legali e il registro dei trattamenti confrontati anche con il tuo consulente privacy.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Se il tecnico è esterno, la responsabilità passa a lui?</h3>
+<p>No. Lo studio resta titolare dei dati: deve sapere chi sono le persone che amministrano i sistemi, conservarne gli estremi e verificarne l'operato almeno una volta l'anno.</p>
+<h3>Ho solo tre PC e nessun server: devo fare tutto questo?</h3>
+<p>Probabilmente no, se non c'è nessuno che amministra i sistemi come figura dedicata. Ma l'elenco di chi ha le password amministrative e il doppio fattore sugli account critici sono comunque buone pratiche.</p>
+<h3>Per quanto tempo vanno tenuti i log degli accessi?</h3>
+<p>Il provvedimento indica un periodo congruo, non inferiore a sei mesi. Conservarli più a lungo può aiutare in caso di incidente, ma va valutato anche dal punto di vista privacy.</p>
+<h3>I log devono registrare tutto quello che fa l'amministratore?</h3>
+<p>No: il provvedimento chiede di registrare gli accessi logici, cioè le autenticazioni, con data, ora e descrizione dell'evento, non ogni singola operazione.</p>

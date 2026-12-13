@@ -1,0 +1,63 @@
+<p>In molti studi e piccole aziende TeamViewer è installato da anni: lo ha messo il tecnico per l'assistenza, lo usa il titolare per collegarsi al PC dell'ufficio da casa, oppure è rimasto su qualche computer dopo un intervento e nessuno se ne ricorda più. Il 7 dicembre 2026 TeamViewer ha pubblicato un avviso su una <strong>falla di TeamViewer</strong> con il punteggio di gravità massimo, 10 su 10. In questo articolo ti spiego cosa significa in pratica, quali versioni sono coinvolte e cosa fare oggi stesso sui PC dello studio.</p>
+
+<h2>Cosa è successo con la falla di TeamViewer</h2>
+<p>Nel <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">bollettino di sicurezza TV-2026-1017</a> il produttore descrive una "catena" di vulnerabilità nei programmi TeamViewer, identificata come <strong>CVE-2026-125690</strong> (il codice con cui si cataloga ogni falla nota). Una catena è un insieme di difetti che, sfruttati uno dopo l'altro, permettono di ottenere qualcosa di grave: in questo caso <strong>eseguire codice sul computer</strong> attraverso la rete.</p>
+<p>Il punteggio CVSS (la scala internazionale da 0 a 10 che misura la gravità) è 10.0. I motivi sono chiari leggendo i dettagli tecnici del bollettino:</p>
+<ul>
+<li>l'attacco può arrivare <strong>dalla rete</strong>, senza bisogno di avere il computer tra le mani;</li>
+<li><strong>non servono credenziali</strong>: l'attaccante non deve conoscere password o ID;</li>
+<li><strong>non serve che l'utente faccia nulla</strong>: niente clic su link o allegati.</li>
+</ul>
+<p>Anche il servizio sanitario inglese, nel suo <a href="https://digital.nhs.uk/cyber-alerts/2026/cc-4910" target="_blank" rel="noopener">avviso dell'8 dicembre</a>, riassume così il rischio: un attaccante remoto non autenticato potrebbe eseguire codice sui dispositivi senza alcuna interazione dell'utente.</p>
+
+<h3>È già sfruttata?</h3>
+<p>Secondo TeamViewer, al momento della pubblicazione non c'erano segnali di attacchi in corso e la falla non era nota prima del bollettino: è stata segnalata da un ricercatore tramite il programma di bug bounty dell'azienda. Il produttore ha scelto di non pubblicare ancora i dettagli tecnici, proprio per dare tempo a tutti di aggiornare. Questo però non deve tranquillizzarti troppo: quando i dettagli escono, o qualcuno li ricava confrontando la versione vecchia con quella nuova, gli attacchi di solito arrivano in fretta. La finestra utile per aggiornare è <strong>adesso</strong>.</p>
+
+<h2>Quali programmi e versioni sono coinvolti</h2>
+<p>Sono interessati i prodotti <strong>TeamViewer Remote, Tensor e ONE</strong>. Non sono coinvolti invece TeamViewer DEX, Frontline ed Engage. Nella pratica, per un ufficio questo significa quasi tutto ciò che di solito si trova installato.</p>
+<h3>PC Windows, Mac e Linux</h3>
+<p>Sono vulnerabili tutte le versioni precedenti alla <strong>15.84.7</strong> di:</p>
+<ul>
+<li>TeamViewer completo (quello che usi per collegarti agli altri);</li>
+<li><strong>TeamViewer Host</strong>, il modulo installato sui PC a cui ci si collega senza nessuno davanti (accesso non presidiato);</li>
+<li><strong>TeamViewer QuickSupport</strong>, il piccolo programma che il tecnico ti fa scaricare per l'assistenza al volo;</li>
+<li>TeamViewer Portable per Windows e il client per Windows su processori ARM.</li>
+</ul>
+<h3>Smartphone, tablet e versioni vecchie</h3>
+<p>Sono coinvolte anche le app mobili, con numeri di versione diversi: ad esempio QuickSupport per Android è corretto dalla 15.84.325, QuickSupport per iOS dalla 15.84.419 e Host per Android dalla 15.84.326. Per chi usa ancora versioni datate, TeamViewer ha rilasciato correzioni anche per la 15.64 su Windows 7 e 8 (versione 15.64.12), per la serie 14.7 e per la 13.2. L'elenco completo, prodotto per prodotto, è nel <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">bollettino ufficiale</a>.</p>
+<p>Nota importante: se in studio c'è ancora un PC con Windows 7 o 8, la correzione di TeamViewer chiude questa falla ma non risolve il problema di fondo, cioè un sistema operativo senza aggiornamenti di sicurezza da anni.</p>
+
+<h2>La protezione temporanea di TeamViewer (e perché non basta)</h2>
+<p>TeamViewer ha attivato anche una misura sui propri server: i dispositivi con una versione vulnerabile accettano connessioni <strong>solo da chi si è già collegato in passato</strong>, mentre le connessioni nuove saranno possibili solo dopo l'aggiornamento. È un freno utile, ma il produttore stesso precisa che <strong>non sostituisce l'aggiornamento</strong>.</p>
+<p>C'è anche un effetto pratico che vedo spesso in questi casi: il tecnico o il fornitore del gestionale che prova a collegarsi per la prima volta a un PC non aggiornato non ci riesce, e la richiesta di assistenza si blocca. Se ti capita, la causa è quasi certamente questa.</p>
+
+<h2>Cosa fare oggi in studio: 5 passi</h2>
+<ol>
+<li><strong>Fai l'elenco dei PC con TeamViewer.</strong> Controlla su ogni computer, compreso il server e i portatili, se è installato TeamViewer, TeamViewer Host o se c'è un QuickSupport scaricato nella cartella Download. Se hai già un <a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a>, il lavoro è molto più veloce.</li>
+<li><strong>Aggiorna alla 15.84.7 o successiva.</strong> Apri TeamViewer e controlla il numero di versione nelle informazioni sul programma, quindi usa la funzione di verifica degli aggiornamenti oppure scarica l'installazione dal sito ufficiale teamviewer.com. Mai da link ricevuti via email o da siti di download generici.</li>
+<li><strong>Se non puoi aggiornare subito, spegni TeamViewer.</strong> È la raccomandazione del produttore: chiudere l'applicazione e fermare il servizio TeamViewer sui dispositivi interessati finché l'aggiornamento non è installato.</li>
+<li><strong>Elimina ciò che non serve.</strong> Un QuickSupport usato una volta due anni fa o un Host installato da un ex fornitore sono porte aperte che nessuno sorveglia. Disinstallali.</li>
+<li><strong>Attiva gli aggiornamenti automatici.</strong> TeamViewer li consiglia esplicitamente e, per i PC gestiti in modo centralizzato, suggerisce di impostare un controllo degli aggiornamenti giornaliero. È lo stesso principio di un <a href="https://www.roccoandrealigorio.it/?p=280">piano di aggiornamenti software</a> fatto bene.</li>
+</ol>
+<h3>Le domande da fare al tuo tecnico</h3>
+<p>Se l'assistenza la gestisce un fornitore esterno, scrivigli oggi e chiedi tre cose: se ha già aggiornato TeamViewer su tutti i PC dello studio, se usa TeamViewer anche sui propri computer per collegarsi a te (sono aggiornati anche quelli?) e se l'accesso al vostro account TeamViewer è protetto con l'<a href="https://www.roccoandrealigorio.it/?p=217">autenticazione a due fattori</a>. Ho già raccontato con il caso N-central quanto sia delicato il <a href="https://www.roccoandrealigorio.it/?p=397">software di gestione remota dei fornitori</a>: chi ha le chiavi per entrare in tutti i tuoi PC deve tenerle al sicuro.</p>
+
+<h2>La lezione: i programmi di accesso remoto vanno governati</h2>
+<p>Il software di controllo remoto è comodissimo, ma per definizione è una porta d'ingresso nel computer. Per questo va trattato come la serratura dell'ufficio: pochi programmi, scelti, aggiornati e con un responsabile chiaro. Le regole che consiglio sempre:</p>
+<ul>
+<li><strong>un solo strumento</strong> di accesso remoto per tutto lo studio, non tre diversi installati da tecnici diversi;</li>
+<li>accesso non presidiato <strong>solo dove serve davvero</strong>, ad esempio sul server o sul PC che usi da casa;</li>
+<li>account protetti da password robuste, salvate in un <a href="https://www.roccoandrealigorio.it/?p=241">password manager</a>, e da doppio fattore;</li>
+<li>attenzione a chi ti chiede di installare un programma di assistenza: è uno dei trucchi preferiti dei truffatori, come ho spiegato parlando di <a href="https://www.roccoandrealigorio.it/?p=229">software di assistenza remota usato nel phishing</a>.</li>
+</ul>
+<p>Se vuoi una mano a fare il punto sugli accessi remoti del tuo studio, trovi i dettagli nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso TeamViewer solo per farmi assistere ogni tanto: devo preoccuparmi?</h3>
+<p>Sì, se sul PC c'è un TeamViewer o un QuickSupport precedente alla 15.84.7. Aggiornalo oppure, se non lo usi quasi mai, disinstallalo e scarica la versione nuova dal sito ufficiale solo quando serve.</p>
+<h3>TeamViewer si aggiorna da solo?</h3>
+<p>Dipende da come è stato installato e configurato. Non darlo per scontato: controlla il numero di versione su ogni computer.</p>
+<h3>La falla riguarda anche il mio smartphone?</h3>
+<p>Se hai installato TeamViewer QuickSupport o Host su Android o iOS, sì: aggiorna l'app dallo store ufficiale alle versioni indicate nel bollettino o successive.</p>
+<h3>Ci sono già stati attacchi?</h3>
+<p>Al momento della pubblicazione TeamViewer non aveva indicazioni di sfruttamento. Proprio per questo conviene aggiornare ora, prima che escano i dettagli tecnici.</p>
