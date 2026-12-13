@@ -15,5 +15,8 @@
     "descrizione": "Falla di TeamViewer con gravità massima: versioni coinvolte, come aggiornare alla 15.84.7 e i 5 passi da fare oggi sui PC dello studio.",
     "keyword": "falla di TeamViewer"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falla di TeamViewer con gravità 10: cosa fare subito sui PC dello studio",
+  "id": 495
 }

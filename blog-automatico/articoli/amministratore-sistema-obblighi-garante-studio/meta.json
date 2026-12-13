@@ -16,5 +16,8 @@
     "descrizione": "Amministratore di sistema: nomina, elenco, verifica annuale e log degli accessi per 6 mesi. Cosa chiede il Garante e come farlo in studio senza burocrazia.",
     "keyword": "amministratore di sistema"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Amministratore di sistema: cosa chiede il Garante a studi e PMI",
+  "id": 493
 }
