@@ -2,12 +2,23 @@
   "titolo": "Regolamento informatico aziendale: cosa scrivere dopo la multa del Garante sulle email",
   "slug": "regolamento-informatico-aziendale-garante",
   "estratto": "Regolamento informatico aziendale: cosa deve contenere su email, internet e account degli ex dipendenti, dopo la multa del Garante di dicembre 2026.",
-  "categorie": ["Informatica"],
-  "tag": ["GDPR", "Privacy", "Email", "Normative digitali", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "GDPR",
+    "Privacy",
+    "Email",
+    "Normative digitali",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "Regolamento informatico aziendale: cosa deve contenere",
     "descrizione": "Regolamento informatico aziendale: email, internet, controlli e account degli ex dipendenti. Cosa scrivere per non incorrere nelle sanzioni del Garante.",
     "keyword": "regolamento informatico aziendale"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Regolamento informatico aziendale: cosa scrivere dopo la multa del Garante sulle email",
+  "id": 497
 }
