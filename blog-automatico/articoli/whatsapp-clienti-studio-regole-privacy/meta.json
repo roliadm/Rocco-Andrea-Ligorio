@@ -16,5 +16,8 @@
     "descrizione": "WhatsApp con i clienti senza rischi: numero dello studio, backup cifrato, dispositivi collegati e documenti. 8 regole pratiche per professionisti e PMI.",
     "keyword": "WhatsApp con i clienti"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "WhatsApp con i clienti: 8 regole per usarlo in studio senza rischi",
+  "id": 501
 }

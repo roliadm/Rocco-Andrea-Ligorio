@@ -16,5 +16,8 @@
     "descrizione": "Nuovo Outlook non più obbligatorio da marzo 2027: cosa ha deciso Microsoft, cosa manca rispetto al classico e come preparare i PC dello studio.",
     "keyword": "nuovo Outlook"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Nuovo Outlook o Outlook classico: cosa cambia dopo il ripensamento di Microsoft",
+  "id": 499
 }
