@@ -2,12 +2,21 @@
   "titolo": "Salute del disco SSD: come capire se il PC dello studio sta per guastarsi",
   "slug": "salute-disco-ssd-guasto-pc",
   "estratto": "Salute del disco SSD: come controllarla in Windows 11 in pochi minuti, quali valori guardare e cosa fare prima che il disco si guasti con i dati.",
-  "categorie": ["Informatica"],
-  "tag": ["Hardware", "Backup", "Windows 11"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Hardware",
+    "Backup",
+    "Windows 11"
+  ],
   "seo": {
     "titolo": "Salute del disco SSD: come controllarla prima del guasto",
     "descrizione": "Salute del disco SSD: come controllarla in Windows 11, quali valori indicano un guasto vicino e cosa fare subito per non perdere i dati dello studio.",
     "keyword": "salute del disco SSD"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Salute del disco SSD: come capire se il PC dello studio sta per guastarsi",
+  "id": 505
 }

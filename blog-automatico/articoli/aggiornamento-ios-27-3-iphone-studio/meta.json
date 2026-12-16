@@ -2,12 +2,21 @@
   "titolo": "Aggiornamento iOS 27.3: 137 falle chiuse, come aggiornare gli iPhone dello studio",
   "slug": "aggiornamento-ios-27-3-iphone-studio",
   "estratto": "Aggiornamento iOS 27.3: Apple chiude 137 falle su iPhone e iPad. Chi deve aggiornare, cosa fare con i telefoni vecchi e come farlo in studio.",
-  "categorie": ["Informatica"],
-  "tag": ["Smartphone", "Aggiornamenti di sicurezza", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Smartphone",
+    "Aggiornamenti di sicurezza",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "Aggiornamento iOS 27.3: 137 falle chiuse su iPhone e iPad",
     "descrizione": "Aggiornamento iOS 27.3: 137 falle corrette su iPhone e iPad. Cosa ripara, quali telefoni restano esclusi e come aggiornare quelli dello studio.",
     "keyword": "aggiornamento iOS 27.3"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Aggiornamento iOS 27.3: 137 falle chiuse, come aggiornare gli iPhone dello studio",
+  "id": 503
 }
