@@ -1,0 +1,73 @@
+<p>Un disco che si guasta non manda quasi mai un preavviso evidente: un lunedì mattina il PC della segreteria non si accende più, e con lui spariscono i documenti salvati "solo sul desktop". Eppure i dischi moderni registrano di continuo il proprio stato, e controllare la <strong>salute del disco SSD</strong> richiede pochi minuti. In questo articolo ti spiego dove vedere questi dati in Windows 11, quali valori devono preoccuparti, come fare con i dischi che Windows non controlla e cosa fare quando un disco inizia a cedere.</p>
+
+<h2>Perché anche gli SSD si guastano</h2>
+<p>Gli SSD, i dischi senza parti in movimento che oggi trovi in quasi tutti i PC e portatili, sono molto più robusti dei vecchi dischi meccanici: non temono gli urti e non hanno testine che si rovinano. Però non sono eterni. Le celle di memoria sopportano un numero limitato di scritture: per questo i produttori indicano una durata in <strong>TBW</strong> (terabyte scritti), cioè quanti dati si possono scrivere prima che il disco cominci a perdere affidabilità.</p>
+<p>A questo si aggiungono i guasti dell'elettronica, il calore nei portatili sempre chiusi nella borsa e i difetti di produzione. Il risultato è che un SSD può durare dieci anni oppure cedere dopo due, e l'unico modo per saperlo in anticipo è guardare i suoi dati di salute.</p>
+
+<h3>Cos'è lo SMART</h3>
+<p>Quasi tutti i dischi hanno un sistema di autodiagnosi chiamato <strong>SMART</strong>: il disco conta gli errori, le ore di accensione, la temperatura e, negli SSD, quanta parte della sua vita utile ha già consumato. Windows e i programmi di diagnosi leggono questi valori e li traducono in un giudizio comprensibile.</p>
+
+<h2>Come controllare la salute del disco SSD in Windows 11</h2>
+<p>Windows 11 ha un controllo integrato, senza installare nulla:</p>
+<ol>
+<li>apri <strong>Impostazioni &gt; Sistema &gt; Archiviazione</strong>;</li>
+<li>clicca su <strong>Impostazioni di archiviazione avanzate</strong> e poi su <strong>Dischi e volumi</strong>;</li>
+<li>seleziona il disco e clicca su <strong>Proprietà</strong>.</li>
+</ol>
+<p>Nella sezione dedicata allo stato dell'unità trovi tre valori, descritti nella <a href="https://support.microsoft.com/en-us/help/4564625/what-to-do-about-a-critical-warning-for-a-storage-device" target="_blank" rel="noopener">guida di Microsoft sugli avvisi critici dei dischi</a>:</p>
+<ul>
+<li><strong>vita residua stimata</strong>: una percentuale che indica quanta vita utile rimane al disco;</li>
+<li><strong>spazio di riserva disponibile</strong>: le celle di scorta che il disco usa per sostituire quelle rovinate, in percentuale;</li>
+<li><strong>temperatura</strong>, in gradi Celsius.</li>
+</ul>
+<p>Se qualcosa non va, Windows mostra un <strong>avviso critico</strong> con uno di questi messaggi: spazio di riserva basso, affidabilità ridotta, oppure disco impostato in sola lettura. Microsoft raccomanda esplicitamente di non ignorare questi avvisi e di fare subito una copia dei dati.</p>
+
+<h3>Perché a volte i dati non compaiono</h3>
+<p>Questo controllo funziona solo con gli <strong>SSD NVMe</strong>, quelli più recenti a forma di piccola scheda. Microsoft precisa che Windows non monitora gli SSD SATA (quelli a forma di disco da 2,5 pollici) né i dischi meccanici tradizionali. Se nelle proprietà non vedi la sezione sullo stato del disco, quasi sempre è per questo.</p>
+
+<h3>Il controllo rapido da PowerShell</h3>
+<p>Per un giudizio veloce su tutti i dischi, anche SATA, puoi aprire il Terminale come amministratore e scrivere:</p>
+<p><code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus</code></p>
+<p>Accanto a ogni disco deve comparire <strong>Healthy</strong>. Un valore diverso, come Warning o Unhealthy, è un segnale da prendere sul serio. Con il comando <code>Get-PhysicalDisk | Get-StorageReliabilityCounter</code> puoi vedere anche contatori più dettagliati, come errori e usura, ma non tutti i dischi li forniscono.</p>
+
+<h2>Gli strumenti dei produttori e le alternative gratuite</h2>
+<p>Per i dischi SATA, e per avere più dettagli anche sugli NVMe, conviene usare il programma del produttore del disco: Samsung Magician, Crucial Storage Executive, WD Dashboard, Kingston SSD Manager e simili. Oltre allo stato di salute mostrano i TBW già scritti e permettono di aggiornare il firmware del disco, cioè il software interno che lo controlla.</p>
+<p>Se non sai che disco monta il PC, un programma gratuito e molto diffuso come <strong>CrystalDiskInfo</strong> legge lo SMART di quasi tutti i dischi e riassume lo stato con un giudizio a colori: "Buono", "Attenzione" o "Critico". Scaricalo solo dal sito ufficiale del progetto: i programmi gratuiti presi da siti di download qualsiasi sono un canale classico per il malware, come ho raccontato parlando di <a href="https://www.roccoandrealigorio.it/?p=459">programmi gratuiti infetti</a>.</p>
+
+<h2>I segnali che un disco sta per cedere</h2>
+<p>Oltre ai numeri, ci sono sintomi che vedo spesso nei PC poco prima di un guasto:</p>
+<ul>
+<li>il PC diventa <strong>molto lento</strong> all'avvio o nell'apertura dei file, senza un motivo apparente;</li>
+<li>compaiono <strong>file danneggiati</strong> che non si aprono più o cartelle che spariscono;</li>
+<li>il computer si <strong>blocca</strong> o si riavvia da solo con schermate blu;</li>
+<li>Windows segnala errori del disco o propone di controllarlo a ogni avvio;</li>
+<li>nei dischi meccanici, <strong>rumori</strong> nuovi: ticchettii, ronzii, clic ripetuti.</li>
+</ul>
+<p>Nessuno di questi sintomi è una diagnosi certa, ma se ne noti uno conviene controllare subito lo stato del disco con i metodi visti sopra.</p>
+
+<h2>Cosa fare se il disco mostra problemi</h2>
+<p>La regola è una sola: <strong>prima i dati, poi il disco</strong>. Un disco che inizia a cedere può peggiorare in fretta, e ogni giorno di attesa aumenta il rischio.</p>
+<ol>
+<li><strong>Copia subito i dati importanti</strong> su un altro supporto o sul cloud dello studio, partendo da quelli che non esistono altrove.</li>
+<li><strong>Verifica che il backup sia recente</strong> e che funzioni davvero: ti spiego come nella guida al <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>.</li>
+<li><strong>Recupera la chiave di ripristino di BitLocker</strong> se il disco è cifrato: senza quella chiave, i dati di un disco cifrato non si recuperano. Ne parlo nell'articolo sulla <a href="https://www.roccoandrealigorio.it/?p=284">cifratura del disco</a>.</li>
+<li><strong>Sostituisci il disco</strong> e reinstalla o clona il sistema. Su un PC in garanzia, apri subito la richiesta di assistenza.</li>
+<li><strong>Cancella in modo sicuro il disco vecchio</strong> prima di smaltirlo: contiene i dati dei clienti. Trovi le istruzioni nella guida su <a href="https://www.roccoandrealigorio.it/?p=300">come cancellare i dati dal PC</a>.</li>
+</ol>
+
+<h3>Il controllo da mettere in calendario</h3>
+<p>In uno studio con pochi PC basta un controllo ogni sei mesi: dieci minuti per computer, annotando nell'inventario la vita residua di ogni disco. Con più postazioni, un software di monitoraggio può raccogliere questi dati da solo e avvisarti quando un disco scende sotto una soglia. In ogni caso, il controllo della salute dei dischi non sostituisce il backup: lo affianca. Un disco può morire anche senza preavviso, e a quel punto ti salva solo una buona strategia di <a href="https://www.roccoandrealigorio.it/?p=211">backup 3-2-1</a>. Se vuoi impostare monitoraggio e backup in modo che funzionino da soli, trovi i dettagli nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Ogni quanto devo controllare la salute del disco SSD?</h3>
+<p>Per un piccolo studio basta un controllo ogni sei mesi, più uno immediato se il PC diventa lento o mostra errori. Con molti computer conviene un monitoraggio automatico.</p>
+
+<h3>Con quale percentuale di vita residua devo cambiare il disco?</h3>
+<p>Non c'è una soglia unica, ma quando la vita residua scende molto o Windows mostra un avviso critico conviene programmare la sostituzione, senza aspettare il guasto.</p>
+
+<h3>Perché Windows non mi mostra la salute del disco?</h3>
+<p>Probabilmente il disco è un SSD SATA o un disco meccanico: Windows controlla solo gli SSD NVMe. Usa il programma del produttore o CrystalDiskInfo.</p>
+
+<h3>Se il disco è in salute posso fare a meno del backup?</h3>
+<p>No. I dati di salute riducono le sorprese, ma un disco può guastarsi all'improvviso, e restano furti, ransomware ed errori umani: il backup serve sempre.</p>
