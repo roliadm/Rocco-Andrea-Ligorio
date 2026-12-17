@@ -2,12 +2,22 @@
   "titolo": "Falla in FileMaker Server già sfruttata: come proteggere il gestionale",
   "slug": "falla-filemaker-server-aggiornare",
   "estratto": "Falla in FileMaker Server sfruttata dagli attaccanti: dati del gestionale leggibili senza password. Come capire se sei esposto e come aggiornare.",
-  "categorie": ["Informatica"],
-  "tag": ["Aggiornamenti di sicurezza", "Sicurezza informatica", "Gestionale", "Software su misura"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Aggiornamenti di sicurezza",
+    "Sicurezza informatica",
+    "Gestionale",
+    "Software su misura"
+  ],
   "seo": {
     "titolo": "Falla in FileMaker Server: aggiorna subito alla 26.0.3",
     "descrizione": "Falla in FileMaker Server già sfruttata: chi ha un gestionale FileMaker online rischia i dati. Ecco come verificare la versione e mettersi al sicuro.",
     "keyword": "falla in FileMaker Server"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falla in FileMaker Server già sfruttata: come proteggere il gestionale",
+  "id": 507
 }
