@@ -1,0 +1,62 @@
+<p>Molti studi professionali e piccole aziende lavorano ogni giorno con un gestionale costruito su FileMaker: anagrafiche clienti, pratiche, ordini, magazzino. Spesso è stato realizzato anni fa da un consulente, gira su un server in ufficio o in cloud e "funziona da solo", per cui nessuno lo aggiorna più. Il 16 dicembre l'agenzia americana per la cybersicurezza CISA ha confermato che una <strong>falla in FileMaker Server</strong> viene già sfruttata dagli attaccanti: permette di leggere e modificare i dati del gestionale senza conoscere alcuna password. In questo articolo ti spiego cosa succede, come capire in cinque minuti se sei esposto e cosa fare subito.</p>
+
+<h2>Cosa sappiamo della falla in FileMaker Server</h2>
+<p>La vulnerabilità è catalogata come <strong>CVE-2026-86934</strong> (CVE è il codice univoco con cui si identificano le falle di sicurezza). Secondo la <a href="https://app.opencve.io/cve/CVE-2026-86934" target="_blank" rel="noopener">scheda ufficiale della vulnerabilità</a>, riguarda il <strong>Web Publishing Engine</strong>, il componente di FileMaker Server che rende i database raggiungibili via web: serve per FileMaker WebDirect, per le pubblicazioni web personalizzate e per collegare il gestionale ad altri programmi.</p>
+<p>Tra le opzioni di pubblicazione c'è quella "XML", che molti amministratori lasciano spenta perché non la usano. Il problema è proprio questo: una richiesta costruita con una particolare intestazione riesce a <strong>scavalcare l'impostazione disattivata</strong> e a raggiungere comunque l'interfaccia XML. Da lì chi attacca può leggere e modificare i dati ospitati sul server.</p>
+<p>I numeri che contano:</p>
+<ul>
+<li><strong>Gravità 9,1 su 10</strong> (critica), secondo la valutazione CVSS, la scala standard con cui si misura la pericolosità delle falle.</li>
+<li><strong>Nessuna autenticazione</strong> richiesta: non servono nome utente, password o un clic di qualcuno in ufficio. Basta che il server sia raggiungibile dalla rete.</li>
+<li><strong>Versioni colpite</strong>: tutte quelle di FileMaker Server precedenti alla <strong>26.0.3</strong>, che contiene la correzione.</li>
+</ul>
+
+<h3>Perché se ne parla adesso</h3>
+<p>Claris, l'azienda di Apple che sviluppa FileMaker, aveva già pubblicato la correzione nella versione 26.0.3: la falla è stata resa pubblica il 23 settembre. La novità è che il 16 dicembre la CISA l'ha inserita nel suo <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">catalogo delle vulnerabilità sfruttate</a>, insieme ad altre 21 falle in un colpo solo, come riportato da <a href="https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws" target="_blank" rel="noopener">Cyber Security News</a>. Quando una falla entra in quell'elenco significa che esistono <strong>prove di attacchi reali</strong>, non solo un rischio teorico. Agli enti federali americani è stato chiesto di correggerla entro il 19 dicembre: tre giorni. È un buon metro anche per noi.</p>
+<p>Vedo spesso server FileMaker fermi a versioni di anni fa, proprio perché "se tocco qualcosa poi il gestionale non parte". Sono esattamente i server che oggi corrono il rischio maggiore.</p>
+
+<h2>Come capire se il tuo gestionale è esposto</h2>
+<p>Non tutti i gestionali FileMaker sono in pericolo allo stesso modo. Fatti queste tre domande, o falle a chi ti segue il gestionale.</p>
+
+<h3>1. Usi FileMaker Server o solo FileMaker Pro?</h3>
+<p>Se il database è un file aperto direttamente da FileMaker Pro su un singolo computer, senza un server che lo condivide, questa falla non ti riguarda. Il rischio c'è quando più persone accedono allo stesso database tramite <strong>FileMaker Server</strong>, installato su un computer dell'ufficio, su un server dedicato o presso un fornitore cloud (compreso FileMaker Cloud gestito da terzi).</p>
+
+<h3>2. Che versione è installata?</h3>
+<p>Nella <strong>Admin Console</strong> di FileMaker Server, la pagina di amministrazione che si apre dal browser, la versione è indicata nella schermata principale. Se il numero è inferiore a 26.0.3, il server va aggiornato. Se è una versione di diversi anni fa, il discorso è più ampio: verifica con Claris o con il tuo fornitore che riceva ancora correzioni, altrimenti va pianificato il passaggio a una versione supportata.</p>
+
+<h3>3. Il server è raggiungibile da internet?</h3>
+<p>Se tu o i tuoi collaboratori accedete al gestionale da casa, da un'app sul telefono o tramite WebDirect senza passare da una VPN (la connessione cifrata che "porta" il tuo dispositivo dentro la rete dell'ufficio), il server è quasi certamente esposto su internet. È lo scenario più pericoloso, perché chiunque nel mondo può provare ad attaccarlo.</p>
+
+<h2>Cosa fare subito</h2>
+<ol>
+<li><strong>Aggiorna FileMaker Server alla versione 26.0.3 o successiva.</strong> È l'unica soluzione definitiva. Prima dell'aggiornamento fai un backup completo dei database e verifica che si apra correttamente.</li>
+<li><strong>Non fidarti dell'opzione XML disattivata.</strong> La falla consiste proprio nello scavalcarla: tenerla spenta non protegge un server non aggiornato.</li>
+<li><strong>Se non puoi aggiornare oggi, chiudi l'accesso da internet.</strong> Chiedi a chi gestisce il firewall (il dispositivo che filtra il traffico tra la rete dell'ufficio e internet) di bloccare l'accesso esterno al server, oppure di consentirlo solo tramite VPN, finché l'aggiornamento non è fatto.</li>
+<li><strong>Spegni ciò che non usi.</strong> Se nessuno usa WebDirect o le pubblicazioni web, il Web Publishing Engine si può disattivare del tutto dall'Admin Console.</li>
+<li><strong>Controlla i dati e gli accessi.</strong> Dopo l'aggiornamento fai verificare i registri del server alla ricerca di richieste anomale e controlla che nei dati non ci siano modifiche inspiegabili, come record cancellati o importi cambiati.</li>
+</ol>
+
+<h3>E se il gestionale l'ha fatto un consulente che non c'è più?</h3>
+<p>Succede più spesso di quanto si pensi. In questo caso aggiornare FileMaker Server di solito non richiede di modificare il gestionale: il file del database resta lo stesso, cambia il software che lo ospita. Conviene comunque fare una prova su una copia, perché alcune funzioni datate (plug-in, script particolari) potrebbero comportarsi in modo diverso. Se ti serve una mano a valutare lo stato del tuo gestionale o a decidere se rifarlo, trovi i miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi di assistenza e sviluppo software</a>.</p>
+
+<h2>La lezione per chi ha un gestionale su misura</h2>
+<p>Questa vicenda non riguarda solo FileMaker. Ogni gestionale, che sia su misura o acquistato, poggia su componenti che vanno aggiornati: il database, il server web, il sistema operativo. Tre abitudini che consiglio sempre:</p>
+<ul>
+<li><strong>Un responsabile chiaro</strong>: deve essere scritto chi aggiorna il server e ogni quanto, anche se è un fornitore esterno.</li>
+<li><strong>Niente esposizione diretta su internet</strong>: l'accesso da fuori ufficio passa da una VPN o da un servizio cloud gestito e aggiornato.</li>
+<li><strong>Backup verificati</strong>: prima di ogni aggiornamento, e comunque con regolarità, come spiego nella guida al <a href="https://www.roccoandrealigorio.it/?p=211">backup 3-2-1 per studi e PMI</a>.</li>
+</ul>
+<p>Se stai pensando di rifare un gestionale datato, nell'articolo su <a href="https://www.roccoandrealigorio.it/?p=264">quando passare a un software su misura</a> trovi i segnali da valutare.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Ho FileMaker Pro sul mio computer: devo preoccuparmi?</h3>
+<p>Questa specifica falla riguarda FileMaker Server. Conviene comunque tenere aggiornato anche FileMaker Pro: la versione 26.0.3 corregge un altro problema di sicurezza nell'installazione per Windows.</p>
+
+<h3>Uso FileMaker Cloud o un hosting esterno: chi aggiorna?</h3>
+<p>Dipende dal contratto. Chiedi per iscritto al fornitore quale versione di FileMaker Server è in uso e se la correzione è già stata installata. Se la risposta è vaga, è un segnale da non ignorare.</p>
+
+<h3>L'aggiornamento può bloccare il gestionale?</h3>
+<p>Di solito no, perché il file del database non cambia. Per sicurezza fai un backup completo, aggiorna in un momento di fermo (sera o fine settimana) e prova le funzioni principali prima che riprenda il lavoro.</p>
+
+<h3>Se il server non è su internet sono al sicuro?</h3>
+<p>Il rischio è molto più basso, ma non nullo: un PC dell'ufficio infettato potrebbe attaccare il server dall'interno. Aggiornare resta la scelta giusta.</p>
