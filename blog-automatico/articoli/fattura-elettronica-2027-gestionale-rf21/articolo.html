@@ -1,0 +1,64 @@
+<p>A gennaio si riapre l'ufficio, si prepara la prima fattura dell'anno e ci si accorge che il gestionale riporta ancora le diciture vecchie. Con la <strong>fattura elettronica 2027</strong> è un rischio concreto: dal 1° gennaio si applica il nuovo Testo Unico IVA e dall'11 gennaio si usano le nuove specifiche tecniche dell'Agenzia delle Entrate. La buona notizia è che, secondo le analisi pubblicate finora, le fatture nel vecchio formato non verranno scartate solo per questo. In questo articolo ti spiego cosa cambia dal punto di vista del software e quali controlli fare prima delle feste.</p>
+
+<h2>Fattura elettronica 2027: le due date da segnare</h2>
+<ul>
+<li><strong>1° gennaio 2027</strong>: si applica il Testo Unico IVA (decreto legislativo 19 gennaio 2026, n. 10), che riunisce in un solo testo norme finora sparse, a partire dal DPR 633 del 1972. Cambiano quindi i numeri degli articoli di legge da citare.</li>
+<li><strong>11 gennaio 2027</strong>: diventano utilizzabili le <a href="https://www.agenziaentrate.gov.it/portale/specifiche-tecniche-versione-1.10-utilizzabili-dall-11-gennaio-2027" target="_blank" rel="noopener">specifiche tecniche versione 1.10</a>, pubblicate dall'Agenzia delle Entrate il 20 novembre 2026.</li>
+</ul>
+<p>Le <strong>specifiche tecniche</strong> sono il manuale che i produttori di software seguono per costruire il file XML, cioè il formato in cui la fattura viaggia verso il Sistema di Interscambio (SdI), il "postino" dell'Agenzia. Tu il file XML non lo vedi quasi mai, ma è quello che conta.</p>
+<p>Tra le due date ci sono dieci giorni in cui la legge nuova è già in vigore e il formato nuovo non ancora. È il periodo su cui vale la pena chiedere chiarimenti al fornitore del gestionale.</p>
+
+<h2>Cosa cambia davvero nel file della fattura</h2>
+
+<h3>I codici restano, cambiano i riferimenti di legge</h3>
+<p>Le sigle che usi ogni giorno, come TD24 per la fattura differita o N2.1 per le operazioni non soggette per mancanza di territorialità, restano le stesse. Cambia la norma a cui rimandano. Qualche esempio, ricavato dalle sintesi di <a href="https://tg24.sky.it/economia/2026/11/24/fattura-elettronica-specifiche-tecniche-codici-novita-2027" target="_blank" rel="noopener">Sky TG24</a> e <a href="https://www.edotto.com/articolo/fattura-elettronica-2027-nuovi-codici-e-specifiche-tecniche-aggiornate" target="_blank" rel="noopener">Edotto</a>:</p>
+<ul>
+<li><strong>N1</strong> (operazioni escluse): dall'articolo 15 del DPR 633/1972 all'articolo 29 del nuovo Testo Unico;</li>
+<li><strong>TD24</strong> (fattura differita): dall'articolo 21 del DPR 633/1972 all'articolo 72 del Testo Unico;</li>
+<li><strong>N2.1</strong>: dagli articoli 7 e seguenti del DPR 633/1972 a un nuovo gruppo di articoli del Testo Unico.</li>
+</ul>
+
+<h3>Arriva il codice RF21</h3>
+<p>L'unica vera aggiunta di rilievo è <strong>RF21</strong>, un nuovo valore del campo "regime fiscale". Riguarda le organizzazioni di volontariato e le associazioni di promozione sociale che applicano il regime forfetario dell'articolo 86 del Codice del Terzo settore, come spiega <a href="https://www.ateneoweb.com/approfondimenti/fatturazione-elettronica-2027-pubblicate-le-specifiche-tecniche-1-10-con-il-nuovo-codice-rf21/" target="_blank" rel="noopener">AteneoWeb</a>. Se sei un professionista o una PMI non ti tocca direttamente. Se invece segui associazioni come clienti, il gestionale dovrà permetterti di selezionarlo.</p>
+
+<h3>Le vecchie fatture verranno scartate?</h3>
+<p>No, non per questo motivo. Secondo <a href="https://www.pmi.it/impresa/contabilita-e-fisco/505101/fattura-elettronica-nuovo-tracciato-specifiche-tecniche-1-10.html" target="_blank" rel="noopener">PMI.it</a>, il mancato aggiornamento del formato, di per sé, non determina lo scarto da parte dello SdI. Attenzione però a non leggerlo come "allora non faccio nulla": il sistema controlla il file, non se la norma che hai citato è quella giusta. Una fattura può quindi passare e riportare comunque un <strong>riferimento superato</strong>.</p>
+
+<h2>Dove si nascondono le diciture vecchie</h2>
+<p>L'aggiornamento del produttore sistema le tabelle standard. Non sempre tocca quello che è stato scritto a mano negli anni, ed è lì che vedo spesso i problemi:</p>
+<ul>
+<li><strong>Causali e note predefinite</strong>: frasi come "operazione esclusa ex art. 15 DPR 633/72" salvate nei modelli.</li>
+<li><strong>Anagrafiche dei clienti</strong>: annotazioni personalizzate che finiscono in automatico in ogni documento.</li>
+<li><strong>Codici IVA creati dall'utente</strong>, con una descrizione propria accanto al codice Natura.</li>
+<li><strong>Modelli di stampa</strong>: la copia in PDF che mandi al cliente può avere testi fissi diversi da quelli del file XML.</li>
+<li><strong>Programmi collegati</strong>: e-commerce, fogli Excel, procedure che generano fatture o righe di fattura e le passano al gestionale.</li>
+</ul>
+
+<h2>La checklist per arrivare pronti</h2>
+<ol>
+<li><strong>Scrivi al fornitore del gestionale</strong> e fatti rispondere per iscritto a tre domande: quando esce l'aggiornamento per la versione 1.10, se si installa da solo, come si comporta il programma tra il 1° e il 10 gennaio.</li>
+<li><strong>Controlla se il gestionale è in cloud o installato in ufficio.</strong> Nel primo caso di solito pensa a tutto il fornitore; nel secondo qualcuno deve installare l'aggiornamento, su ogni postazione se serve.</li>
+<li><strong>Fai un backup prima di aggiornare</strong> e verifica che sia leggibile. Ne parlo nella guida al <a href="https://www.roccoandrealigorio.it/?p=364">test di ripristino del backup</a>.</li>
+<li><strong>Cerca "633" nelle tue tabelle</strong>: causali, note, codici IVA, modelli. È il modo più veloce per trovare i riferimenti da rivedere.</li>
+<li><strong>Passa l'elenco al commercialista.</strong> La scelta del riferimento corretto è sua: io ti aiuto a trovare dove sta scritto, non a decidere quale norma si applica.</li>
+<li><strong>Prova i casi tipici</strong>: una vendita normale, una nota di credito, una fattura differita, un'operazione in reverse charge. Controlla sia il file XML sia la copia in PDF.</li>
+<li><strong>Nomina una persona che guardi gli esiti dello SdI</strong> ogni giorno nelle prime due settimane di gennaio. Uno scarto visto subito si corregge con calma.</li>
+</ol>
+<p>Se hai già in programma i controlli di dicembre, puoi unirli alla <a href="https://www.roccoandrealigorio.it/?p=441">checklist IT di fine anno</a>.</p>
+
+<h3>E se il programma è su misura?</h3>
+<p>Qui non c'è un produttore che pubblica l'aggiornamento per tutti: va pianificato con chi ha sviluppato il software. Chiedi che vengano aggiornate le tabelle dei codici, gli schemi di controllo del file XML e i testi dei modelli. È anche l'occasione giusta per spostare le diciture di legge in una <strong>tabella modificabile</strong>, così la prossima volta basterà cambiare una riga. Se ti serve una mano, trovi come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Devo rifare le fatture emesse nel 2026?</h3>
+<p>No. Le novità riguardano i documenti emessi dal 2027. Per i casi a cavallo d'anno, come una nota di credito di gennaio su una fattura di dicembre, chiedi conferma al commercialista.</p>
+
+<h3>Posso già usare il codice RF21?</h3>
+<p>Le specifiche che lo contengono sono utilizzabili dall'11 gennaio 2027. Prima di quella data evita di inserirlo, salvo indicazioni diverse del fornitore del gestionale o del commercialista.</p>
+
+<h3>Cosa succede se il gestionale si aggiorna in ritardo?</h3>
+<p>Secondo le fonti disponibili il formato precedente continua a essere accettato, quindi puoi continuare a fatturare. Resta da correggere il riferimento normativo: sollecita il fornitore e concorda con il commercialista cosa indicare nel frattempo.</p>
+
+<h3>Uso il servizio gratuito dell'Agenzia delle Entrate: devo fare qualcosa?</h3>
+<p>Non c'è nulla da installare, perché il servizio è online. Rileggi però le descrizioni e le note che inserisci a mano, perché quelle restano sotto la tua responsabilità.</p>
