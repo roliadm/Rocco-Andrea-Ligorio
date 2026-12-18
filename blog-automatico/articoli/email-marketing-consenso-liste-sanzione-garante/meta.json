@@ -2,12 +2,22 @@
   "titolo": "Email marketing senza consenso: la multa del Garante colpisce anche chi commissiona",
   "slug": "email-marketing-consenso-liste-sanzione-garante",
   "estratto": "Email marketing senza consenso: il Garante multa anche l'azienda che commissiona la campagna. Le regole per scrivere ai clienti senza rischi.",
-  "categorie": ["Informatica"],
-  "tag": ["Email", "Privacy", "GDPR", "Normative digitali"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Email",
+    "Privacy",
+    "GDPR",
+    "Normative digitali"
+  ],
   "seo": {
     "titolo": "Email marketing: consenso, liste e regole del Garante",
     "descrizione": "Email marketing: quando serve il consenso, quando puoi scrivere ai tuoi clienti e perché le liste comprate sono un rischio. Guida per studi e PMI.",
     "keyword": "email marketing"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Email marketing senza consenso: la multa del Garante colpisce anche chi commissiona",
+  "id": 511
 }
