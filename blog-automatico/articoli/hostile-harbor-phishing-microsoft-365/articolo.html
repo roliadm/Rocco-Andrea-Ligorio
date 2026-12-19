@@ -1,0 +1,77 @@
+<p>Un collaboratore clicca sul link sbagliato, inserisce la password e approva la notifica sul telefono. Se ne accorge dopo dieci minuti, cambia subito la password e tira un sospiro di sollievo. Con <strong>Hostile Harbor</strong>, un kit di phishing contro Microsoft 365 descritto a metà dicembre, quel cambio di password può non bastare: nel frattempo il criminale ha aggiunto all'account un <strong>proprio autenticatore</strong>, cioè una chiave di riserva che resta valida. In questo articolo ti spiego come funziona l'attacco, dove controllare se c'è una chiave che non è tua e in che ordine intervenire.</p>
+
+<h2>Cos'è Hostile Harbor e cosa è successo</h2>
+<p>Un kit di phishing è un pacchetto pronto all'uso che permette ai criminali di creare finte pagine di accesso. Hostile Harbor è il nome dato dalla società di sicurezza Huntress a uno di questi strumenti. Secondo quanto riportato il 15 dicembre 2026 da <a href="https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/" target="_blank" rel="noopener">BleepingComputer</a>, il kit ha automatizzato più di 2.800 accessi abusivi a Microsoft 365 in <strong>265 organizzazioni</strong>.</p>
+<p>Una precisazione sui numeri: altre testate, come <a href="https://shiftdelete.net/en/hostile-harbor-phishing-kit-microsoft-365-huntress" target="_blank" rel="noopener">ShiftDelete</a>, spiegano che si tratta di accessi riusciti e non di altrettante persone: le identità colpite sarebbero 286. Sono comunque soltanto i casi visti tra i clienti di Huntress, quindi non una stima mondiale. Negli articoli che ho letto non ci sono dati sull'Italia.</p>
+<p>Ciò che mi interessa di più è la velocità: nel caso più rapido il criminale era già al lavoro nell'account <strong>18 secondi</strong> dopo il primo accesso.</p>
+
+<h2>Come funziona l'attacco, passo per passo</h2>
+<ol>
+<li><strong>L'email arriva da un contatto vero.</strong> La casella di un fornitore o di un collega di un'altra azienda è già stata violata e viene usata per scrivere a te. I pretesti sono fatture, documenti condivisi, richieste di firma elettronica o aggiornamenti del regolamento del personale.</li>
+<li><strong>Il primo link sembra affidabile.</strong> Spesso passa da servizi legittimi, come OneDrive o Smartsheet, prima di portare alla pagina falsa.</li>
+<li><strong>La pagina falsa fa da intermediario.</strong> Quello che scrivi viene passato in tempo reale al vero Microsoft 365, che ti manda la vera richiesta di conferma. Tu approvi, ma ad entrare è il criminale.</li>
+<li><strong>Il kit aggiunge la chiave di riserva.</strong> Apre la pagina delle informazioni di sicurezza del tuo account e registra un nuovo autenticatore, di solito chiamato <strong>NO_DEVICE</strong>.</li>
+<li><strong>Inizia il lavoro vero.</strong> Lettura della posta, accesso ai file e creazione di regole che nascondono i messaggi, così non ti accorgi delle risposte.</li>
+</ol>
+<p>È una tecnica diversa dal <a href="https://www.roccoandrealigorio.it/?p=239">device code phishing</a>, di cui ho già parlato: là inserisci un codice sulla pagina autentica di Microsoft, qui scrivi le credenziali su una pagina falsa che le inoltra a quella vera.</p>
+
+<h2>Perché cambiare la password non basta</h2>
+<p>L'autenticazione a due fattori chiede una seconda prova oltre alla password, per esempio il codice di un'app. Ma ogni account può avere più metodi registrati. Se il criminale ne ha aggiunto uno suo, possiede un generatore di codici <strong>valido a tutti gli effetti</strong>. Secondo la ricostruzione di Huntress, questo gli permette di conservare l'accesso anche dopo il cambio della password o la chiusura delle sessioni.</p>
+<p>È come cambiare la serratura e lasciare al ladro la copia della chiave nuova. Per questo, dopo un phishing, l'elenco dei metodi di accesso va <strong>sempre</strong> controllato.</p>
+
+<h2>Come controllare se Hostile Harbor ha lasciato una chiave nel tuo account</h2>
+
+<h3>Il controllo che può fare ognuno</h3>
+<p>Bastano due minuti per persona, e non servono competenze tecniche:</p>
+<ol>
+<li>scrivi a mano nel browser <strong>mysignins.microsoft.com</strong> e accedi con l'account dello studio;</li>
+<li>apri la sezione <strong>Informazioni di sicurezza</strong>;</li>
+<li>leggi l'elenco: ogni telefono, app o chiave deve essere tuo e riconoscibile;</li>
+<li>se trovi una voce NO_DEVICE, oppure un iPhone o un iPad che non possiedi, non limitarti a cancellarla: <strong>avvisa subito</strong> chi gestisce l'informatica, perché l'account va trattato come violato.</li>
+</ol>
+
+<h3>Il controllo che deve fare l'amministratore</h3>
+<ul>
+<li>rivedere i metodi di autenticazione di tutti gli utenti, partendo da titolari e amministrazione;</li>
+<li>cercare nella posta regole dai nomi strani: in questi attacchi si chiamano spesso <strong>"."</strong>, <strong>".."</strong> o <strong>"..."</strong>. Ho spiegato come trovarle nella guida alle <a href="https://www.roccoandrealigorio.it/?p=381">regole di inoltro email</a>;</li>
+<li>guardare il registro degli accessi, cercando nuovi autenticatori registrati subito dopo un accesso insolito.</li>
+</ul>
+
+<h2>Cosa fare se un account è stato violato</h2>
+<p>L'ordine conta. La <a href="https://learn.microsoft.com/en-US/defender-office-365/responding-to-a-compromised-email-account" target="_blank" rel="noopener">guida ufficiale di Microsoft</a> indica questa sequenza, che riassumo:</p>
+<ol>
+<li><strong>disattivare l'account</strong> fino alla fine delle verifiche; se non è possibile, reimpostare subito la password;</li>
+<li><strong>revocare le sessioni attive</strong>, cioè scollegare tutti i dispositivi;</li>
+<li><strong>controllare i metodi di autenticazione</strong> ed eliminare quelli sconosciuti;</li>
+<li>controllare le <strong>applicazioni autorizzate</strong> dall'utente e i ruoli di amministratore assegnati;</li>
+<li>controllare <strong>inoltri e regole</strong> della posta, comprese quelle nascoste;</li>
+<li>reimpostare la password e solo allora riattivare l'account.</li>
+</ol>
+<p>Un dettaglio che sfugge spesso: Microsoft ricorda che le <strong>password per le app</strong>, usate da qualche vecchio programma o scanner, non vengono annullate con il cambio della password. Vanno cancellate a parte.</p>
+<p>Poi ci sono le persone. Avvisa per telefono i contatti che potrebbero aver ricevuto email dalla casella violata, e valuta se c'è stato un accesso a dati personali: in quel caso valgono i tempi e i passaggi che ho descritto nella guida al <a href="https://www.roccoandrealigorio.it/?p=276">data breach nelle prime 72 ore</a>.</p>
+
+<h2>Come prevenire questo tipo di phishing</h2>
+
+<h3>Passa a metodi di accesso resistenti al phishing</h3>
+<p>Codici SMS, codici dell'app e notifiche possono essere inoltrati da una pagina falsa. Le <strong>chiavi di sicurezza FIDO2</strong> e le <strong>passkey</strong> invece funzionano solo sul sito autentico. Sono la prima difesa consigliata da Huntress e trovi come attivarle nella mia <a href="https://www.roccoandrealigorio.it/?p=253">guida alle passkey</a>. Comincia dagli amministratori e da chi gestisce i pagamenti.</p>
+
+<h3>Rendi obbligatorio il metodo sicuro</h3>
+<p>Avere una passkey serve a poco se l'account accetta ancora anche il codice. Con l'<strong>Accesso condizionale</strong>, la funzione che stabilisce chi può entrare e come, si può pretendere un metodo resistente al phishing. La <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths" target="_blank" rel="noopener">documentazione Microsoft</a> richiede una licenza Entra ID P1, compresa in Microsoft 365 Business Premium. Prima di attivare la regola, fai registrare a tutti il nuovo metodo: altrimenti rischi di chiudere fuori te stesso.</p>
+
+<h3>Proteggi la registrazione di nuovi autenticatori</h3>
+<p>Sempre con l'Accesso condizionale si può stabilire che un nuovo metodo si aggiunga solo da un dispositivo gestito o da un luogo affidabile. È la contromisura più mirata, perché colpisce proprio il passaggio su cui si regge questo attacco.</p>
+
+<h3>Dai una regola semplice a tutti</h3>
+<p>Se un link ricevuto via email ti porta a una pagina che chiede la password di Microsoft, <strong>chiudila</strong> e apri il servizio scrivendo tu l'indirizzo. Vale anche se il mittente è un cliente che conosci: in questo caso è proprio la sua casella a essere stata violata.</p>
+<p>Se vuoi una verifica degli account del tuo studio, nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a> trovi come posso aiutarti.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Ho l'autenticazione a due fattori: sono al sicuro da Hostile Harbor?</h3>
+<p>Non del tutto. Codici e notifiche vengono inoltrati in tempo reale dalla pagina falsa. Restano molto meglio della sola password, ma contro questo attacco servono passkey o chiavi FIDO2.</p>
+
+<h3>Ho trovato NO_DEVICE tra i miei metodi di accesso: basta eliminarlo?</h3>
+<p>No. È il segnale che qualcuno è entrato. Vanno chiuse le sessioni, cambiata la password e controllate regole di posta, applicazioni e file.</p>
+
+<h3>Se non trovo NO_DEVICE posso stare tranquillo?</h3>
+<p>È un buon segno, non una garanzia. In alcuni casi l'autenticatore aveva il nome di un iPhone o di un iPad, e un criminale può sceglierne un altro. Conta riconoscere ogni voce dell'elenco.</p>

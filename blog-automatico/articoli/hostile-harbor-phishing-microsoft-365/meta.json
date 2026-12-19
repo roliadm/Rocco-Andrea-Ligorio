@@ -1,0 +1,13 @@
+{
+  "titolo": "Hostile Harbor: il phishing su Microsoft 365 che resiste al cambio password",
+  "slug": "hostile-harbor-phishing-microsoft-365",
+  "estratto": "Hostile Harbor ruba gli account Microsoft 365 e aggiunge un autenticatore nascosto: come scoprirlo, cosa fare subito e come proteggere lo studio.",
+  "categorie": ["Informatica"],
+  "tag": ["Sicurezza informatica", "Phishing", "Microsoft 365", "Autenticazione a due fattori", "Email"],
+  "seo": {
+    "titolo": "Hostile Harbor: phishing Microsoft 365, come difendersi",
+    "descrizione": "Hostile Harbor, il phishing che entra in Microsoft 365 e resta anche dopo il cambio password: i controlli e i passi per mettere al sicuro lo studio.",
+    "keyword": "Hostile Harbor"
+  },
+  "stato": "draft"
+}
