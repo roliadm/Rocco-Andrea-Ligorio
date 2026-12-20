@@ -2,12 +2,22 @@
   "titolo": "Falsa email della Polizia Postale e di Europol: cosa fare se arriva in ufficio",
   "slug": "falsa-email-polizia-postale-europol",
   "estratto": "Falsa email della Polizia Postale con accuse gravissime e 72 ore per rispondere: come riconoscerla, cosa fare e come preparare chi lavora in studio.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Truffe online", "Phishing", "Email"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Truffe online",
+    "Phishing",
+    "Email"
+  ],
   "seo": {
     "titolo": "Falsa email della Polizia Postale: cosa fare in ufficio",
     "descrizione": "Falsa email della Polizia Postale e di Europol con PDF e 72 ore per rispondere: i segnali per riconoscerla e i passi da seguire in studio e in azienda.",
     "keyword": "falsa email della Polizia Postale"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falsa email della Polizia Postale e di Europol: cosa fare se arriva in ufficio",
+  "id": 515
 }
