@@ -1,0 +1,60 @@
+<p>Se il centralino dello studio o dell'azienda è un sistema Mitel, questa settimana c'è un controllo da fare prima di chiudere per le feste. Mitel ha confermato che <strong>8 vulnerabilità di Mitel MiCollab</strong>, la sua piattaforma di comunicazione unificata, sono già sfruttate dagli attaccanti, e il 18 dicembre 2026 l'agenzia americana per la sicurezza informatica CISA le ha inserite nel suo elenco delle falle sotto attacco. In questo articolo ti spiego cosa è successo, chi deve preoccuparsi, quali versioni installare e cosa chiedere a chi ti gestisce il centralino.</p>
+
+<h2>Cosa è successo alle falle di Mitel MiCollab</h2>
+<p>MiCollab è il software che affianca il centralino Mitel e aggiunge servizi come le audio e videoconferenze via web, la segreteria telefonica unificata e il collegamento delle app dei dipendenti. Spesso è installato su un server dell'ufficio o in una macchina virtuale e, per far funzionare conferenze e lavoro da fuori, è <strong>raggiungibile da internet</strong>. È proprio questo che lo rende un bersaglio interessante.</p>
+<p>La cronologia, ricostruita dal <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015" target="_blank" rel="noopener">bollettino ufficiale Mitel MISA-2026-0015</a>, è questa:</p>
+<ul>
+<li><strong>2 dicembre 2026</strong>: Mitel pubblica un primo avviso su attacchi in corso contro MiCollab e MiVoice Business Solution Virtual Instance (MiVB SVI), senza ancora indicare le singole falle;</li>
+<li><strong>10 dicembre</strong>: aggiornamento dedicato agli script di protezione;</li>
+<li><strong>17 dicembre</strong>: il bollettino elenca <strong>15 vulnerabilità</strong>, con gravità, punteggi e versioni corrette; 8 di queste sono confermate come già sfruttate;</li>
+<li><strong>18 dicembre</strong>: CISA aggiunge le 8 falle al catalogo delle vulnerabilità sfruttate e chiede agli enti federali americani di correggerle entro il 21 dicembre, come riporta <a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" target="_blank" rel="noopener">SecurityWeek</a>.</li>
+</ul>
+<p>Anche il Centro canadese per la sicurezza informatica ha pubblicato e aggiornato un <a href="https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227" target="_blank" rel="noopener">avviso dedicato</a>. Non è quindi un allarme di un solo blog: è un problema riconosciuto da più enti.</p>
+
+<h3>Quanto sono gravi</h3>
+<p>Mitel classifica l'aggiornamento come <strong>critico</strong>. Tra le falle ci sono un caricamento di file arbitrari nel servizio client di MiCollab con punteggio 9,9 su 10, iniezioni di comandi nel modulo delle conferenze e credenziali statiche scritte nel software. Due falle di iniezione di comandi arrivano al punteggio massimo di 10 e non richiedono alcuna credenziale: per ora non risultano sfruttate, ma è il genere di difetto che gli attaccanti provano appena possibile.</p>
+<p>Detto in parole semplici: chi sfrutta queste falle può <strong>eseguire comandi sul server</strong> che gestisce le comunicazioni. Da lì può spiare le conferenze, rubare dati, usare il server come trampolino verso il resto della rete o preparare un ransomware, cioè il virus che cifra i file e chiede un riscatto.</p>
+<p>Secondo SecurityWeek, queste 8 falle si aggiungono ad altre cinque di MiCollab che CISA aveva inserito nel catalogo già a novembre 2026. Se hai lasciato passare anche quel giro di aggiornamenti, il rischio è doppio.</p>
+
+<h2>Chi deve preoccuparsi</h2>
+<p>Non tutti i centralini Mitel usano MiCollab. Sei coinvolto se nel tuo ufficio c'è almeno uno di questi due prodotti:</p>
+<ul>
+<li><strong>MiCollab</strong> fino alla versione 10.3 (10.3.0.18) compresa;</li>
+<li><strong>MiVoice Business Solution Virtual Instance (MiVB SVI)</strong> fino alla versione R2.1.0.9-5 compresa.</li>
+</ul>
+<p>Vedo spesso studi che non sanno nemmeno quale marca di centralino hanno: lo ha installato un fornitore anni fa e da allora "funziona". Se è il tuo caso, il primo passo è proprio scoprirlo. Bastano il contratto di assistenza telefonica, una fattura o un'occhiata ai telefoni fissi, che di solito riportano il marchio.</p>
+
+<h2>Cosa fare subito con Mitel MiCollab</h2>
+<ol>
+<li><strong>Verifica la versione installata.</strong> Chiedi al fornitore del centralino, oppure a chi gestisce i server dell'ufficio, quale versione di MiCollab o MiVB SVI è in uso.</li>
+<li><strong>Aggiorna alle versioni corrette.</strong> Mitel indica <strong>MiCollab 10.3 HF1 (10.3.0.105)</strong> o successive e <strong>MiVB SVI R2.1.0.9-6</strong> o successive. Mitel raccomanda di farlo senza ritardi, soprattutto per i sistemi raggiungibili da reti non fidate come internet.</li>
+<li><strong>Se non puoi aggiornare subito, applica le contromisure.</strong> Mitel le descrive nell'articolo KB000129466: script e configurazioni che limitano l'accesso ai servizi vulnerabili. Avverte però che riducono alcune funzioni, quindi vanno concordate con chi usa conferenze e app.</li>
+<li><strong>Riduci l'esposizione su internet.</strong> Se le conferenze web o l'accesso da fuori non servono, chiedi di chiudere quei servizi sul firewall. Se servono, valuta di renderli raggiungibili solo tramite VPN, la "galleria" cifrata che collega i dipendenti all'ufficio.</li>
+<li><strong>Controlla che nessuno sia già entrato.</strong> Visto che le falle erano sfruttate prima delle correzioni, aggiornare non basta: fai verificare i registri del server, cioè l'elenco di accessi e operazioni, alla ricerca di accessi anomali, file caricati di recente o account che nessuno ricorda di aver creato.</li>
+</ol>
+<p>Se il tuo centralino è in cloud, gestito direttamente da un operatore, chiedi comunque una conferma scritta che la piattaforma sia aggiornata. È una domanda legittima e una risposta chiara è un buon segno.</p>
+
+<h3>Cosa chiedere al fornitore del centralino</h3>
+<p>Per non perderti in tecnicismi, puoi mandare al tuo fornitore queste quattro domande:</p>
+<ul>
+<li>Il nostro impianto usa MiCollab o MiVB SVI? Con quale versione?</li>
+<li>Quando installate le versioni indicate nel bollettino Mitel MISA-2026-0015?</li>
+<li>Quali servizi del centralino sono raggiungibili da internet e servono davvero?</li>
+<li>Avete controllato i registri per escludere accessi non autorizzati? Potete mandarmi un breve resoconto?</li>
+</ul>
+<p>Tieni traccia della risposta: se lo studio rientra negli obblighi della NIS2 o ha un regolamento interno sulla sicurezza, dimostrare di aver gestito una falla nota è parte del lavoro.</p>
+
+<h2>Il centralino è un computer, non un telefono</h2>
+<p>La lezione di questa vicenda va oltre Mitel. I centralini moderni sono <strong>server a tutti gli effetti</strong>: hanno un sistema operativo, programmi, account e una porta aperta verso internet. Eppure spesso restano fuori dagli aggiornamenti periodici, perché vengono percepiti come "la parte telefonica" e affidati a un fornitore diverso da quello dei PC.</p>
+<p>Ne avevo già parlato a proposito delle <a href="https://www.roccoandrealigorio.it/?p=485">frodi sulle chiamate internazionali dei centralini VoIP</a>: un impianto trascurato può costare caro anche senza ransomware. Il mio consiglio è di inserire il centralino nell'inventario informatico, con marca, versione, fornitore e data dell'ultimo aggiornamento, e di trattarlo come il firewall o il server dei file.</p>
+<p>Se vuoi un aiuto per capire cosa è esposto su internet nel tuo ufficio e mettere ordine negli aggiornamenti, trovi i miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi di assistenza informatica</a> e il modo in cui <a href="https://www.roccoandrealigorio.it/come-lavoro/">lavoro con studi e PMI</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Ho telefoni Mitel ma non so se uso MiCollab: come lo scopro?</h3>
+<p>Chiedilo al fornitore che gestisce il centralino o controlla il contratto di assistenza. Un indizio è l'uso di conferenze web, segreteria via email o app sul cellulare legate al numero dell'ufficio: spesso passano da MiCollab.</p>
+<h3>Basta installare l'aggiornamento?</h3>
+<p>No. Le falle erano già sfruttate prima della correzione, quindi dopo l'aggiornamento conviene far controllare i registri del server per escludere che qualcuno sia entrato in precedenza.</p>
+<h3>Le contromisure temporanee bloccano il centralino?</h3>
+<p>Le telefonate di base non dovrebbero fermarsi, ma Mitel avverte che le contromisure limitano alcuni servizi di MiCollab. Vanno applicate solo per il tempo necessario ad aggiornare.</p>
+<h3>Il problema riguarda anche i centralini di altre marche?</h3>
+<p>Queste falle no, riguardano solo i prodotti Mitel indicati. Ma qualsiasi centralino raggiungibile da internet va aggiornato con regolarità, a prescindere dalla marca.</p>
