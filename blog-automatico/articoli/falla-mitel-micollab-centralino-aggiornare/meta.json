@@ -2,12 +2,22 @@
   "titolo": "Mitel MiCollab: 8 falle già sfruttate, cosa fare sul centralino",
   "slug": "falla-mitel-micollab-centralino-aggiornare",
   "estratto": "Mitel MiCollab ha 8 falle già sfruttate dagli attaccanti: quali versioni sono a rischio, come aggiornare il centralino e cosa chiedere al fornitore.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Aggiornamenti di sicurezza", "Reti", "Ransomware"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Reti",
+    "Ransomware"
+  ],
   "seo": {
     "titolo": "Mitel MiCollab: 8 falle già sfruttate, cosa fare subito",
     "descrizione": "Mitel MiCollab sotto attacco: 8 falle già sfruttate. Le versioni da installare, le contromisure e le domande da fare al fornitore del centralino.",
     "keyword": "Mitel MiCollab"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Mitel MiCollab: 8 falle già sfruttate, cosa fare sul centralino",
+  "id": 519
 }
