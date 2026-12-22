@@ -1,0 +1,77 @@
+<p>"Contratto definitivo", "Contratto definitivo 2", "Contratto DEFINITIVO ok Mario"... Quante volte hai aperto una cartella condivisa e non sapevi quale fosse il file giusto? Oppure OneDrive ti ha segnalato un errore di sincronizzazione senza spiegare il perché? Nella maggior parte dei casi il problema non è il computer, ma la mancanza di regole comuni sui <strong>nomi dei file</strong> e delle cartelle. In questo articolo ti propongo uno schema semplice che uso con studi e PMI, ti spiego i limiti tecnici di Windows e Microsoft 365 da conoscere e come introdurre le regole senza stravolgere il lavoro di tutti.</p>
+
+<h2>Perché i nomi dei file contano più di quanto sembri</h2>
+<p>Un nome scritto male fa perdere tempo ogni giorno: si apre la versione sbagliata, si invia al cliente una bozza invece del documento firmato, si duplica lo stesso file in tre cartelle diverse. C'è poi un aspetto meno visibile ma altrettanto importante: nomi troppo lunghi o con caratteri particolari <strong>bloccano la sincronizzazione</strong> con OneDrive e SharePoint, e un file che non si sincronizza è anche un file che <a href="https://www.roccoandrealigorio.it/?p=211">non finisce nel backup</a>.</p>
+<p>Una regola condivisa serve a tre cose:</p>
+<ul>
+<li><strong>ritrovare</strong> un documento in pochi secondi, anche se l'ha salvato un collega;</li>
+<li><strong>capire subito</strong> qual è la versione valida;</li>
+<li><strong>evitare errori tecnici</strong> quando i file passano tra PC, cloud e smartphone.</li>
+</ul>
+
+<h2>Uno schema per i nomi dei file che funziona davvero</h2>
+<p>Non serve un regolamento di dieci pagine. Con quattro elementi, sempre nello stesso ordine, si risolve la maggior parte dei casi:</p>
+<ol>
+<li><strong>Data al contrario</strong> (anno-mese-giorno): 2026-12-22. In questo modo l'ordine alfabetico coincide con quello cronologico.</li>
+<li><strong>Cliente o pratica</strong>: un nome breve o un codice, ad esempio "Rossi-Srl" o "P2026-041".</li>
+<li><strong>Tipo di documento</strong>: contratto, preventivo, verbale, fattura, perizia.</li>
+<li><strong>Versione o stato</strong>: v01, v02, oppure "firmato".</li>
+</ol>
+<p>Il risultato è qualcosa come <strong>2026-12-22_Rossi-Srl_preventivo_v02.pdf</strong>. Leggendolo sai subito di cosa si tratta, a chi si riferisce e se esiste una versione più recente.</p>
+
+<h3>Le piccole regole che fanno la differenza</h3>
+<ul>
+<li>Usa il <strong>trattino basso</strong> per separare i blocchi e il trattino semplice dentro i blocchi.</li>
+<li>Evita le parole "definitivo", "finale", "nuovo": prima o poi arriva il "definitivo 2". Meglio un numero di versione.</li>
+<li>Scrivi le versioni con due cifre (v01, v02... v10), così restano in ordine anche dopo la nona.</li>
+<li>Niente nomi di persona come etichetta di stato ("ok Mario"): chi ha fatto cosa lo dice già la cronologia delle versioni di Microsoft 365.</li>
+<li>Abbrevia senza diventare criptico: un nuovo collega deve capire il nome senza chiedere.</li>
+</ul>
+
+<h2>I limiti tecnici di Windows, OneDrive e SharePoint</h2>
+<p>Qui entrano in gioco regole che non dipendono dai gusti, ma da come funzionano i programmi. Le riassumo dalla documentazione ufficiale di Microsoft.</p>
+
+<h3>Caratteri da non usare</h3>
+<p>Secondo la pagina di Microsoft sulle <a href="https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint" target="_blank" rel="noopener">restrizioni di OneDrive e SharePoint</a>, questi caratteri possono impedire la sincronizzazione: <strong>" * : &lt; &gt; ? / \ |</strong>. Anche gli <strong>spazi all'inizio o alla fine</strong> del nome non sono ammessi. Alcune organizzazioni hanno ancora problemi con <strong>#</strong> e <strong>%</strong>, quindi conviene evitarli.</p>
+<p>Sono vietati anche alcuni nomi riservati, come CON, PRN, AUX, NUL, COM0–COM9 e LPT0–LPT9, i nomi che iniziano con "~$" (li usa Office per i file temporanei) e quelli che contengono "_vti_". Capita di rado, ma quando succede l'errore è difficile da capire.</p>
+
+<h3>Percorsi troppo lunghi</h3>
+<p>Il <strong>percorso</strong> è l'indirizzo completo del file: disco, tutte le cartelle e il nome stesso. Ogni carattere conta, compresi spazi, barre ed estensione. I limiti principali, secondo la guida Microsoft sulla <a href="https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits" target="_blank" rel="noopener">lunghezza dei percorsi</a>, sono:</p>
+<ul>
+<li><strong>260 caratteri</strong> per Esplora file di Windows e per Word, Excel e PowerPoint installati sul PC: oltre questa soglia il file può non aprirsi o non essere rinominabile;</li>
+<li><strong>400 caratteri</strong> per il percorso del file in OneDrive e SharePoint;</li>
+<li><strong>255 caratteri</strong> al massimo per il nome di una singola cartella o di un file.</li>
+</ul>
+<p>Windows permette di attivare i percorsi lunghi, ma come spiega la <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation" target="_blank" rel="noopener">documentazione tecnica di Microsoft</a> ogni programma deve essere predisposto per sfruttarli, ed Esplora file e Office desktop, ad oggi, non lo sono. La soluzione pratica resta una sola: <strong>nomi brevi e poche cartelle annidate</strong>.</p>
+<p>Un esempio che vedo spesso: "C:\Users\nome.cognome\OneDrive - Studio Associato Bianchi\Clienti\Anno 2026\Rossi Mario e figli Srl\Pratiche in corso\Documentazione ricevuta dal cliente\..." ha già consumato più di metà del limite prima di arrivare al nome del file.</p>
+
+<h2>Come organizzare le cartelle</h2>
+<p>Lo stesso principio vale per le cartelle. Qualche indicazione pratica:</p>
+<ul>
+<li><strong>Non più di tre o quattro livelli</strong>: ad esempio Clienti → Nome cliente → Anno → documenti.</li>
+<li><strong>Una cartella per pratica, non per persona</strong>: le cartelle "Documenti di Laura" diventano un problema quando Laura va in ferie o cambia lavoro.</li>
+<li><strong>Una cartella "Archivio"</strong> per le pratiche chiuse, così quelle aperte restano in vista.</li>
+<li><strong>Nomi brevi per le cartelle in alto</strong>: "Clienti" invece di "Clienti dello studio attivi e passati".</li>
+</ul>
+<p>Una buona struttura semplifica anche la gestione degli accessi: se ti interessa, ho scritto una guida su come impostare i <a href="https://www.roccoandrealigorio.it/?p=338">permessi delle cartelle condivise</a>.</p>
+
+<h2>Come introdurre le regole senza creare caos</h2>
+<p>La parte difficile non è scrivere le regole, ma farle rispettare. Ecco come procedo di solito:</p>
+<ol>
+<li><strong>Scrivi le regole in una pagina</strong>, con tre o quattro esempi concreti presi dal vostro lavoro.</li>
+<li><strong>Parti dai file nuovi</strong>: rinominare l'archivio storico richiede tempo e può rompere collegamenti tra fogli Excel o scorciatoie. Lo si fa solo per le pratiche ancora aperte.</li>
+<li><strong>Crea modelli di cartella</strong> già pronti da copiare quando arriva un nuovo cliente.</li>
+<li><strong>Controlla dopo un mese</strong> e correggi le regole che nessuno segue: se non vengono usate, forse sono troppo complicate.</li>
+</ol>
+<p>Se l'archivio è molto grande o i documenti arrivano da gestionali e scanner, una parte del lavoro si può <a href="https://www.roccoandrealigorio.it/?p=451">automatizzare</a>, ad esempio facendo salvare i file con il nome già corretto. È un tipo di intervento che rientra nei miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Posso usare gli spazi nei nomi dei file?</h3>
+<p>Sì, Windows e OneDrive li accettano, tranne all'inizio e alla fine del nome. Il trattino basso però rende i nomi più leggibili nei link e nelle email, e non viene trasformato in "%20".</p>
+
+<h3>Perché OneDrive non sincronizza un file?</h3>
+<p>Le cause più comuni sono un carattere non ammesso nel nome, come i due punti o il punto interrogativo, oppure un percorso troppo lungo. Accorciare il nome o spostare il file in una cartella meno annidata di solito risolve.</p>
+
+<h3>Devo rinominare tutti i file vecchi?</h3>
+<p>No. Applica le regole ai documenti nuovi e alle pratiche aperte. L'archivio storico si può lasciare com'è, intervenendo solo sui file che danno errori di sincronizzazione.</p>

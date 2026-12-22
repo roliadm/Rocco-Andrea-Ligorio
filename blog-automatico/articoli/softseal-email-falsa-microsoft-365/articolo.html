@@ -1,0 +1,64 @@
+<p>Ripeto spesso ai clienti di controllare il mittente prima di cliccare. Ma cosa succede se il mittente è davvero quello giusto, l'indirizzo è perfetto e tutti i controlli tecnici dicono che l'email è autentica? È quello che è successo con <strong>SoftSeal</strong>, una falla di Microsoft 365 resa nota a metà dicembre 2026: per circa due mesi dei criminali hanno spedito email di phishing a nome di oltre cento marchi famosi, e quei messaggi superavano i controlli che dovrebbero smascherare i falsi. In questo articolo ti spiego cosa è successo, perché riguarda anche lo studio che usa Microsoft 365 con il proprio dominio e quali controlli fare adesso.</p>
+
+<h2>Cos'è SoftSeal e cosa è successo</h2>
+<p>SoftSeal è il nome che i ricercatori di <a href="https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands" target="_blank" rel="noopener">Guardio Labs</a> hanno dato al problema. Secondo la ricostruzione pubblicata il 15 dicembre da <a href="https://www.helpnetsecurity.com/2026/12/15/microsoft-365-softseal-spoofing-phishing/" target="_blank" rel="noopener">Help Net Security</a>, i criminali hanno inviato <strong>più di 50.000 email</strong> fingendosi <strong>101 marchi</strong>, tra cui GitHub, Cisco, Accenture, Hilton e American Airlines. Solo tra il 10 novembre e il 9 dicembre i messaggi sono stati oltre 40.000, a nome di 76 marchi.</p>
+<p>Le tappe principali:</p>
+<ul>
+<li><strong>ottobre 2026</strong>: inizia la campagna di email false;</li>
+<li><strong>9 novembre</strong>: Guardio segnala il problema a Microsoft;</li>
+<li><strong>5 dicembre</strong>: Microsoft conferma la falla;</li>
+<li><strong>6 dicembre</strong>: Microsoft applica una correzione sui propri server, senza aspettare gli aggiornamenti mensili, e la campagna si ferma;</li>
+<li><strong>10 dicembre</strong>: esce l'avviso ufficiale <a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260002" target="_blank" rel="noopener">ADV260002</a>.</li>
+</ul>
+<p>Come sottolinea <a href="https://computing.net/microsoft-365-spoofing-flaw-stayed-open-four-weeks-as-phishing-campaign-sped-up/" target="_blank" rel="noopener">Computing.net</a>, la falla è rimasta aperta circa quattro settimane dopo la segnalazione, e nel frattempo la campagna ha accelerato.</p>
+
+<h2>Perché le email false di SoftSeal sembravano vere</h2>
+<p>Per capire la gravità serve un passo indietro. Quando un'email arriva, il server del destinatario fa tre controlli principali, di cui ti ho già parlato nella guida su <a href="https://www.roccoandrealigorio.it/?p=235">SPF, DKIM e DMARC</a>:</p>
+<ul>
+<li><strong>SPF</strong>: verifica che il messaggio parta da un server autorizzato dal dominio del mittente;</li>
+<li><strong>DKIM</strong>: verifica una firma digitale apposta dal dominio;</li>
+<li><strong>DMARC</strong>: dice cosa fare se i controlli falliscono e verifica che il dominio controllato corrisponda a quello che leggi nel campo "Da".</li>
+</ul>
+<p>C'è poi <strong>ARC</strong>, un "sigillo" che i servizi di posta applicano per garantire ai passaggi successivi che i controlli sono già stati fatti e superati.</p>
+
+<h3>Il trucco, spiegato senza gergo</h3>
+<p>I criminali hanno aperto un proprio account Microsoft 365 e lo hanno configurato come se ricevesse posta da un server aziendale interno. In questo scenario Microsoft si fida di un'informazione scritta nel messaggio stesso: l'indirizzo del server da cui la posta dice di provenire. I truffatori ci scrivevano l'indirizzo di un server del marchio da imitare. Microsoft registrava il controllo SPF come superato e <strong>apponeva il proprio sigillo ARC</strong> su quel risultato falso.</p>
+<p>A quel punto il messaggio usciva dai server di Microsoft, gli stessi che moltissime aziende autorizzano nel proprio SPF perché usano Microsoft 365. Anche Gmail e gli altri servizi di posta vedevano SPF, DMARC e ARC in regola. Come ha spiegato il ricercatore Shaked Biner, Microsoft ha in pratica firmato un verdetto falso.</p>
+
+<h2>Perché riguarda anche il tuo studio</h2>
+<p>Qui arriva la parte che pochi hanno sottolineato. Secondo Guardio, poteva essere imitato <strong>qualsiasi dominio che autorizza i server di Microsoft 365 nel proprio SPF</strong>: circa uno su sei tra i 10.000 domini più visitati al mondo. Se il tuo studio usa Microsoft 365 con il dominio aziendale, quasi certamente il tuo SPF contiene proprio quella voce.</p>
+<p>Questo non significa che qualcuno abbia usato il tuo nome: le email osservate imitavano grandi marchi. Ma ci sono due conseguenze pratiche:</p>
+<ol>
+<li><strong>Come destinatario</strong>: per settimane è arrivata posta falsa che i filtri consideravano autentica. Il bollino verde o l'assenza di avvisi non bastano a dire che un messaggio è vero.</li>
+<li><strong>Come mittente</strong>: l'unico modo per sapere se qualcuno ha spedito email a nome del tuo dominio sono i <strong>report DMARC</strong>. I ricercatori precisano che i marchi imitati non potevano vedere questo traffico nei propri registri, perché partiva da account esterni.</li>
+</ol>
+
+<h2>Cosa fare adesso: i controlli consigliati</h2>
+<p>La buona notizia è che <strong>non c'è nessun aggiornamento da installare</strong>: la correzione è stata applicata da Microsoft sui suoi server e, secondo l'azienda, non ci sono prove di accessi ai dati dei clienti. Microsoft raccomanda però alcune misure, che riprendo adattandole a uno studio o a una PMI.</p>
+
+<h3>1. Firma DKIM attiva per ogni dominio</h3>
+<p>Verifica che tutta la posta in uscita sia firmata con DKIM, compresa quella inviata da gestionali, software di fatturazione, newsletter o stampanti che spediscono email. In Microsoft 365 la firma DKIM non è sempre attiva per i domini personalizzati: va controllata nel portale di Microsoft Defender.</p>
+
+<h3>2. DMARC pubblicato e report letti</h3>
+<p>Se il tuo dominio non ha un record DMARC, è il momento di crearlo. Il primo passo è la modalità di sola osservazione ("p=none"), che non blocca nulla ma ti fa ricevere i report. Quando tutti i servizi legittimi risultano in regola, si passa a "quarantine" e poi a "reject". Attenzione a non correre: un blocco attivato troppo presto fa rimbalzare anche le fatture inviate dal gestionale.</p>
+
+<h3>3. Non disattivare i filtri</h3>
+<p>Il trucco sfruttava una funzione chiamata "Enhanced Filtering for Connectors", usata da chi mette un filtro antispam esterno davanti a Microsoft 365. Microsoft ha chiarito che <strong>non va disattivata</strong>: il problema è stato risolto alla fonte.</p>
+
+<h3>4. Aggiorna le regole per i colleghi</h3>
+<p>SoftSeal conferma una regola che vale sempre: se un'email ti chiede di cliccare per evitare la sospensione di un account, confermare un pagamento o inserire una password, <strong>non usare il link</strong>. Apri il sito o l'app del servizio digitando l'indirizzo tu stesso, oppure chiama un numero che conosci già. Vale anche quando il mittente sembra perfetto.</p>
+
+<h2>La lezione per chi gestisce la posta aziendale</h2>
+<p>Vedo spesso studi che considerano SPF, DKIM e DMARC un lavoro "fatto una volta e dimenticato". SoftSeal dimostra il contrario: la configurazione va mantenuta e i report vanno letti, perché sono l'unico punto da cui vedere cosa succede al tuo nome fuori dalla tua rete. E dimostra che nessun controllo automatico è infallibile: la <a href="https://www.roccoandrealigorio.it/?p=356">formazione delle persone</a> resta l'ultima difesa.</p>
+<p>Se vuoi che verifichi la configurazione del tuo dominio e ti aiuti a leggere i report DMARC, trovi come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Devo installare qualcosa per proteggermi da SoftSeal?</h3>
+<p>No. Microsoft ha corretto il problema il 6 dicembre 2026 direttamente sui propri server. Conviene però controllare che DKIM e DMARC siano configurati sul tuo dominio.</p>
+
+<h3>Qualcuno può aver mandato email a nome del mio studio?</h3>
+<p>In teoria il tuo dominio era imitabile se usi Microsoft 365, ma le email osservate riguardavano grandi marchi. Per saperlo con certezza servono i report DMARC: senza un record DMARC non hai modo di verificarlo.</p>
+
+<h3>Come riconosco un'email falsa se supera tutti i controlli?</h3>
+<p>Guardando alla richiesta più che al mittente. Urgenza, minacce di sospensione, richieste di password o pagamenti sono segnali d'allarme: in questi casi verifica sempre aprendo il servizio da solo, senza usare il link.</p>

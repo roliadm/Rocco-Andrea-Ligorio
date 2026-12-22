@@ -1,0 +1,13 @@
+{
+  "titolo": "SoftSeal: le email false che superavano i controlli di Microsoft 365",
+  "slug": "softseal-email-falsa-microsoft-365",
+  "estratto": "Con SoftSeal email false a nome di 101 marchi superavano SPF e DMARC grazie a Microsoft 365. Cosa è successo e i controlli da fare sul tuo dominio.",
+  "categorie": ["Informatica"],
+  "tag": ["Sicurezza informatica", "Phishing", "Microsoft 365", "Email"],
+  "seo": {
+    "titolo": "SoftSeal: le email false che superavano SPF e DMARC",
+    "descrizione": "SoftSeal, la falla di Microsoft 365 che faceva passare per vere email false di 101 marchi: cosa è successo e i controlli DKIM e DMARC da fare subito.",
+    "keyword": "SoftSeal"
+  },
+  "stato": "draft"
+}
