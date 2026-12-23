@@ -1,0 +1,13 @@
+{
+  "titolo": "PDF/A: cos'è, quando serve e come crearlo in studio",
+  "slug": "pdf-a-cos-e-come-crearlo-studio",
+  "estratto": "PDF/A è il formato per archiviare documenti leggibili tra vent'anni. Cos'è, quando serve, come crearlo da Word e LibreOffice e come verificarlo.",
+  "categorie": ["Informatica"],
+  "tag": ["Microsoft Office", "Firma digitale", "Normative digitali"],
+  "seo": {
+    "titolo": "PDF/A: cos'è e come crearlo per archiviare i documenti",
+    "descrizione": "PDF/A spiegato semplice: cos'è, quando è richiesto, come crearlo da Word e LibreOffice e come verificare che il file sia davvero conforme.",
+    "keyword": "PDF/A"
+  },
+  "stato": "draft"
+}

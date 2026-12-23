@@ -1,0 +1,71 @@
+<p>Ti è mai capitato di riaprire un PDF di qualche anno fa e trovarlo con i caratteri sballati, un logo mancante o un messaggio che chiede un programma che non hai più? Oppure di vederti rifiutare un documento da un ente pubblico perché "non è in formato PDF/A"? Il <strong>PDF/A</strong> è la versione del PDF pensata per durare: un file che si apre e si legge allo stesso modo oggi e tra vent'anni. In questo articolo ti spiego cos'è, quando conviene (o è richiesto) usarlo, come crearlo con Word e LibreOffice in un paio di clic e come verificare che il file sia davvero conforme.</p>
+
+<h2>Cos'è il PDF/A e in cosa è diverso da un PDF normale</h2>
+<p>Il PDF/A è un PDF che rispetta una norma internazionale, la <strong>ISO 19005</strong>, scritta apposta per l'archiviazione a lungo termine (la "A" sta per <em>archive</em>). Un PDF qualsiasi può dipendere da cose esterne al file: i caratteri installati sul computer, un collegamento a un'immagine in rete, uno script. Il PDF/A no: deve contenere <strong>tutto ciò che serve per essere visualizzato</strong>.</p>
+<p>In concreto, un file PDF/A:</p>
+<ul>
+<li>ha <strong>tutti i caratteri tipografici incorporati</strong> nel file, così il testo appare identico su qualunque computer;</li>
+<li>non può essere <strong>protetto da password</strong> o cifrato, perché tra vent'anni nessuno potrebbe ricordarla;</li>
+<li>non contiene <strong>codice eseguibile</strong> come JavaScript, né audio o video;</li>
+<li>non rimanda a contenuti esterni al file;</li>
+<li>riporta al suo interno le informazioni sul documento (titolo, autore, data) in un formato standard.</li>
+</ul>
+<p>Proprio per queste regole è anche un formato più "pulito" dal punto di vista della sicurezza: niente script nascosti, niente richiami a server esterni.</p>
+
+<h3>Le versioni: PDF/A-1, 2, 3 e 4</h3>
+<p>La norma è stata aggiornata più volte. La <strong>PDF/A-1</strong> è del 2005 ed è la più restrittiva; la <strong>PDF/A-2</strong> (2011) ammette funzioni più moderne, come la trasparenza e la compressione migliore delle immagini; la <strong>PDF/A-3</strong> (2012) permette di allegare al PDF file di qualunque tipo; la <strong>PDF/A-4</strong> (2020) si basa sulla versione 2.0 del PDF.</p>
+<p>Accanto al numero trovi spesso una lettera. La più comune è la <strong>"b"</strong> (base), che garantisce che il documento si veda sempre allo stesso modo. La <strong>"u"</strong> aggiunge la garanzia che il testo sia copiabile e ricercabile correttamente, la <strong>"a"</strong> (accessibile) richiede anche la struttura logica del documento, utile per chi usa lettori di schermo. Per l'uso quotidiano di uno studio, un <strong>PDF/A-2b</strong> o un PDF/A-1b va quasi sempre bene, salvo che chi riceve il file chieda espressamente una variante.</p>
+
+<h2>Quando serve il PDF/A in studio</h2>
+<h3>Quando te lo chiede un ente</h3>
+<p>Molte pubbliche amministrazioni lo richiedono per i documenti caricati sui loro portali: camere di commercio, comuni, bandi e concorsi. La <a href="https://www.ge.camcom.gov.it/it/elementi-homepage/notizie/istruzioni-per-creare-un-pdf25-1.pdf" target="_blank" rel="noopener">guida della Camera di Commercio di Genova</a> lo definisce lo standard per i documenti delle pubbliche amministrazioni, adottato per consentirne la conservazione nel lungo periodo. Se un portale rifiuta il tuo file, nove volte su dieci il problema è questo.</p>
+
+<h3>Quando devi conservare un documento per anni</h3>
+<p>Le <a href="https://www.agid.gov.it/sites/agid/files/2024-06/allegato_2_formati_di_file_e_riversamento.pdf" target="_blank" rel="noopener">Linee guida AgID sui documenti informatici</a>, nell'allegato dedicato ai formati di file, indicano il PDF tra i formati adatti alla conservazione <strong>nei suoi profili PDF/A</strong>. Contratti, verbali, perizie, relazioni, pratiche chiuse: tutto ciò che devi tenere per dieci anni o più ha senso salvarlo in PDF/A. Sui tempi di conservazione dei vari documenti ho scritto una guida dedicata a <a href="https://www.roccoandrealigorio.it/?p=455">quanto tenere i documenti</a>.</p>
+
+<h3>Quando firmi digitalmente</h3>
+<p>Il PDF/A si presta bene alla firma digitale in formato PAdES (quella che lascia il file in PDF, leggibile con qualsiasi lettore). Attenzione all'ordine: <strong>prima converti in PDF/A, poi firmi</strong>. Se modifichi o converti un file dopo averlo firmato, la firma non è più valida. Se ti serve un ripasso su firme e scadenze, trovi tutto nell'articolo sulla <a href="https://www.roccoandrealigorio.it/?p=401">firma digitale in scadenza</a>.</p>
+
+<h2>Come creare un PDF/A con Word, LibreOffice e lo scanner</h2>
+<h3>Microsoft Word (ed Excel, PowerPoint)</h3>
+<ol>
+<li>Vai su <strong>File &gt; Salva con nome</strong> (o "Salva una copia") e scegli il formato <strong>PDF</strong>.</li>
+<li>Clicca su <strong>Opzioni</strong> (su alcune versioni prima "Altre opzioni").</li>
+<li>Spunta <strong>"Conforme a ISO 19005-1 (PDF/A)"</strong> e conferma.</li>
+<li>Salva. Word ricorda l'impostazione per i salvataggi successivi, quindi controllala quando ti serve un PDF normale.</li>
+</ol>
+<p>Word produce un PDF/A-1, che è il più compatibile in assoluto. La stessa opzione esiste in Excel e PowerPoint, come mostra anche la guida camerale citata sopra.</p>
+
+<h3>LibreOffice</h3>
+<ol>
+<li>Vai su <strong>File &gt; Esporta nel formato PDF</strong>.</li>
+<li>Nella scheda Generale spunta <strong>"Archivistico (PDF/A, ISO 19005)"</strong> e scegli la versione dal menu (di solito PDF/A-2b o PDF/A-3b).</li>
+<li>Clicca su Esporta e salva.</li>
+</ol>
+
+<h3>Documenti scansionati</h3>
+<p>Molti scanner e multifunzione da ufficio hanno tra i formati di uscita il PDF/A, spesso insieme al riconoscimento del testo (OCR). Se il tuo lo prevede, impostalo come predefinito per tutto ciò che va in archivio: ottieni in un colpo solo un file durevole e ricercabile. Ho spiegato le impostazioni giuste nella guida su come <a href="https://www.roccoandrealigorio.it/?p=509">scansionare documenti in PDF ricercabili</a>.</p>
+
+<h3>Convertire un PDF che esiste già</h3>
+<p>Se hai solo il PDF e non l'originale, servono programmi come Adobe Acrobat Pro o altri editor PDF che offrono la funzione "Salva come PDF/A" o "Converti in PDF/A". Diffida dei siti gratuiti di conversione online per i documenti dei clienti: stai caricando dati riservati su un server di cui non sai nulla.</p>
+
+<h2>Come verificare che un file sia davvero PDF/A</h2>
+<p>Che il file si chiami "documento PDFA.pdf" non vuol dire niente. Due controlli semplici:</p>
+<ul>
+<li><strong>Apri il file con Adobe Acrobat Reader</strong>: se il documento dichiara la conformità PDF/A, in alto compare una barra che lo segnala e il file si apre in sola lettura. È un buon primo indizio, ma indica solo ciò che il file dichiara.</li>
+<li><strong>Usa un validatore</strong>: veraPDF è un programma gratuito e open source, sviluppato con il supporto della PDF Association, che controlla punto per punto se il file rispetta la norma. Acrobat Pro ha una funzione simile negli strumenti di verifica.</li>
+</ul>
+<p>Se la verifica fallisce, il caso più frequente è un carattere tipografico che non può essere incorporato per motivi di licenza: sostituiscilo con un font comune e riesporta.</p>
+
+<h2>Una regola semplice per lo studio</h2>
+<p>Non serve trasformare tutto in PDF/A. Ti suggerisco una regola facile da ricordare: <strong>bozze e scambi di lavoro in PDF normale, tutto ciò che è definitivo e va in archivio in PDF/A</strong>. Abbinala a nomi dei file chiari (ne ho parlato nelle <a href="https://www.roccoandrealigorio.it/?p=523">regole per nominare file e cartelle</a>) e a un backup affidabile, e l'archivio dello studio sarà leggibile anche da chi verrà dopo di te. Se vuoi impostare un flusso automatico, dalla scansione all'archiviazione, puoi vedere <a href="https://www.roccoandrealigorio.it/come-lavoro/">come lavoro</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Un PDF/A si può modificare?</h3>
+<p>Tecnicamente sì, con un editor PDF, ma dopo la modifica potrebbe non essere più conforme. Il modo corretto è modificare il documento originale (Word, LibreOffice) e riesportarlo.</p>
+<h3>Il PDF/A pesa di più?</h3>
+<p>Di solito un po' sì, perché incorpora i caratteri. Per documenti di testo la differenza è minima; con molte immagini conviene usare il PDF/A-2, che le comprime meglio.</p>
+<h3>Posso proteggere un PDF/A con una password?</h3>
+<p>No: la norma vieta la cifratura. Se il documento è riservato, proteggi la cartella o il disco in cui è archiviato, oppure il canale con cui lo invii.</p>
+<h3>Le fatture elettroniche vanno convertite in PDF/A?</h3>
+<p>No. La fattura elettronica è il file XML e viene conservata in quel formato; l'eventuale PDF è solo una copia di cortesia.</p>

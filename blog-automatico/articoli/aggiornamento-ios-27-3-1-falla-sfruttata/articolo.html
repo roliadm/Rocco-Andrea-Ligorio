@@ -1,0 +1,62 @@
+<p>Una settimana fa ti avevo raccontato l'aggiornamento iOS 27.3 e le sue 137 correzioni. Questa volta il messaggio è più urgente: il 21 dicembre Apple ha rilasciato l'<strong>aggiornamento iOS 27.3.1</strong>, che chiude una vulnerabilità che secondo la stessa Apple potrebbe essere già stata sfruttata in attacchi reali. È un aggiornamento piccolo, si installa in pochi minuti, ma sui telefoni con cui leggi la posta dello studio, entri in banca o apri i documenti dei clienti va fatto adesso, non dopo le feste. Qui ti spiego cosa corregge, chi rischia davvero e come assicurarti che tutti gli iPhone e gli iPad che usi per lavoro siano a posto.</p>
+
+<h2>Cosa corregge l'aggiornamento iOS 27.3.1</h2>
+<p>Apple ha pubblicato i dettagli nella pagina ufficiale sul <a href="https://support.apple.com/en-ae/150281" target="_blank" rel="noopener">contenuto di sicurezza di iOS 27.3.1 e iPadOS 27.3.1</a>. Le falle corrette sono tre: poche, ma una è di quelle che contano.</p>
+
+<h3>La falla già sfruttata: il backup del telefono</h3>
+<p>La più grave riguarda <strong>MobileBackup</strong>, il componente che gestisce i backup del telefono. Ha il codice CVE-2026-145459 (i codici CVE sono gli identificativi con cui si catalogano le vulnerabilità a livello mondiale). Secondo Apple, elaborare un database SQLite costruito ad arte, cioè un file di dati preparato da chi attacca, poteva portare all'<strong>esecuzione di codice</strong> sul telefono: in pratica, far girare sull'iPhone istruzioni decise da qualcun altro.</p>
+<p>Apple scrive di essere a conoscenza di una segnalazione secondo cui la falla potrebbe essere stata sfruttata in un attacco "estremamente sofisticato" contro <strong>persone specifiche</strong>, su versioni di iOS precedenti alla 27.3. A scoprirla sono stati ricercatori di OpenAI e del Citizen Lab dell'Università di Toronto, il laboratorio noto per le indagini sugli spyware usati contro giornalisti, avvocati e attivisti. La correzione limita le cartelle in cui il telefono elabora questi file durante il backup.</p>
+
+<h3>Le altre due correzioni</h3>
+<ul>
+<li><strong>BoringSSL</strong> (CVE-2026-114015): un errore nel controllo dei certificati, cioè dei "documenti d'identità" digitali dei siti e dei servizi. Chi si trova in una posizione privilegiata sulla rete, per esempio chi controlla un Wi-Fi pubblico, poteva <strong>intercettare il traffico</strong>.</li>
+<li><strong>WebKit</strong> (CVE-2026-145443): un sito web poteva scoprire il vero indirizzo IP dell'utente anche con il Relay privato di iCloud attivo, la funzione che serve proprio a nasconderlo. Come segnala <a href="https://9to5mac.com/2026/12/21/apple-releases-ios-27-3-1-for-iphone-heres-whats-new/" target="_blank" rel="noopener">9to5Mac</a>, è un problema che era già stato corretto in passato e si era ripresentato.</li>
+</ul>
+<p>Secondo <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" target="_blank" rel="noopener">The Hacker News</a>, Apple ha diffuso in contemporanea aggiornamenti anche per le versioni precedenti di iOS e iPadOS, per macOS, Apple Watch, Apple TV e gli altri dispositivi: se in studio usi un Mac, controlla gli aggiornamenti anche lì.</p>
+
+<h2>Chi rischia davvero (e perché aggiornare comunque)</h2>
+<p>Ti dico le cose come stanno: un attacco di questo livello, per quanto se ne sa, ha colpito <strong>bersagli scelti uno per uno</strong>, non milioni di utenti a caso. Il professionista medio non è il primo obiettivo di chi spende cifre enormi per strumenti del genere.</p>
+<p>Detto questo, ci sono tre buoni motivi per non rimandare:</p>
+<ol>
+<li><strong>Le falle "mirate" diventano di massa.</strong> Quando un aggiornamento esce, chi attacca confronta la versione vecchia con quella nuova per capire cosa è stato corretto. Strumenti nati per pochi bersagli finiscono spesso, mesi dopo, in kit usati su larga scala. Proprio in questi giorni The Hacker News ha raccontato di <a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">siti di notizie che diffondevano attacchi contro iPhone</a> ai semplici visitatori.</li>
+<li><strong>Alcuni studi sono bersagli interessanti.</strong> Avvocati che seguono contenziosi delicati, commercialisti di aziende importanti, consulenti che trattano operazioni riservate: chi custodisce informazioni di valore rientra nella categoria delle "persone specifiche".</li>
+<li><strong>Costa pochi minuti.</strong> Il rapporto tra fatica e protezione è tutto a favore dell'aggiornamento.</li>
+</ol>
+
+<h2>Quali iPhone e iPad possono installare iOS 27.3.1</h2>
+<p>Secondo Apple l'aggiornamento è disponibile per <strong>iPhone 11 e modelli successivi</strong> e, per gli iPad, dal Pro 12,9" di 4ª generazione e dal Pro 11" di 2ª generazione in poi, dall'iPad Air di 4ª generazione, dall'iPad di 9ª generazione e dall'iPad mini di 6ª generazione in poi.</p>
+<p>Se in studio c'è un telefono più vecchio che non riceve iOS 27, controlla in Impostazioni se è disponibile un aggiornamento della sua serie. Se non arriva più nulla, quel dispositivo <strong>non va usato per la posta di lavoro, l'home banking o i documenti dei clienti</strong>: ne ho parlato nella guida alla <a href="https://www.roccoandrealigorio.it/?p=330">sicurezza degli smartphone aziendali</a>.</p>
+
+<h2>Come installare l'aggiornamento iOS 27.3.1 in studio</h2>
+<h3>Sul singolo iPhone</h3>
+<ol>
+<li>Collega il telefono al Wi-Fi e, se la batteria è sotto il 50%, al caricatore.</li>
+<li>Apri <strong>Impostazioni &gt; Generali &gt; Aggiornamento software</strong>.</li>
+<li>Tocca "Aggiorna ora" o "Scarica e installa" e inserisci il codice del telefono.</li>
+<li>A riavvio completato, torna nella stessa schermata e verifica che compaia <strong>iOS 27.3.1</strong>.</li>
+</ol>
+<p>Già che ci sei, in "Aggiornamenti automatici" attiva sia lo scaricamento sia l'installazione degli aggiornamenti iOS e delle <strong>risposte di sicurezza</strong>: così le prossime correzioni urgenti arrivano anche se nessuno ci pensa.</p>
+
+<h3>Su tutti i telefoni dello studio</h3>
+<ul>
+<li><strong>Fai l'elenco</strong>: iPhone e iPad aziendali, ma anche quelli personali con cui colleghi e collaboratori leggono la posta dello studio. Se hai un <a href="https://www.roccoandrealigorio.it/?p=503">elenco aggiornato dal giro di iOS 27.3</a>, usa quello.</li>
+<li><strong>Manda un messaggio chiaro</strong> a tutti, con i passaggi qui sopra e una scadenza: per esempio entro venerdì. Chiedi una foto della schermata con la versione installata.</li>
+<li><strong>Se usi un sistema di gestione dei dispositivi</strong> (MDM, come Intune o Apple Business Manager con un MDM collegato), puoi forzare l'aggiornamento e vedere in un'unica schermata chi è rimasto indietro.</li>
+<li><strong>Non dimenticare i Mac</strong>: Impostazioni di Sistema &gt; Generali &gt; Aggiornamento software.</li>
+</ul>
+
+<h3>Per chi è davvero esposto: la modalità di isolamento</h3>
+<p>Se tu o qualcuno dello studio trattate pratiche particolarmente sensibili e temete di essere presi di mira, Apple offre la <strong>modalità di isolamento</strong> (in Impostazioni &gt; Privacy e sicurezza). Blocca molte funzioni usate dagli spyware, al prezzo di qualche comodità in meno: alcuni allegati e alcune funzioni dei siti web non funzionano. Non serve a tutti, ma è bene sapere che esiste.</p>
+
+<h2>Prima di chiudere lo studio per le feste</h2>
+<p>Molti uffici si fermano tra Natale e l'Epifania, e i telefoni restano spesso l'unico strumento con cui si controlla la posta. È il momento peggiore per avere dispositivi non aggiornati. Se vuoi una mano a fare l'inventario dei dispositivi e a impostare aggiornamenti automatici e controlli periodici, puoi vedere <a href="https://www.roccoandrealigorio.it/servizi/">come posso aiutarti</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Se ho già installato iOS 27.3 sono protetto?</h3>
+<p>No. La falla corretta in iOS 27.3.1 risulta sfruttata sulle versioni precedenti alla 27.3, ma la correzione è arrivata solo con la 27.3.1: devi installare anche questo aggiornamento.</p>
+<h3>Devo fare il backup prima di aggiornare?</h3>
+<p>È sempre buona norma, ma per un aggiornamento minore come questo il rischio di perdere dati è molto basso. Se il backup su iCloud è attivo, di solito è già recente.</p>
+<h3>Come capisco se il mio telefono è stato attaccato?</h3>
+<p>Per un utente normale è quasi impossibile accorgersene: questi attacchi sono pensati per non lasciare tracce visibili. Se Apple ti invia una notifica di minaccia o pensi di essere un bersaglio, aggiorna, attiva la modalità di isolamento e rivolgiti a uno specialista.</p>
+<h3>L'aggiornamento cambia qualcosa nell'uso del telefono?</h3>
+<p>No. Apple lo descrive come un aggiornamento che contiene solo correzioni di sicurezza: nessuna nuova funzione da imparare.</p>
