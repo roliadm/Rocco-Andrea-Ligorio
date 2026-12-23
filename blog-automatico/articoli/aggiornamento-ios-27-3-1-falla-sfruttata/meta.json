@@ -2,12 +2,21 @@
   "titolo": "Aggiornamento iOS 27.3.1: una falla già sfruttata, aggiorna gli iPhone dello studio",
   "slug": "aggiornamento-ios-27-3-1-falla-sfruttata",
   "estratto": "Aggiornamento iOS 27.3.1: Apple chiude una falla già sfruttata in attacchi mirati e altre due. Quali iPhone aggiornare e come farlo subito in studio.",
-  "categorie": ["Informatica"],
-  "tag": ["Smartphone", "Aggiornamenti di sicurezza", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Smartphone",
+    "Aggiornamenti di sicurezza",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "Aggiornamento iOS 27.3.1: falla già sfruttata su iPhone",
     "descrizione": "Aggiornamento iOS 27.3.1: Apple corregge una falla già usata in attacchi mirati. Cosa ripara, quali iPhone aggiornare e come farlo prima delle feste.",
     "keyword": "aggiornamento iOS 27.3.1"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Aggiornamento iOS 27.3.1: una falla già sfruttata, aggiorna gli iPhone dello studio",
+  "id": 527
 }
