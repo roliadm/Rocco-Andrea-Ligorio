@@ -2,12 +2,23 @@
   "titolo": "Trasferire i dati sul nuovo PC: la guida per non perdere nulla in studio",
   "slug": "trasferire-dati-nuovo-pc-ufficio",
   "estratto": "Trasferire i dati sul nuovo PC senza perdere file, email, firme e programmi: la checklist da seguire prima, durante e dopo il cambio computer.",
-  "categorie": ["Informatica"],
-  "tag": ["Hardware", "Windows 11", "Backup", "Microsoft 365", "Password"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Hardware",
+    "Windows 11",
+    "Backup",
+    "Microsoft 365",
+    "Password"
+  ],
   "seo": {
     "titolo": "Trasferire i dati sul nuovo PC: guida per studi e PMI",
     "descrizione": "Trasferire i dati sul nuovo PC dello studio senza perdere nulla: file, email, firma digitale, gestionali e password. La checklist passo per passo.",
     "keyword": "trasferire i dati sul nuovo PC"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Trasferire i dati sul nuovo PC: la guida per non perdere nulla in studio",
+  "id": 533
 }
