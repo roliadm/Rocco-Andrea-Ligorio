@@ -1,0 +1,13 @@
+{
+  "titolo": "Falla di Samba: NAS e file server dello studio a rischio, cosa fare",
+  "slug": "falla-samba-nas-file-server",
+  "estratto": "Falla di Samba con gravità 9.8 ed exploit pubblico: può rubare le password dal NAS dello studio. Come capire se sei a rischio e cosa fare subito.",
+  "categorie": ["Informatica"],
+  "tag": ["NAS", "Aggiornamenti di sicurezza", "Password", "Reti", "Sicurezza informatica"],
+  "seo": {
+    "titolo": "Falla di Samba: NAS e file server a rischio, cosa fare",
+    "descrizione": "Falla di Samba da 9.8 con exploit pubblico: verifica il NAS dello studio, installa l'aggiornamento giusto e cambia le password delle cartelle condivise.",
+    "keyword": "falla di Samba"
+  },
+  "stato": "draft"
+}

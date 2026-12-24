@@ -1,0 +1,50 @@
+<p>Le cartelle condivise dello studio, quelle che apri ogni giorno da Esplora file, molto spesso non stanno su un server Windows ma su un NAS o su un piccolo server Linux. Dietro quasi tutti questi dispositivi lavora un software di nome Samba, e il 17 dicembre i suoi sviluppatori hanno corretto 15 vulnerabilità. Una in particolare, la <strong>falla di Samba</strong> CVE-2026-125632, permette di leggere pezzi di memoria del server in cui possono trovarsi le password degli utenti, e da pochi giorni circola un programma pubblico che la sfrutta. In questo articolo ti spiego cosa è successo, come capire se il tuo NAS è coinvolto e cosa fare prima di riaprire lo studio dopo le feste.</p>
+
+<h2>Cos'è Samba e perché riguarda il tuo NAS</h2>
+<p><strong>Samba</strong> è il software libero che permette a un dispositivo Linux di "parlare" con i PC Windows tramite il protocollo SMB, lo stesso che usi quando mappi un'unità di rete o apri un indirizzo come \\NAS\Pratiche. La gran parte dei NAS per uffici, dai modelli Synology e QNAP ai sistemi TrueNAS, usa Samba per offrire le cartelle condivise. Lo stesso vale per molti server Linux installati negli anni da un fornitore e poi dimenticati in uno sgabuzzino.</p>
+<p>Non te ne accorgi, perché non ha un'icona: è il motore che sta sotto. Proprio per questo, quando esce una falla di Samba, la domanda giusta non è "uso Samba?" ma "chi produce il mio NAS e ha già rilasciato l'aggiornamento?".</p>
+
+<h2>Cosa è successo con la falla di Samba di dicembre</h2>
+<p>Il 17 dicembre 2026 il team di Samba ha pubblicato le versioni <strong>4.25.4, 4.24.11 e 4.23.15</strong>, che correggono 15 vulnerabilità. Molte riguardano solo i server configurati come controller di dominio Active Directory, una configurazione rara nei piccoli studi. Due, invece, toccano anche i normali file server e i NAS.</p>
+
+<h3>CVE-2026-125632: password che escono dalla memoria</h3>
+<p>Il difetto si trova in <strong>svcctl</strong>, un servizio interno che imita la gestione dei servizi di Windows. Quando riceve una certa richiesta, il server risponde con molti più dati del dovuto: fino a 8 KB di memoria, che possono contenere gli <strong>hash delle password</strong> (cioè le password in forma cifrata) di altri utenti e le chiavi delle loro sessioni. Secondo l'<a href="https://security.truenas.com/scale/impact-statements/samba-2026-12-17-security-release/" target="_blank" rel="noopener">analisi di TrueNAS</a> la gravità è 9.8 su 10 e il servizio svcctl non si può spegnere da configurazione; l'avviso di Samba indica che il problema è presente in tutte le versioni dalla 3.4.0 in poi.</p>
+<p>Un hash rubato non è innocuo: in una rete Windows può essere usato per accedere ad altre risorse o per tentare di ricavare la password originale. E, come sottolinea TrueNAS, un hash sottratto prima dell'aggiornamento continua a funzionare finché la password non viene cambiata.</p>
+
+<h3>Serve un account per sfruttarla?</h3>
+<p>Dipende da come è configurato il NAS. Se esiste anche solo una cartella condivisa con <strong>accesso ospite</strong> (quella che si apre senza chiedere utente e password), chiunque raggiunga il NAS in rete può tentare l'attacco. Se l'accesso ospite è spento, serve un account qualsiasi: basta quello di un collega, o di un PC infettato da un malware. Il 22 dicembre <a href="https://securityonline.info/samba-svcctl-vulnerability-cve-2026-125632-poc/" target="_blank" rel="noopener">SecurityOnline</a> ha segnalato la pubblicazione di un programma dimostrativo funzionante. Ad oggi non risultano attacchi confermati e la falla non è nel catalogo delle vulnerabilità sfruttate della CISA, ma con un exploit pubblico è questione di tempo.</p>
+
+<h3>L'altra falla: CVE-2026-135115</h3>
+<p>La seconda vulnerabilità rilevante per i NAS permette a chi ha già un accesso locale al dispositivo (per esempio una shell, cioè la riga di comando) di diventare amministratore. È meno urgente per uno studio, perché presuppone che qualcuno sia già dentro, ma viene chiusa dallo stesso aggiornamento.</p>
+
+<h2>Come capire se il tuo NAS è a rischio</h2>
+<p>Ti propongo tre controlli che puoi fare anche senza essere un tecnico.</p>
+<ol>
+<li><strong>Individua marca e modello.</strong> Se hai un <a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a>, è già scritto lì; altrimenti guarda l'etichetta sul dispositivo o il nome che compare in Rete su Esplora file.</li>
+<li><strong>Entra nel pannello di gestione</strong> e cerca la sezione degli aggiornamenti del sistema (su Synology è "Aggiornamento e ripristino" di DSM, su QNAP "Aggiornamento firmware" di QTS o QuTS hero). Annota la versione installata e se ne viene proposta una nuova.</li>
+<li><strong>Controlla gli avvisi di sicurezza del produttore</strong> cercando "CVE-2026-125632" o "Samba" nella pagina dei bollettini. Se l'aggiornamento non è ancora uscito, applica subito le misure temporanee descritte più sotto.</li>
+</ol>
+<p>Per i server Linux gestiti da un fornitore, chiedigli di verificare il pacchetto Samba: le distribuzioni spesso correggono la falla senza cambiare il numero di versione principale. Debian, per esempio, ha pubblicato la correzione con il bollettino DSA-6719-1, come riporta il suo <a href="https://security-tracker.debian.org/CVE-2026-125632" target="_blank" rel="noopener">security tracker</a>. TrueNAS ha rilasciato la versione 25.10.10 il 22 dicembre e ha annunciato la 27.0.2 per chi usa la serie più recente.</p>
+
+<h2>Cosa fare subito</h2>
+<p>Ecco le azioni in ordine di priorità.</p>
+<ol>
+<li><strong>Aggiorna il NAS</strong> appena il produttore rilascia la correzione. Prima, verifica di avere un backup recente su un altro supporto, come spiego nella guida al <a href="https://www.roccoandrealigorio.it/?p=211">backup 3-2-1</a>.</li>
+<li><strong>Spegni l'accesso ospite</strong> su tutte le cartelle condivise. Ogni persona deve entrare con il proprio utente: è una regola di buon senso anche al di là di questa falla.</li>
+<li><strong>Non esporre le cartelle condivise su internet.</strong> Le porte 139 e 445 del NAS non devono mai essere raggiungibili dall'esterno. Se serve lavorare da casa, si usa una VPN, non l'apertura delle porte sul router.</li>
+<li><strong>Riduci gli account.</strong> Elimina gli utenti di ex collaboratori e quelli creati "per prova": meno account esistono, meno credenziali ci sono da rubare.</li>
+<li><strong>Dopo l'aggiornamento, cambia le password</strong> degli utenti che accedono alle cartelle del NAS, a cominciare dagli amministratori. Un <a href="https://www.roccoandrealigorio.it/?p=241">password manager</a> rende il cambio molto meno faticoso.</li>
+</ol>
+<p>Se il tuo NAS è troppo vecchio e il produttore non lo aggiorna più, questa è l'occasione per pianificarne la sostituzione: un dispositivo senza aggiornamenti resterà vulnerabile per sempre. Nella mia guida sulla <a href="https://www.roccoandrealigorio.it/?p=268">sicurezza del NAS</a> trovi le altre regole per proteggerlo dal ransomware.</p>
+
+<h2>Perché non rimandare a gennaio</h2>
+<p>Le feste sono il periodo preferito dagli attaccanti: gli uffici sono vuoti, nessuno guarda i log e un'intrusione può restare nascosta per settimane. Con un exploit già pubblico, un NAS non aggiornato e con l'accesso ospite attivo è una porta lasciata socchiusa. Bastano una ventina di minuti per controllare la versione e spegnere l'accesso ospite; l'aggiornamento vero e proprio, con il riavvio, puoi farlo quando lo studio è chiuso.</p>
+<p>Se non sai da dove iniziare o il NAS lo ha configurato qualcun altro, posso fare io la verifica e l'aggiornamento: trovi i dettagli nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso solo un server Windows per le cartelle condivise: devo preoccuparmi?</h3>
+<p>Questa falla riguarda Samba, quindi non i server Windows. Controlla però se in ufficio c'è anche un NAS, magari usato solo per i backup: spesso è proprio lui.</p>
+<h3>Il NAS non è raggiungibile da internet: sono al sicuro?</h3>
+<p>Il rischio è più basso, ma non nullo. Basta un PC dello studio infettato da un malware per attaccare il NAS dall'interno della rete. L'aggiornamento resta necessario.</p>
+<h3>Devo cambiare le password anche se non ho visto nulla di strano?</h3>
+<p>Sì, almeno per gli amministratori del NAS. Il furto di un hash non lascia tracce evidenti e, una volta aggiornato il dispositivo, il cambio password chiude anche un eventuale furto avvenuto prima.</p>
