@@ -2,12 +2,23 @@
   "titolo": "Furto di WhatsApp Web: il malware WA Sync e le false fatture ai clienti",
   "slug": "furto-whatsapp-web-wa-sync",
   "estratto": "Furto di WhatsApp Web: WA Sync copia la sessione dal browser e invia false fatture ai clienti. Come funziona e cosa fare in studio per difendersi.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Malware", "Truffe online", "Assistenza remota", "Password"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Malware",
+    "Truffe online",
+    "Assistenza remota",
+    "Password"
+  ],
   "seo": {
     "titolo": "Furto di WhatsApp Web: come agisce WA Sync e come difendersi",
     "descrizione": "Furto di WhatsApp Web con il malware WA Sync: come rubano la sessione e mandano false fatture ai clienti, e le regole pratiche per proteggere lo studio.",
     "keyword": "furto di WhatsApp Web"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Furto di WhatsApp Web: il malware WA Sync e le false fatture ai clienti",
+  "id": 537
 }
