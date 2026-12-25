@@ -1,0 +1,59 @@
+<p>In molti studi e piccole aziende WhatsApp è ormai un canale di lavoro: lo si tiene aperto tutto il giorno su WhatsApp Web, nel browser del PC, per rispondere a clienti e fornitori. Il 17 dicembre i ricercatori di Acronis hanno descritto una campagna che punta proprio lì: il <strong>furto di WhatsApp Web</strong>, cioè la copia della sessione già aperta nel browser, per prendere il controllo dell'account aziendale senza password e senza codice QR. Gli attaccanti poi usano quell'account per mandare false fatture ai contatti. Ti spiego come funziona l'attacco, perché riguarda anche chi lavora in Italia e cosa fare in pratica, sia per prevenire sia se temi di essere già stato colpito.</p>
+
+<h2>Cosa hanno scoperto i ricercatori</h2>
+<p>Il <a href="https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation/" target="_blank" rel="noopener">rapporto della Threat Research Unit di Acronis</a> descrive due programmi malevoli, chiamati <strong>WA Extractor</strong> e <strong>WA Sync</strong>, usati in un'operazione su larga scala contro piccole e medie imprese dell'area Asia-Pacifico, soprattutto nel Sud-Est asiatico. La motivazione è economica: non si tratta di spionaggio, ma di truffe.</p>
+<p>Oggi le vittime sono lontane da noi, ma la tecnica non ha confini: funziona su qualsiasi PC Windows con Chrome o Edge e WhatsApp Web aperto. Ed è la stessa logica che ho già visto usare contro le caselle email nella <a href="https://www.roccoandrealigorio.it/?p=294">truffa del cambio IBAN</a>: si entra nell'account di cui i clienti si fidano e si chiede di pagare su un conto diverso.</p>
+
+<h2>Come avviene il furto di WhatsApp Web</h2>
+<h3>L'esca: un documento di lavoro mandato in chat</h3>
+<p>Tutto parte da un file inviato proprio su WhatsApp: un riepilogo di fatture di un fornitore, un estratto conto, una rettifica contabile, un contratto d'affitto. Il file però non è un PDF: è un programma con un nome da documento, un archivio ZIP che contiene uno script travestito da PDF, oppure un'immagine disco (file <strong>.img</strong>). Non serve nessuna falla del sistema: è la persona che lo apre. Se Windows chiede il permesso di apportare modifiche e si risponde "No", la finestra ricompare finché non si clicca "Sì".</p>
+<h3>Il trucco: un software di gestione remota legittimo</h3>
+<p>Una volta aperto, il file installa un agente di <strong>ManageEngine Endpoint Central</strong>, un vero software usato dai reparti IT per gestire i PC a distanza, che però risponde a un server controllato dai criminali. È un trucco sempre più diffuso, di cui ho parlato a proposito della <a href="https://www.roccoandrealigorio.it/?p=397">gestione remota dei PC</a>: un programma "legittimo" desta meno sospetti di un virus tradizionale.</p>
+<h3>Cosa viene rubato</h3>
+<p>Attraverso quell'accesso arrivano i due programmi che danno il nome alla campagna. Secondo Acronis, WA Sync copia:</p>
+<ul>
+<li>i dati della sessione di WhatsApp Web salvati in <strong>Chrome</strong> ed <strong>Edge</strong>;</li>
+<li>tutti i <strong>cookie</strong> del browser, cioè i piccoli file che tengono aperte le sessioni di posta, home banking e servizi cloud;</li>
+<li>l'archivio delle <strong>password salvate</strong> nel browser;</li>
+<li>i dati dell'app WhatsApp Desktop installata dal Microsoft Store.</li>
+</ul>
+<p>Con la sessione copiata, l'attaccante apre WhatsApp dal suo browser ed è dentro: niente QR da inquadrare, niente codice. È lo stesso principio dei <a href="https://www.roccoandrealigorio.it/?p=322">malware infostealer</a> che rubano le password salvate.</p>
+
+<h2>Cosa fanno i criminali con l'account</h2>
+<p>Il primo obiettivo è il giro d'affari della vittima: dall'account WhatsApp aziendale partono <strong>false fatture</strong> verso clienti e fornitori, che si fidano perché il messaggio arriva da un numero noto, magari dentro una conversazione già in corso. Ma i cookie rubati aprono anche email, banca e cloud. Sugli stessi PC i ricercatori hanno trovato poi altri strumenti installati di nascosto: un proxy che rivende la connessione dell'ufficio, software di monitoraggio, un secondo strumento di controllo remoto e un programma che usa il computer per generare criptovalute.</p>
+
+<h2>Come proteggere WhatsApp Web in studio</h2>
+<h3>Regole per chi usa il PC</h3>
+<ol>
+<li><strong>Nessun documento vero è un .exe, un .vbs o un .img.</strong> Se un "PDF" arriva dentro uno ZIP o come immagine disco, non aprirlo e chiedi conferma al mittente con una telefonata.</li>
+<li><strong>Diffida della richiesta di permessi che si ripete.</strong> Una finestra di Windows che torna dopo che hai detto "No" è un segnale d'allarme, non un fastidio da far sparire.</li>
+<li><strong>Lavora con un utente standard</strong>, non da amministratore: così un file aperto per sbaglio non può installare niente senza la password di chi gestisce i PC.</li>
+<li><strong>Non salvare nel browser le password importanti</strong>: usa un password manager e l'autenticazione a due fattori su email e banca.</li>
+</ol>
+<h3>Controlli periodici sull'account</h3>
+<ul>
+<li>Sul telefono apri <strong>Impostazioni &gt; Dispositivi collegati</strong> e controlla l'elenco: se c'è un browser o un PC che non riconosci, toccalo e scegli di disconnetterlo. Bastano pochi secondi e conviene farlo ogni settimana.</li>
+<li>A fine giornata, o almeno quando lasci l'ufficio per giorni, <strong>esci da WhatsApp Web</strong> sui PC condivisi.</li>
+<li>Concorda con i clienti una regola semplice: <strong>le coordinate bancarie non cambiano via chat</strong>. Ogni variazione va confermata a voce a un numero già noto.</li>
+</ul>
+<h3>Controlli per chi gestisce l'informatica</h3>
+<p>Fai l'inventario dei software di gestione remota presenti sui PC e verifica a quale server risponde ciascuno: un agente che parla con un server che non è il tuo va trattato come un intruso. Un buon antivirus di tipo EDR e un filtro sul traffico in uscita aiutano a bloccare queste connessioni.</p>
+
+<h2>Cosa fare se temi di essere stato colpito</h2>
+<p>Acronis indica un ordine preciso, che condivido:</p>
+<ol>
+<li><strong>Prima ripulisci il PC</strong>: rimuovi l'agente di gestione remota sconosciuto e tutto ciò che ha installato, comprese le attività pianificate che potrebbero reinstallarlo. Se non sei sicuro, conviene reinstallare il sistema.</li>
+<li><strong>Poi scollega tutti i dispositivi</strong> da WhatsApp, dal telefono.</li>
+<li><strong>Cambia le password</strong> salvate in quel browser ed esci da tutti gli account web importanti, così i cookie rubati smettono di funzionare.</li>
+<li><strong>Avvisa clienti e fornitori</strong> che fatture o richieste di pagamento ricevute nel periodo sospetto potrebbero essere false.</li>
+</ol>
+<p>Fare i passi in ordine inverso è inutile: se il programma spia è ancora sul PC, ruberà subito le nuove password. Se nell'account c'erano dati di clienti, valuta anche gli obblighi da violazione dei dati personali previsti dal GDPR.</p>
+<p>Se vuoi una mano a controllare i PC dello studio o a impostare utenti standard e password manager, trovi i dettagli nei miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>WA Sync ha già colpito aziende italiane?</h3>
+<p>Il rapporto di Acronis parla di vittime nell'area Asia-Pacifico. La tecnica però funziona ovunque si usi WhatsApp Web su Windows, quindi conviene applicare ora le stesse difese.</p>
+<h3>L'autenticazione a due fattori di WhatsApp mi protegge?</h3>
+<p>Non da questo attacco: la verifica in due passaggi protegge la registrazione del numero su un nuovo telefono, mentre qui viene copiata una sessione già aperta. Resta comunque utile attivarla.</p>
+<h3>Meglio WhatsApp Web o l'app desktop?</h3>
+<p>Il malware ruba i dati di entrambi. Conta di più non aprire file sospetti, lavorare da utente standard e controllare spesso i dispositivi collegati.</p>
