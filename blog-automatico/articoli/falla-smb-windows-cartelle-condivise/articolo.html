@@ -1,0 +1,59 @@
+<p>Il 23 dicembre, mentre molti studi stavano chiudendo per le feste, Microsoft ha pubblicato un avviso su una <strong>falla SMB di Windows</strong> che riguarda proprio lo strumento che usi ogni giorno senza pensarci: le cartelle condivise in rete. La particolarità è che, per ora, <strong>non esiste ancora un aggiornamento</strong> che la corregga: Microsoft ha indicato solo delle contromisure da applicare a mano. In questo articolo ti spiego cosa è successo, quanto è concreto il rischio per uno studio o una PMI, quale contromisura scegliere e cosa controllare prima di attivarla, per non trovarti a gennaio con lo scanner che non salva più i documenti.</p>
+
+<h2>Cos'è SMB e perché ti riguarda</h2>
+<p><strong>SMB</strong> (Server Message Block) è il protocollo con cui i PC Windows si scambiano file in rete. Ogni volta che apri un'unità mappata come "P:" o un percorso del tipo \\SERVER\Pratiche, stai usando SMB. Lo usano il server Windows dello studio, i NAS, molti gestionali che tengono l'archivio in una cartella condivisa e anche le multifunzione che "scansionano su cartella".</p>
+<p>Per evitare che qualcuno si inserisca nella comunicazione e la modifichi, SMB può <strong>firmare</strong> i messaggi: ogni pacchetto porta con sé una sorta di sigillo che dimostra che arriva davvero da chi dice di essere e che nessuno lo ha alterato lungo la strada. La falla colpisce esattamente questo sigillo.</p>
+
+<h2>Cosa ha scoperto Microsoft sulla falla SMB di Windows</h2>
+<p>La vulnerabilità si chiama <strong>CVE-2026-126983</strong> ed è descritta nell'avviso <a href="https://msrc.microsoft.com/update-guide/vulnerability/ADV260003" target="_blank" rel="noopener">ADV260003 di Microsoft</a>. Riguarda uno dei metodi con cui SMB firma i messaggi, chiamato AES-GMAC. In certe condizioni, in particolare quando una sessione usa più connessioni di rete insieme (la funzione <strong>SMB Multichannel</strong>), un valore che dovrebbe essere sempre diverso viene riutilizzato. Questo errore permette a un attaccante di ricavare la chiave del sigillo e quindi di <strong>falsificare messaggi firmati</strong>.</p>
+<p>In pratica, secondo le analisi pubblicate da <a href="https://hivesecurity.gitlab.io/blog/windows-smb-cve-2026-126983-signing-bypass/" target="_blank" rel="noopener">Hive Security</a> e <a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-126983/" target="_blank" rel="noopener">Brandefense</a>, chi riesce a sfruttarla può spacciarsi per l'utente collegato e leggere, modificare o cancellare i file a cui quell'utente ha accesso.</p>
+<h3>I sistemi coinvolti</h3>
+<ul>
+<li><strong>Windows 11</strong> versioni 23H2, 24H2, 25H2, 26H1 e 26H2;</li>
+<li><strong>Windows Server 2022</strong> e <strong>Windows Server 2025</strong>, anche nell'installazione Server Core.</li>
+</ul>
+<p>Microsoft avverte inoltre che anche altri prodotti che implementano SMB per conto loro potrebbero essere coinvolti, e invita a chiedere al produttore. Il caso più noto è <strong>Samba</strong>, il software che fa funzionare le cartelle condivise su quasi tutti i NAS: i suoi sviluppatori hanno già corretto lo stesso problema il 10 dicembre con le versioni 4.25.3, 4.24.10 e 4.23.14. Attenzione a non confonderla con l'altra falla di Samba di cui ho parlato pochi giorni fa in <a href="https://www.roccoandrealigorio.it/?p=531">falla di Samba: NAS e file server a rischio</a>: sono due problemi diversi, ma l'aggiornamento del NAS serve per entrambi.</p>
+
+<h2>Quanto è grave per uno studio</h2>
+<p>Microsoft classifica la falla come <strong>importante</strong>, con un punteggio di 7,4 su 10, e al momento la considera <strong>non sfruttata</strong> in attacchi reali, con una probabilità di sfruttamento giudicata bassa. Però i dettagli tecnici sono pubblici e, secondo Brandefense, il servizio nazionale di sicurezza del sistema sanitario inglese ha segnalato il 24 dicembre la circolazione di prove di attacco funzionanti.</p>
+<p>C'è un limite importante che riduce il rischio: per sfruttarla l'attaccante deve <strong>potersi mettere in mezzo</strong> alla comunicazione tra il PC e il server, cioè intercettare il traffico. Non basta che il server sia raggiungibile da internet. Questo vuol dire che deve già avere un piede nella tua rete: un PC infettato, un accesso al Wi-Fi dell'ufficio, una VPN con credenziali rubate.</p>
+<p>Il mio consiglio è di non farsi prendere dal panico ma nemmeno di aspettare passivamente la patch. Molti attacchi ransomware iniziano proprio con un PC compromesso dentro la rete: in quel momento, una falla che permette di agire sulle cartelle condivise a nome di un collega è un acceleratore che conviene togliere di mezzo.</p>
+
+<h2>Le tre contromisure indicate da Microsoft</h2>
+<p>In attesa dell'aggiornamento, per il quale Microsoft non ha ancora indicato una data, l'avviso propone tre strade. Ne basta una, e per un ufficio la prima è quasi sempre la più adatta.</p>
+<h3>1. Rendere obbligatoria la cifratura SMB</h3>
+<p>Se il traffico SMB è <strong>cifrato</strong>, cioè reso illeggibile a chi lo intercetta, la falsificazione non funziona più. È la soluzione che consiglio per la maggior parte degli studi: agisce subito e non richiede di toccare impostazioni più delicate. Sul server si attiva da PowerShell come amministratore con il comando <code>Set-SmbServerConfiguration -EncryptData $true -Force</code>; sui PC, se vuoi pretenderla anche lato client, con <code>Set-SmbClientConfiguration -RequireEncryption $true -Force</code>. È consigliato un riavvio per proteggere anche le sessioni già aperte.</p>
+<p><strong>Il rovescio della medaglia</strong>: i dispositivi che non supportano SMB 3.0 o versioni successive non riusciranno più a collegarsi. Prima di attivarla, quindi, leggi la sezione successiva.</p>
+<h3>2. Escludere il metodo di firma difettoso</h3>
+<p>Si può dire a Windows di non usare più AES-GMAC e di firmare con altri algoritmi, tramite un'impostazione di criterio nel registro sia del server sia dei PC. Richiede un riavvio e rallenta un po' i trasferimenti. È una strada da lasciare a chi gestisce i sistemi, perché un errore di configurazione può bloccare le connessioni.</p>
+<h3>3. Disattivare SMB Multichannel</h3>
+<p>La terza opzione elimina la condizione che fa scattare il problema, ma riduce le prestazioni sui server con più schede di rete. Ha senso solo in casi particolari.</p>
+
+<h2>Cosa controllare prima di attivare la cifratura</h2>
+<p>Qui si gioca la differenza tra una misura di sicurezza e un ufficio fermo il primo giorno lavorativo dell'anno. Prima di attivare la cifratura obbligatoria fai un giro dei dispositivi che usano le cartelle condivise:</p>
+<ol>
+<li><strong>Multifunzione e scanner</strong>: se scansionano direttamente in una cartella del server, verifica nelle impostazioni o nel manuale quale versione di SMB usano. I modelli più vecchi a volte supportano solo versioni precedenti alla 3.0.</li>
+<li><strong>NAS</strong>: se il NAS legge o scrive cartelle sul server Windows (per esempio per i backup), controlla che sia aggiornato e chiedi al produttore se è coinvolto dalla falla.</li>
+<li><strong>Gestionali e software di studio</strong>: quelli che tengono l'archivio su una cartella condivisa di solito funzionano senza problemi, ma un rapido test su un PC è d'obbligo.</li>
+<li><strong>PC datati</strong>: eventuali computer con sistemi molto vecchi rimasti in un angolo potrebbero non collegarsi più. È anche l'occasione per chiederti perché sono ancora in rete.</li>
+</ol>
+<p>Il modo più prudente è attivare la cifratura su una sola condivisione di prova, verificare che tutto funzioni e poi estenderla. Già che ci sei, è un buon momento per ricontrollare anche <a href="https://www.roccoandrealigorio.it/?p=338">i permessi delle cartelle condivise</a>: meno file vede ogni utente, meno danni può fare chi si spaccia per lui.</p>
+
+<h2>Le altre buone pratiche che riducono il rischio</h2>
+<ul>
+<li><strong>Non esporre mai le cartelle condivise su internet</strong>: la porta 445, usata da SMB, deve essere chiusa sul router. Microsoft ricorda che limitare l'accesso alla rete interna riduce il rischio ma non elimina la falla.</li>
+<li><strong>Separa la rete degli ospiti</strong> da quella di lavoro, così chi si collega al Wi-Fi in sala d'attesa non può nemmeno vedere il server.</li>
+<li><strong>Aggiorna il NAS</strong> appena il produttore rilascia la versione con Samba corretto.</li>
+<li><strong>Installa l'aggiornamento di Microsoft</strong> appena esce: con buona probabilità arriverà con un Patch Tuesday, il rilascio mensile di correzioni del secondo martedì del mese. Quello di gennaio cade il 12.</li>
+</ul>
+<p>Se non hai un tecnico interno e vuoi che qualcuno verifichi i dispositivi e applichi la contromisura senza fermare lo studio, è il tipo di intervento che seguo nei miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi di assistenza informatica</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso Windows 10: sono a rischio?</h3>
+<p>Windows 10 non compare nell'elenco dei sistemi coinvolti pubblicato da Microsoft. Ma il punto critico è il server o il NAS che ospita le cartelle: se quello è coinvolto, conviene applicare la contromisura lì.</p>
+<h3>Devo fare qualcosa se ho solo OneDrive o SharePoint?</h3>
+<p>No, questa falla riguarda le cartelle condivise nella rete locale tramite SMB. I file sincronizzati con OneDrive o SharePoint viaggiano su un altro canale, già cifrato.</p>
+<h3>La cifratura SMB rallenta il lavoro?</h3>
+<p>Sui server e sui PC moderni l'impatto è di solito poco percepibile nell'uso d'ufficio. Il problema vero non è la velocità, ma la compatibilità con i dispositivi più vecchi.</p>
+<h3>Quando arriverà la patch?</h3>
+<p>Microsoft ha detto di essere al lavoro su un aggiornamento ma non ha ancora comunicato una data. Quando sarà disponibile, installalo e verifica che le contromisure adottate non diano problemi.</p>

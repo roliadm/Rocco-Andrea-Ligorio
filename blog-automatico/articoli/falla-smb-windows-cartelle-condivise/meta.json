@@ -1,0 +1,21 @@
+{
+  "titolo": "Falla SMB di Windows senza patch: come proteggere le cartelle condivise",
+  "slug": "falla-smb-windows-cartelle-condivise",
+  "estratto": "Microsoft segnala una falla SMB in Windows 11 e Server 2022/2025 ancora senza patch. Chi rischia in studio e come proteggere le cartelle condivise.",
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Windows Server",
+    "Windows 11",
+    "Reti",
+    "Aggiornamenti di sicurezza",
+    "Sicurezza informatica"
+  ],
+  "seo": {
+    "titolo": "Falla SMB di Windows: proteggere le cartelle condivise",
+    "descrizione": "Falla SMB di Windows senza patch: chi è a rischio in studio, quale contromisura attivare sul server e cosa verificare prima su NAS e scanner.",
+    "keyword": "falla SMB di Windows"
+  },
+  "stato": "draft"
+}
