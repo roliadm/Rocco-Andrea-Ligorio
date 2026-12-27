@@ -17,5 +17,8 @@
     "descrizione": "Falla SMB di Windows senza patch: chi è a rischio in studio, quale contromisura attivare sul server e cosa verificare prima su NAS e scanner.",
     "keyword": "falla SMB di Windows"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falla SMB di Windows senza patch: come proteggere le cartelle condivise",
+  "id": 541
 }
