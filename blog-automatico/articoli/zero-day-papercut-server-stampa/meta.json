@@ -2,12 +2,22 @@
   "titolo": "Zero-day PaperCut: server di stampa sotto attacco, cosa fare subito",
   "slug": "zero-day-papercut-server-stampa",
   "estratto": "Zero-day PaperCut: server di stampa NG e MF sotto attacco durante le feste. Chi è a rischio, come togliere il server da Internet e quando aggiornare.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Aggiornamenti di sicurezza", "Ransomware", "Stampanti"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Ransomware",
+    "Stampanti"
+  ],
   "seo": {
     "titolo": "Zero-day PaperCut: server di stampa sotto attacco, cosa fare",
     "descrizione": "Zero-day PaperCut: i server di stampa NG e MF sono sotto attacco. Scopri se sei a rischio, come proteggerli subito e quali versioni installare.",
     "keyword": "zero-day PaperCut"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Zero-day PaperCut: server di stampa sotto attacco, cosa fare subito",
+  "id": 545
 }
