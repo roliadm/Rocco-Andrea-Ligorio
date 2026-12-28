@@ -1,0 +1,60 @@
+<p>Se nel tuo studio o nella tua azienda si stampa con il badge, si contano le copie per reparto o si inviano le scansioni da un'unica console, è probabile che dietro ci sia <strong>PaperCut NG o PaperCut MF</strong>, uno dei programmi di gestione della stampa più diffusi negli uffici. Il 24 dicembre il produttore ha avvisato che alcuni server raggiungibili da Internet sono già sotto attacco, sfruttando falle per cui la correzione non era ancora disponibile: un <strong>zero-day PaperCut</strong>, cioè una vulnerabilità usata dai criminali prima che esista l'aggiornamento. In questo articolo ti spiego cosa è successo, come capire se ti riguarda e cosa fare subito, anche se l'ufficio è chiuso per le feste.</p>
+
+<h2>Cosa è successo con lo zero-day PaperCut</h2>
+<p>Con un avviso pubblicato alla vigilia di Natale, PaperCut ha dichiarato di essere a conoscenza di <strong>attacchi mirati contro server NG/MF raggiungibili da Internet</strong>. Gli aggressori non usano un singolo difetto, ma una <strong>catena di più vulnerabilità</strong> messe in fila per prendere il controllo del server. Il produttore ha annunciato le versioni correttive <strong>26.0.8 e 25.0.15</strong>, con rilascio programmato per il <strong>28 dicembre alle 23:00 UTC</strong>, cioè la mezzanotte tra il 28 e il 29 dicembre in Italia, distribuite a tutti i clienti nello stesso momento.</p>
+<p>Il dettaglio che ha fatto più rumore è un altro. Secondo quanto riportato da <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a>, PaperCut ha ricevuto segnalazioni riservate da gruppi di intelligence sulla sicurezza e dal laboratorio di ricerca di Anthropic: attacchi complessi in più passaggi, <strong>costruiti con l'aiuto dell'intelligenza artificiale</strong>, sono già in uso. Il produttore aggiunge che oggi, dopo la pubblicazione di una correzione, bastano 24–48 ore perché qualcuno la analizzi in automatico e la trasformi in un attacco. Per questo l'aggiornamento esce per tutti insieme, senza anteprime.</p>
+<p>Le date non sono casuali: lo stesso produttore ritiene probabile che l'attacco sia stato programmato apposta durante le feste, quando negli uffici e nei reparti IT c'è meno personale.</p>
+
+<h2>Chi è a rischio</h2>
+<p>Ecco come capire se il problema ti riguarda.</p>
+<ul>
+<li><strong>Prodotti coinvolti</strong>: PaperCut NG e PaperCut MF, cioè le versioni installate su un server dell'ufficio o del fornitore. Sono vulnerabili anche le ultime versioni 26.0.7 e 25.0.14, come spiega <a href="https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers" target="_blank" rel="noopener">Field Effect</a>.</li>
+<li><strong>Prodotti non coinvolti</strong>: PaperCut Hive, PaperCut Pocket, Mobility Print e Print Deploy.</li>
+<li><strong>Versione 24 e precedenti</strong>: PaperCut ha detto che non è tecnicamente possibile portare la correzione sulle versioni vecchie. Bisogna passare alla 26 e poi installare la 26.0.8.</li>
+<li><strong>Funzioni non usate</strong>: disattivare una funzione non basta. Il produttore è chiaro: anche se non usi una certa funzione, il server resta esposto.</li>
+</ul>
+<p>Il rischio più alto riguarda i server <strong>raggiungibili da Internet</strong>: per esempio perché il fornitore gestisce la stampa da remoto, perché c'è un inoltro di porte sul router o perché la console è pubblicata per chi lavora da casa. Ma anche un server visibile solo dalla rete interna va aggiornato: se un PC dell'ufficio viene infettato, il server di stampa diventa il passo successivo.</p>
+
+<h3>Perché un server di stampa interessa ai criminali</h3>
+<p>Lo vedo spesso: il server di stampa è considerato un dettaglio, configurato anni fa e poi dimenticato. In realtà conosce gli utenti dello studio, spesso è collegato alla rete aziendale con permessi ampi, riceve i documenti scansionati e a volte le credenziali per inviarli via email o in cartelle condivise. Non è la prima volta: nel 2023 una falla di PaperCut (CVE-2023-27350) è stata usata anche in attacchi <strong>ransomware</strong>, i programmi che cifrano i dati e chiedono un riscatto, come risulta dal catalogo delle vulnerabilità sfruttate della <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a>, l'agenzia statunitense per la cybersicurezza.</p>
+
+<h2>Cosa fare subito</h2>
+<p>Se usi PaperCut NG o MF, o non sai se lo usi, questi sono i passi nell'ordine giusto.</p>
+<ol>
+<li><strong>Verifica cosa hai.</strong> Chiedi al tuo fornitore della stampa o al tecnico se in studio c'è PaperCut, quale versione e su quale server. Se la console di amministrazione si apre all'indirizzo del server seguito da <strong>:9191</strong> o <strong>:9192</strong>, quasi certamente è PaperCut.</li>
+<li><strong>Togli il server da Internet.</strong> Finché non hai installato la versione corretta, PaperCut raccomanda di bloccare sul firewall <strong>tutte le connessioni in entrata da Internet</strong> verso il server, compresi inoltri di porte e reverse proxy (i sistemi che pubblicano un servizio interno all'esterno). Cambiare porta o "nascondere" l'indirizzo non serve.</li>
+<li><strong>Per l'accesso da remoto usa la VPN.</strong> Se il fornitore deve collegarsi, lo faccia attraverso una VPN, una connessione cifrata e autenticata, e non con la console aperta su Internet. Ne parlo nella guida al <a href="https://www.roccoandrealigorio.it/?p=342">lavoro da remoto sicuro</a>.</li>
+<li><strong>Aggiorna appena esce la correzione.</strong> Installa la 26.0.8 o la 25.0.15 dalla funzione di controllo aggiornamenti del programma. Prima fai un backup della configurazione.</li>
+<li><strong>Controlla i segnali di compromissione</strong>, come indicato qui sotto.</li>
+</ol>
+
+<h3>I segnali di un server già violato</h3>
+<p>PaperCut e le società di sicurezza che hanno analizzato il caso, tra cui <a href="https://securityboulevard.com/2026/12/frequently-asked-questions-about-papercut-ng-mf-zero-day-vulnerabilities/" target="_blank" rel="noopener">Tenable</a>, indicano alcuni segnali da cercare:</p>
+<ul>
+<li>account utente o amministratore che non riconosci, oppure account creati e subito cancellati;</li>
+<li>modifiche inattese ai permessi di amministratore, alle azioni di scansione o alla configurazione;</li>
+<li>file sconosciuti nella cartella dei plugin del programma (<strong>server/lib-ext</strong> nella cartella di installazione);</li>
+<li>file di registro <strong>server.log</strong> mancanti, accorciati o modificati;</li>
+<li>riavvii del servizio senza motivo e connessioni del server verso indirizzi Internet sconosciuti;</li>
+<li>avvisi dell'antivirus o dell'EDR che riguardano il server di stampa.</li>
+</ul>
+<p>Se trovi uno di questi segnali, non limitarti ad aggiornare. Il produttore consiglia di mettere al sicuro i backup, <strong>reinstallare da zero il server</strong> e ripristinare un backup pulito di prima dell'attività sospetta. È il momento di attivare il tuo <a href="https://www.roccoandrealigorio.it/?p=463">piano di disaster recovery</a> e di valutare se si tratta di un data breach da gestire secondo il GDPR.</p>
+
+<h2>Cosa insegna questo caso a studi e PMI</h2>
+<p>Al di là di PaperCut, questo episodio conferma tre lezioni che ripeto spesso.</p>
+<h3>Ogni servizio esposto su Internet è un bersaglio</h3>
+<p>La regola più efficace resta la più semplice: <strong>niente console di amministrazione aperte su Internet</strong>. Server di stampa, NAS, centralini, gestionali: se devono essere raggiungibili da fuori, si passa da una VPN. Un <a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a> aggiornato ti dice in pochi minuti cosa hai e cosa è esposto.</p>
+<h3>Il tempo tra correzione e attacco si è accorciato</h3>
+<p>Con l'intelligenza artificiale, chi attacca può analizzare un aggiornamento e ricavarne un attacco in poche ore. Aspettare "il prossimo intervento programmato" per aggiornare i sistemi esposti non è più sostenibile: serve un piano che distingua ciò che va aggiornato subito da ciò che può attendere.</p>
+<h3>I sistemi del fornitore sono anche tuoi</h3>
+<p>Spesso il server di stampa lo installa e lo gestisce la ditta che noleggia le multifunzione. Chiedi per iscritto chi si occupa degli aggiornamenti e con quali tempi. Se vuoi una mano a verificare la tua situazione, trovi i miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a> di assistenza e sicurezza; per le stampanti in sé ho scritto anche le <a href="https://www.roccoandrealigorio.it/?p=296">8 regole per una multifunzione sicura</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Uso PaperCut solo in rete interna: devo preoccuparmi?</h3>
+<p>Il rischio è più basso, ma non nullo. Gli attacchi segnalati colpiscono i server raggiungibili da Internet, però anche un server interno va aggiornato appena esce la correzione e va limitato chi può raggiungerlo.</p>
+<h3>Ho PaperCut Hive o Pocket: cosa devo fare?</h3>
+<p>Secondo il produttore, Hive, Pocket, Mobility Print e Print Deploy non sono coinvolti da queste falle. Non serve alcun intervento specifico.</p>
+<h3>Ho la versione 24: posso aspettare una correzione?</h3>
+<p>No. PaperCut ha detto che non porterà la correzione sulla versione 24 e precedenti: bisogna aggiornare alla 26 e poi alla 26.0.8. Nel frattempo, togli il server da Internet.</p>
+<h3>Esistono già i codici CVE di queste falle?</h3>
+<p>Al momento dell'avviso no: PaperCut ha detto che li pubblicherà insieme alle versioni corrette. Non aspettare i codici per agire: bloccare l'accesso da Internet è utile da subito.</p>
