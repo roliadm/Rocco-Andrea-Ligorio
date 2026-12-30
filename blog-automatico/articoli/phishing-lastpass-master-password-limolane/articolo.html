@@ -1,0 +1,63 @@
+<p>Arriva un'email che sembra di LastPass: "qualcuno ha disattivato la verifica in due passaggi del tuo account", con un bel pulsante rosso per controllare. Se nello studio usi LastPass per custodire le password di gestionali, banche e portali, il riflesso è cliccare subito. È esattamente quello che vuole la campagna di <strong>phishing LastPass</strong> partita a metà dicembre: rubare la <strong>master password</strong>, cioè la chiave che apre tutte le altre. In questo articolo ti spiego come funziona la truffa, perché la doppia autenticazione con i codici non basta a fermarla, come riconoscerla e cosa fare se tu o un collega avete già inserito i dati.</p>
+
+<h2>Cosa è successo: la campagna LimoLane</h2>
+<p>Il 18 dicembre 2026 LastPass ha pubblicato un avviso su una nuova ondata di email truffa, che ha chiamato <strong>LimoLane</strong>. Secondo quanto riportato da <a href="https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/" target="_blank" rel="noopener">BleepingComputer</a> e <a href="https://cyberinsider.com/lastpass-limolane-phishing-campaign-master-passwords/" target="_blank" rel="noopener">CyberInsider</a>, i messaggi circolano dal <strong>16 dicembre</strong> e LastPass li attribuisce, con moderata sicurezza, agli stessi autori di una campagna precedente.</p>
+<p>Le email imitano le notifiche di sicurezza del servizio e parlano di:</p>
+<ul>
+<li>una password cambiata senza autorizzazione;</li>
+<li>una richiesta di recupero dell'account;</li>
+<li>la verifica in due passaggi disattivata o le chiavi dell'app di autenticazione rigenerate;</li>
+<li>una richiesta di "accesso di emergenza" alla cassaforte;</li>
+<li>un accesso non autorizzato ai dati salvati.</li>
+</ul>
+<p>Sono tutti scenari studiati per mettere fretta. Al momento LastPass non ha confermato account violati e non ha diffuso numeri sulle vittime, ma la campagna è attiva e ben organizzata.</p>
+
+<h2>Perché questo phishing LastPass è più insidioso del solito</h2>
+<h3>Mittenti veri, non falsificati</h3>
+<p>Le email non partono da indirizzi inventati: arrivano da <strong>caselle reali di altre aziende</strong>, rubate in precedenza. Questo significa che i controlli automatici sul mittente (quelli che ti ho spiegato nell'articolo su <a href="https://www.roccoandrealigorio.it/spf-dkim-dmarc-email-aziendale/">SPF, DKIM e DMARC</a>) spesso le lasciano passare, perché tecnicamente il messaggio è "autentico": è solo il contenuto a essere falso.</p>
+<h3>Un percorso costruito per ingannare anche i filtri</h3>
+<p>Il link passa da sottodomini di vecchi siti di piccole attività ormai chiuse (un noleggio auto con conducente e una tipografia, da cui il nome LimoLane), poi mostra una finta schermata di verifica "non sono un robot" e infine apre una pagina di accesso con l'email della vittima già compilata. L'indirizzo della pagina falsa ricordato dai ricercatori è <strong>my.lastpass.co.com</strong>: somiglia moltissimo a quello vero, ma non è <strong>lastpass.com</strong>. Chi analizza il link con strumenti automatici viene invece rimandato al sito autentico, così la trappola resta nascosta.</p>
+<h3>I codici della doppia autenticazione vengono "girati" in tempo reale</h3>
+<p>Qui sta il punto più importante. Il sito falso non si limita a registrare la password: la <strong>inoltra subito a LastPass</strong> insieme al codice a sei cifre che inserisci, e fa entrare il truffatore nel tuo account mentre tu stai ancora guardando la pagina. È la stessa tecnica, detta <em>relay</em> (ritrasmissione), che ho descritto per il <a href="https://www.roccoandrealigorio.it/device-code-phishing-microsoft-365/">device code phishing su Microsoft 365</a>: la <a href="https://www.roccoandrealigorio.it/autenticazione-due-fattori-studi-pmi/">doppia autenticazione</a> con codici via SMS o app resta utilissima, ma contro questo tipo di attacco non è sufficiente.</p>
+<p>Una volta dentro, l'attaccante può leggere tutta la cassaforte e cambiare le impostazioni per chiuderti fuori. In uno studio professionale questo vuol dire accesso a home banking, PEC, Entratel, portali dei clienti e caselle email: un danno enorme partito da un solo clic.</p>
+
+<h2>Come riconoscere le false email di LastPass</h2>
+<p>Ecco i controlli che consiglio di fare, e di spiegare ai colleghi, ogni volta che arriva un avviso "di sicurezza" da qualsiasi servizio:</p>
+<ol>
+<li><strong>Non usare mai il link dell'email.</strong> Apri tu l'app o l'estensione di LastPass, oppure digita a mano l'indirizzo ufficiale. Se c'è davvero un problema, lo trovi lì.</li>
+<li><strong>Guarda il dominio, non il logo.</strong> La parte che conta è quella subito prima del primo "/" dopo https://: deve finire con <strong>lastpass.com</strong>. "lastpass.co.com" o varianti simili sono falsi.</li>
+<li><strong>Diffida della fretta.</strong> "Entro 24 ore", "account sospeso", "accesso di emergenza richiesto": sono leve psicologiche, non procedure reali.</li>
+<li><strong>Il mittente non è una garanzia.</strong> Proprio perché arrivano da caselle vere, il nome di un'azienda sconosciuta come mittente di un avviso LastPass è già un campanello d'allarme.</li>
+<li><strong>Il password manager ti aiuta.</strong> L'estensione compila in automatico le credenziali solo sul sito giusto: se su una pagina "LastPass" il riempimento automatico non scatta, fermati.</li>
+</ol>
+<p>Se l'email ti sembra sospetta, puoi inoltrarla a <strong>abuse@lastpass.com</strong>, l'indirizzo indicato da LastPass per le segnalazioni, e poi eliminarla.</p>
+
+<h2>Cosa fare se hai inserito la master password</h2>
+<p>Se tu o un collaboratore avete già digitato i dati sulla pagina falsa, agite subito, nell'ordine:</p>
+<ol>
+<li><strong>Cambia la master password da un altro dispositivo</strong>, possibilmente uno che non ha aperto quell'email, collegandoti direttamente all'app o al sito ufficiale.</li>
+<li><strong>Chiudi tutte le sessioni attive</strong> dalle impostazioni dell'account, così chi è entrato viene buttato fuori.</li>
+<li><strong>Controlla le impostazioni della verifica in due passaggi</strong>: che non siano stati aggiunti dispositivi o metodi che non riconosci, e che non sia stato attivato un "accesso di emergenza" a favore di estranei.</li>
+<li><strong>Cambia le password più importanti contenute nella cassaforte</strong>: email, banca, PEC, gestionale, accessi amministrativi. Parti da quelle che permettono di muovere denaro o di reimpostare altre password.</li>
+<li><strong>Valuta gli obblighi privacy.</strong> Se nella cassaforte c'erano accessi a dati dei clienti e c'è il sospetto che qualcuno li abbia usati, potrebbe trattarsi di una violazione da gestire come ti ho spiegato nella guida sul <a href="https://www.roccoandrealigorio.it/data-breach-cosa-fare-72-ore/">data breach in 72 ore</a>.</li>
+</ol>
+
+<h2>La difesa che funziona davvero: chiavi di sicurezza e passkey</h2>
+<p>LastPass raccomanda di passare a metodi di autenticazione <strong>resistenti al phishing</strong>, come le <strong>chiavi di sicurezza FIDO2</strong> (piccole chiavette USB o NFC) o le <strong>passkey</strong>. Il motivo è semplice: queste credenziali sono legate al sito vero e si rifiutano di funzionare su un dominio diverso, quindi un sito falso non riesce a ritrasmetterle. Ne ho parlato nella <a href="https://www.roccoandrealigorio.it/passkey-guida-studi-pmi/">guida alle passkey per studi e PMI</a>.</p>
+<p>Per un piccolo studio il mio consiglio pratico è:</p>
+<ul>
+<li>proteggere con una chiave di sicurezza almeno gli account del <strong>password manager</strong> e della <strong>posta</strong>, che sono le chiavi di tutto il resto;</li>
+<li>comprarne <strong>due per persona</strong> (una di scorta in un luogo sicuro) e conservare i <a href="https://www.roccoandrealigorio.it/codici-recupero-account-autenticazione/">codici di recupero</a>;</li>
+<li>usare una versione business del password manager, che permette all'amministratore di imporre regole uguali per tutti e di revocare l'accesso a chi lascia lo studio.</li>
+</ul>
+<p>Questa campagna riguarda LastPass, ma lo schema vale per qualsiasi servizio: 1Password, Bitwarden, Microsoft 365, la banca. Se vuoi una mano a configurare il password manager dello studio o a introdurre le chiavi di sicurezza, trovi i dettagli nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>LastPass è stato violato di nuovo?</h3>
+<p>No, in questo caso non si tratta di un attacco ai server di LastPass: è una campagna di email truffa che cerca di farsi consegnare le credenziali direttamente dagli utenti. LastPass non ha confermato account compromessi.</p>
+<h3>Se uso la doppia autenticazione con l'app sono al sicuro?</h3>
+<p>Non del tutto. Il sito falso inoltra in tempo reale anche il codice dell'app, quindi se lo inserisci sulla pagina sbagliata l'attaccante entra comunque. Chiavi FIDO2 e passkey, invece, non funzionano sui siti falsi.</p>
+<h3>Conviene abbandonare il password manager?</h3>
+<p>No. Senza password manager si torna a password deboli e riutilizzate, un rischio molto maggiore. Conviene invece proteggerlo bene: master password lunga e unica, autenticazione resistente al phishing e attenzione alle email di "sicurezza".</p>
+<h3>Ho ricevuto l'email ma non ho cliccato: devo fare qualcosa?</h3>
+<p>Basta eliminarla, eventualmente dopo averla inoltrata a abuse@lastpass.com. Avvisa i colleghi che usano lo stesso servizio, perché spesso la stessa email arriva a più persone dello studio.</p>
