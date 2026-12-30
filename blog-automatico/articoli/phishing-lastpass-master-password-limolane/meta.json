@@ -2,12 +2,22 @@
   "titolo": "Phishing LastPass: le false email che rubano la master password",
   "slug": "phishing-lastpass-master-password-limolane",
   "estratto": "Phishing LastPass: come funzionano le false allerte di sicurezza che rubano master password e codici, come riconoscerle e cosa fare se hai inserito i dati.",
-  "categorie": ["Informatica"],
-  "tag": ["Phishing", "Password", "Autenticazione a due fattori", "Sicurezza informatica"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Phishing",
+    "Password",
+    "Autenticazione a due fattori",
+    "Sicurezza informatica"
+  ],
   "seo": {
     "titolo": "Phishing LastPass: false allerte che rubano la password",
     "descrizione": "Phishing LastPass: come riconoscere le false allerte di sicurezza che rubano master password e codici, e cosa fare subito se hai inserito i dati.",
     "keyword": "phishing LastPass"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Phishing LastPass: le false email che rubano la master password",
+  "id": 549
 }

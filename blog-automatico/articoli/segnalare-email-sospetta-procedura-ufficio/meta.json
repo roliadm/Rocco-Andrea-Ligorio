@@ -16,5 +16,8 @@
     "descrizione": "Segnalare un'email sospetta in ufficio: chi avvisare, come usare il pulsante Segnala di Outlook e cosa fare subito se qualcuno ha già cliccato.",
     "keyword": "segnalare un'email sospetta"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Segnalare un'email sospetta: la procedura semplice per l'ufficio",
+  "id": 551
 }
