@@ -1,0 +1,59 @@
+<p>Negli uffici che ho visto negli ultimi anni, i dispositivi <strong>Ubiquiti UniFi</strong> sono ovunque: il router-firewall nell'armadio di rete, gli access point del Wi-Fi sul soffitto, a volte anche il registratore delle telecamere. Il 30 dicembre 2026 Ubiquiti ha pubblicato un bollettino di sicurezza che corregge <strong>dieci falle UniFi OS</strong>, il sistema operativo che fa funzionare le console di gestione, tre delle quali classificate come critiche. Non risultano attacchi in corso, ma con i tempi di oggi è meglio non aspettare. In questo articolo ti spiego quali apparati sono coinvolti, quali versioni installare e come aggiornare senza lasciare l'ufficio senza rete.</p>
+
+<h2>Cosa ha corretto Ubiquiti nel bollettino 075</h2>
+<p>Il <a href="https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6" target="_blank" rel="noopener">Security Advisory Bulletin 075</a> di Ubiquiti riguarda UniFi OS, cioè il software delle console che gestiscono la rete UniFi. Secondo l'analisi pubblicata lo stesso giorno da <a href="https://arcticwolf.com/resources/blog/multiple-critical-and-high-severity-vulnerabilities-in-ubiquiti-unifi-os/" target="_blank" rel="noopener">Arctic Wolf</a>, le dieci vulnerabilità si dividono così:</p>
+<ul>
+<li><strong>tre critiche</strong>: due (CVE-2026-162355 e CVE-2026-162356, punteggio 9,6 su 10) permettono a chi ha già un accesso di basso livello di leggere informazioni riservate e modificare gli account collegati a directory esterne; la terza (CVE-2026-162357, punteggio 9,0) consente, <strong>in determinate condizioni</strong>, di aggirare il login anche senza credenziali;</li>
+<li><strong>quattro gravi</strong>: permettono di ottenere privilegi più alti, modificare account e configurazioni o avviare ripristini non autorizzati;</li>
+<li><strong>tre medie</strong>: tra cui un accesso che sopravvive al ripristino alle impostazioni di fabbrica e un difetto di tipo "SQL injection", cioè l'inserimento di comandi nel database tramite dati costruiti ad arte.</li>
+</ul>
+<p>Il punteggio CVSS, che cito spesso, è una scala da 0 a 10 che indica la gravità di una vulnerabilità: sopra 9 si parla di problemi critici. Al momento della pubblicazione Ubiquiti <strong>non ha segnalato sfruttamenti reali</strong> e le falle non compaiono nel catalogo delle vulnerabilità sfruttate dell'agenzia statunitense CISA.</p>
+
+<h2>Quali dispositivi sono coinvolti</h2>
+<p>Le falle UniFi OS non riguardano i singoli access point o switch, ma le <strong>console</strong> su cui gira UniFi OS, cioè gli apparati da cui si gestisce tutta la rete. Ecco le versioni da controllare:</p>
+<ul>
+<li><strong>Cloud Key, Cloud Gateway, Dream Machine, Dream Router, Dream Wall, Enterprise Firewall, NVR ed Enterprise NVR (registratori video), NAS ed Enterprise NAS</strong>: vulnerabili fino a UniFi OS 6.1.12, da aggiornare alla <strong>6.1.13 o successiva</strong>;</li>
+<li><strong>UniFi Express 7</strong>: vulnerabile fino alla 5.2.17, da aggiornare alla <strong>5.2.18 o successiva</strong>;</li>
+<li><strong>UniFi OS Server</strong>, la versione da installare su un proprio computer o server: vulnerabile fino alla 6.0.24, da aggiornare alla <strong>6.0.27 o successiva</strong>.</li>
+</ul>
+<p>Se in ufficio hai solo access point UniFi gestiti da una console di uno dei modelli sopra, è la console che va aggiornata. Se invece la rete l'ha installata un fornitore e non sai nemmeno quale modello hai, è il momento giusto per chiederglielo e farsi lasciare un elenco degli apparati.</p>
+
+<h2>Perché aggiornare subito le falle UniFi OS anche se non sono sfruttate</h2>
+<p>"Nessun attacco noto" non significa "nessun rischio". Ti do tre motivi concreti per non rimandare.</p>
+<h3>La console è il cuore della rete</h3>
+<p>Chi controlla la console UniFi controlla firewall, Wi-Fi, reti separate per gli ospiti e, se presente, la videosorveglianza. Può aprire porte verso l'esterno, creare accessi VPN o semplicemente spiare il traffico. Il danno potenziale è molto più alto di quello di un singolo PC.</p>
+<h3>Le falle diventano attacchi in poche ore</h3>
+<p>Il 30 dicembre, nel vertice di Palazzo Chigi, è emerso che lo sfruttamento delle vulnerabilità è oggi la causa del 60,6% degli incidenti in Italia, anche grazie a strumenti automatici basati sull'intelligenza artificiale che analizzano gli aggiornamenti appena usciti. Ne ho parlato nell'articolo sugli <a href="https://www.roccoandrealigorio.it/?p=437">attacchi con agenti AI</a>.</p>
+<h3>Molte falle richiedono solo un primo appoggio</h3>
+<p>Diverse vulnerabilità richiedono un accesso di basso livello. Significa che basta un account con privilegi minimi, magari quello creato anni fa per un tecnico esterno e mai cancellato, o una password riutilizzata e finita in rete, per arrivare al controllo completo.</p>
+
+<h2>Come aggiornare passo per passo</h2>
+<p>L'aggiornamento di una console UniFi richiede pochi minuti, ma durante il riavvio la rete può interrompersi. Ecco come procedere senza sorprese.</p>
+<ol>
+<li><strong>Scegli il momento</strong>: fuori orario d'ufficio, quando nessuno sta usando gestionale o telefoni VoIP.</li>
+<li><strong>Fai un backup della configurazione</strong> dalle impostazioni della console e salvalo fuori dalla console stessa.</li>
+<li><strong>Controlla la versione</strong> nelle impostazioni di sistema di UniFi OS e confrontala con l'elenco qui sopra.</li>
+<li><strong>Avvia l'aggiornamento</strong> dalla sezione dedicata agli aggiornamenti e attendi il riavvio completo, senza togliere corrente.</li>
+<li><strong>Verifica che tutto funzioni</strong>: connessione a Internet, Wi-Fi, rete ospiti, VPN e, se ci sono, telecamere.</li>
+<li><strong>Attiva gli aggiornamenti automatici</strong>, se la tua configurazione lo consente, così le prossime correzioni arrivano senza dover ricordartene.</li>
+</ol>
+
+<h2>Gli altri controlli da fare sulla console</h2>
+<p>Già che ci sei, approfitta dell'aggiornamento per una piccola revisione:</p>
+<ul>
+<li><strong>pannello di gestione non esposto su Internet</strong>: la console non dovrebbe essere raggiungibile direttamente dall'esterno; per l'accesso remoto usa la VPN o il servizio ufficiale del produttore protetto con autenticazione a due fattori;</li>
+<li><strong>account amministratori</strong>: elimina quelli che non servono più e attiva l'<a href="https://www.roccoandrealigorio.it/?p=217">autenticazione a due fattori</a> su quelli rimasti;</li>
+<li><strong>rete ospiti separata</strong> da quella dei PC dello studio: trovi i passaggi nella guida al <a href="https://www.roccoandrealigorio.it/?p=223">Wi-Fi dell'ufficio sicuro</a>;</li>
+<li><strong>apparati vecchi</strong>: se una console non riceve più aggiornamenti, pianificane la sostituzione.</li>
+</ul>
+<p>Se la rete dello studio l'ha montata qualcun altro e preferisci che qualcuno controlli tutto con calma, puoi dare un'occhiata ai miei <a href="https://www.roccoandrealigorio.it/servizi/">servizi di assistenza informatica</a>.</p>
+
+<h2>Domande frequenti</h2>
+<h3>Le falle UniFi OS sono già sfruttate dai criminali?</h3>
+<p>Al momento della pubblicazione del bollettino, il 30 dicembre 2026, Ubiquiti non ha segnalato attacchi reali. Proprio per questo è il momento ideale per aggiornare, prima che compaiano.</p>
+<h3>Devo aggiornare anche gli access point e gli switch?</h3>
+<p>Questo bollettino riguarda le console con UniFi OS. Gli access point e gli switch hanno aggiornamenti propri: conviene comunque tenerli aggiornati, ma la priorità oggi è la console.</p>
+<h3>L'aggiornamento interrompe la rete?</h3>
+<p>Sì, per qualche minuto durante il riavvio della console, soprattutto se fa anche da router. Per questo è meglio aggiornare fuori orario e dopo aver salvato la configurazione.</p>
+<h3>Come capisco quale versione ho?</h3>
+<p>La trovi nelle impostazioni di sistema dell'interfaccia UniFi OS. Se non hai accesso alla console, chiedi al fornitore che ha installato la rete.</p>
