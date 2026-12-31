@@ -2,12 +2,22 @@
   "titolo": "Falle UniFi OS: Ubiquiti corregge 10 vulnerabilità, come aggiornare",
   "slug": "falle-unifi-os-ubiquiti-aggiornare",
   "estratto": "Falle UniFi OS: Ubiquiti ne corregge 10, tre critiche. Quali console Dream Machine, Cloud Key e NVR sono a rischio, versioni da installare e come fare.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Aggiornamenti di sicurezza", "Reti", "Firewall"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Reti",
+    "Firewall"
+  ],
   "seo": {
     "titolo": "Falle UniFi OS: 10 vulnerabilità Ubiquiti, come aggiornare",
     "descrizione": "Falle UniFi OS: Ubiquiti corregge 10 vulnerabilità, 3 critiche. Scopri quali console sono a rischio, le versioni sicure e come aggiornare senza fermi.",
     "keyword": "falle UniFi OS"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Falle UniFi OS: Ubiquiti corregge 10 vulnerabilità, come aggiornare",
+  "id": 555
 }

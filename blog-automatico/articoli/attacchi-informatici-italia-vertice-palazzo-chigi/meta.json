@@ -2,12 +2,22 @@
   "titolo": "Attacchi informatici in Italia: 1.422 in tre mesi, cosa fare in studio",
   "slug": "attacchi-informatici-italia-vertice-palazzo-chigi",
   "estratto": "Attacchi informatici in Italia decuplicati: 1.422 in tre mesi, 101 a Natale. Cosa è emerso a Palazzo Chigi e i 5 controlli da fare in studio a gennaio.",
-  "categorie": ["Informatica"],
-  "tag": ["Sicurezza informatica", "Aggiornamenti di sicurezza", "Backup", "Intelligenza artificiale"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Backup",
+    "Intelligenza artificiale"
+  ],
   "seo": {
     "titolo": "Attacchi informatici in Italia: 1.422 in 3 mesi, cosa fare",
     "descrizione": "Attacchi informatici in Italia dieci volte più del 2025: i dati del vertice di Palazzo Chigi e i 5 controlli per proteggere studio e PMI alla riapertura.",
     "keyword": "attacchi informatici in Italia"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Attacchi informatici in Italia: 1.422 in tre mesi, cosa fare in studio",
+  "id": 553
 }
