@@ -2,12 +2,23 @@
   "titolo": "Router dell'ufficio: i controlli di sicurezza da fare subito",
   "slug": "router-ufficio-controlli-sicurezza",
   "estratto": "Router dell'ufficio: password, firmware, amministrazione remota e Wi-Fi. I controlli di sicurezza da fare e quando è il momento di sostituirlo.",
-  "categorie": ["Informatica"],
-  "tag": ["Reti", "Sicurezza informatica", "Aggiornamenti di sicurezza", "Hardware", "Wi-Fi"],
+  "categorie": [
+    "Informatica"
+  ],
+  "tag": [
+    "Reti",
+    "Sicurezza informatica",
+    "Aggiornamenti di sicurezza",
+    "Hardware",
+    "Wi-Fi"
+  ],
   "seo": {
     "titolo": "Router dell'ufficio: 6 controlli di sicurezza da fare",
     "descrizione": "Router dell'ufficio: i 6 controlli di sicurezza per proteggere la rete di studi e PMI, dai consigli dell'FBI sui router a fine vita alla libertà di modem.",
     "keyword": "router dell'ufficio"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Router dell'ufficio: i controlli di sicurezza da fare subito",
+  "id": 557
 }
