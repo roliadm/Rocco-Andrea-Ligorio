@@ -1,0 +1,66 @@
+<p>Il router è la porta d'ingresso dell'ufficio verso internet: da lì passano le email, il gestionale in cloud, le videochiamate, le telefonate VoIP. Eppure, quando entro in uno studio o in una piccola azienda, è quasi sempre l'apparecchio più dimenticato: installato dall'operatore anni fa, con la password di fabbrica, in un angolo dietro la stampante. Il <strong>router dell'ufficio</strong> merita invece qualche minuto di attenzione, perché se viene compromesso chi attacca può spiare il traffico, usare la tua connessione per i suoi scopi o entrare nella rete interna. In questo articolo ti spiego i controlli di sicurezza da fare, in ordine di importanza, e quando è il momento di cambiarlo.</p>
+
+<h2>Perché il router dell'ufficio è un bersaglio</h2>
+<p>Un router è un piccolo computer sempre acceso e sempre collegato a internet. Come ogni computer ha un sistema operativo (il <strong>firmware</strong>, cioè il software interno dell'apparecchio) che può contenere falle, e come ogni computer va aggiornato.</p>
+<p>Il problema è noto anche alle forze dell'ordine. Nel maggio 2025 l'FBI ha pubblicato un <a href="https://www.ic3.gov/PSA/2025/PSA250507" target="_blank" rel="noopener">avviso ufficiale sui router a fine vita</a>, cioè quelli che il produttore non vende più e per cui non rilascia più aggiornamenti di sicurezza. Secondo l'FBI, varianti del malware TheMoon, noto dal 2014, infettavano questi apparecchi senza bisogno di password, cercando porte aperte verso internet, in particolare sui router con l'<strong>amministrazione remota attiva</strong>. I router infettati venivano poi trasformati in "proxy", cioè in punti di passaggio rivenduti ai criminali per nascondere le proprie attività dietro l'indirizzo internet di ignari utenti. In pratica: qualcun altro commette reati e l'indirizzo che risulta è quello del tuo ufficio.</p>
+
+<h2>I controlli di sicurezza da fare sul router</h2>
+<p>Per quasi tutti i punti che seguono serve entrare nel pannello di amministrazione del router, di solito digitando nel browser un indirizzo come 192.168.1.1 o 192.168.0.1 (lo trovi sull'etichetta sotto l'apparecchio o nel manuale). Se il router è gestito dall'operatore o da un tecnico, chiedi a loro di fare queste verifiche e di mostrarti il risultato.</p>
+
+<h3>1. Cambia la password di amministrazione</h3>
+<p>La password per entrare nelle impostazioni del router non è quella del Wi-Fi: sono due cose diverse. Se è ancora quella stampata sull'etichetta, o peggio "admin", va cambiata subito con una password lunga e unica. L'FBI, nello stesso avviso, consiglia password da 16 a 64 caratteri. Conservala nel <strong>password manager</strong> dello studio, non su un post-it attaccato al router.</p>
+
+<h3>2. Aggiorna il firmware</h3>
+<p>Nel pannello cerca la voce "Aggiornamento firmware" o "Sistema". Molti router recenti si aggiornano da soli, ma non tutti e non sempre: verifica la versione installata e confrontala con quella indicata sul sito del produttore. Se il router ti è stato fornito dall'operatore, di solito gli aggiornamenti li distribuisce lui a distanza, ma vale la pena controllare che stia succedendo davvero.</p>
+
+<h3>3. Disattiva l'amministrazione remota</h3>
+<p>È l'opzione che permette di gestire il router da internet, fuori dall'ufficio. Se non hai un motivo preciso per usarla, <strong>va spenta</strong>: è proprio la porta sfruttata dal malware descritto dall'FBI. Se un tecnico ne ha bisogno per l'assistenza, meglio che acceda tramite una VPN o tramite il sistema di gestione ufficiale del produttore, con autenticazione a due fattori.</p>
+
+<h3>4. Chiudi le porte aperte che non servono</h3>
+<p>Col tempo, nelle impostazioni si accumulano "inoltri di porte" (port forwarding) creati per la videosorveglianza, per il NAS o per un vecchio programma di assistenza. Ognuno è un varco verso un apparecchio interno. Fatti fare un elenco, chiedi a cosa serve ciascuno ed elimina quelli inutili. Valuta anche di disattivare l'<strong>UPnP</strong>, la funzione che permette ai dispositivi della rete di aprire porte da soli, senza chiedere il permesso a nessuno.</p>
+
+<h3>5. Sistema il Wi-Fi</h3>
+<ul>
+<li>Usa la cifratura <strong>WPA3</strong>, oppure WPA2 se alcuni dispositivi non supportano la più recente.</li>
+<li>Disattiva il <strong>WPS</strong>, il pulsante o il PIN per collegarsi senza password: è comodo ma più debole.</li>
+<li>Crea una rete separata per ospiti e clienti, in modo che non vedano PC, stampanti e cartelle condivise.</li>
+</ul>
+<p>Ho approfondito questi punti nella guida sul <a href="https://www.roccoandrealigorio.it/?p=223">Wi-Fi dell'ufficio sicuro e la rete ospiti</a>.</p>
+
+<h3>6. Riavvia e controlla ogni tanto</h3>
+<p>Un riavvio periodico elimina alcuni malware che risiedono solo in memoria, anche se non sostituisce l'aggiornamento. Approfittane per dare un'occhiata ai dispositivi collegati: se compaiono apparecchi che nessuno riconosce, cambia la password del Wi-Fi e fai verificare la rete.</p>
+
+<h2>Quando conviene sostituire il router</h2>
+<p>Nessuna impostazione può rendere sicuro un router che non riceve più aggiornamenti. L'FBI è netto: se il router è a fine vita, la raccomandazione è sostituirlo con un modello aggiornato. Come capirlo?</p>
+<ul>
+<li>cerca il modello sul sito del produttore: se è indicato come "end of life" o "fuori supporto", è ora di cambiarlo;</li>
+<li>guarda la data dell'ultimo firmware: se è ferma da anni, è un cattivo segno;</li>
+<li>l'FBI indica che i router del 2010 o precedenti quasi certamente non ricevono più aggiornamenti; in pratica, però, anche molti modelli più recenti sono già fuori supporto.</li>
+</ul>
+<p>Ricorda che in Italia, con la delibera AGCOM 348/18/CONS sulla cosiddetta "<strong>libertà di modem</strong>", puoi usare un router tuo invece di quello fornito dall'operatore, che deve darti le indicazioni per configurarlo. Per un ufficio può essere l'occasione per scegliere un apparecchio professionale, con aggiornamenti garantiti, firewall e reti separate. Se lo fai, annotalo nell'<a href="https://www.roccoandrealigorio.it/?p=326">inventario informatico</a>, con modello, data di acquisto e scadenza del supporto.</p>
+<p>Attenzione anche a chi usa già apparecchi professionali: proprio pochi giorni fa ho scritto delle <a href="https://www.roccoandrealigorio.it/?p=555">falle di UniFi OS di Ubiquiti</a>. Un router di fascia alta è più sicuro solo se qualcuno lo aggiorna.</p>
+
+<h2>Router dell'ufficio: la checklist in sintesi</h2>
+<ol>
+<li>Password di amministrazione cambiata e salvata nel password manager.</li>
+<li>Firmware all'ultima versione, con aggiornamenti automatici attivi se disponibili.</li>
+<li>Amministrazione remota spenta.</li>
+<li>Inoltri di porte verificati, UPnP disattivato se non serve.</li>
+<li>Wi-Fi con WPA3 o WPA2, WPS spento, rete ospiti separata.</li>
+<li>Modello ancora supportato dal produttore.</li>
+</ol>
+<p>Se vuoi aggiungere un ulteriore livello di protezione, un <a href="https://www.roccoandrealigorio.it/?p=366">filtro DNS</a> blocca molti siti pericolosi prima ancora che si aprano. E se la rete dell'ufficio ti sembra un groviglio difficile da controllare, posso aiutarti a fare il punto: trovi come lavoro nella pagina dei <a href="https://www.roccoandrealigorio.it/servizi/">servizi</a>.</p>
+
+<h2>Domande frequenti</h2>
+
+<h3>Il router dell'operatore è sicuro?</h3>
+<p>Spesso sì, a patto che l'operatore lo aggiorni e che la password di amministrazione non sia quella di fabbrica. Verifica comunque amministrazione remota, porte aperte e Wi-Fi: la configurazione resta una tua responsabilità.</p>
+
+<h3>Ogni quanto devo controllare il router?</h3>
+<p>Una verifica completa una o due volte l'anno è sufficiente per un piccolo ufficio, più un controllo rapido degli aggiornamenti ogni pochi mesi o quando esce una notizia su falle del tuo modello.</p>
+
+<h3>Se riavvio il router perdo le impostazioni?</h3>
+<p>No. Il riavvio spegne e riaccende l'apparecchio mantenendo la configurazione. È il ripristino alle impostazioni di fabbrica (di solito tenendo premuto a lungo il tasto "reset") che cancella tutto.</p>
+
+<h3>Cambiare router interrompe la connessione a lungo?</h3>
+<p>Se prepari prima i parametri di connessione forniti dall'operatore, la sostituzione richiede di solito poco tempo. Conviene farla fuori dall'orario di lavoro e avere a portata di mano una <a href="https://www.roccoandrealigorio.it/?p=405">connessione di backup</a>.</p>
