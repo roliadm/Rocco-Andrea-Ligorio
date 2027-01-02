@@ -16,5 +16,8 @@
     "descrizione": "Home banking bloccato fino al 4 gennaio per le banche servite da CSE: cosa funziona ancora, come gestire i pagamenti dello studio ed evitare le truffe.",
     "keyword": "home banking bloccato"
   },
-  "stato": "draft"
+  "stato": "draft",
+  "immagine": "copertina.png",
+  "immagine_alt": "Home banking bloccato fino al 4 gennaio: cosa fare in studio",
+  "id": 561
 }
